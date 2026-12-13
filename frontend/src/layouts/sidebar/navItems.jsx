@@ -19,6 +19,7 @@ import {
   Settings,
   ShieldCheck,
   MapPinned,
+  HardHat,
 
 } from "lucide-react";
 import { FaBook } from "react-icons/fa";
@@ -64,11 +65,29 @@ export const navItems = [
     path: "/admin/complaints",
     role: "admin"
   },
+  // {
+  //   icon: <Users size={18} />,
+  //   label: "User Management",
+  //   path: "/admin/users",
+  //   role: "admin",
+  // },
   {
-    icon: <div>+</div>,
-    label: "Departments",
-    path: "/admin/departments",
-    role: "admin"
+    icon: <HardHat size={18} />,
+    label: "Staff Management",
+    path: "/admin/staff",
+    role: "admin",
+  },
+  {
+    icon: <MapPinned size={18} />,
+    label: "City-wise Monitoring",
+    path: "/admin/city-monitoring",
+    role: "admin",
+  },
+  {
+    icon: <Bell size={18} />,
+    label: "Notifications",
+    path: "/admin/notifications",
+    role: "admin",
   },
   {
     icon: <FaBook size={14} />,
@@ -81,5 +100,11 @@ export const navItems = [
     label: "About",
     path: "/about",
     role: "common"
+  },
+  {
+    icon: <Settings size={18} />,
+    label: "Settings",
+    path: "/admin/settings",
+    role: "admin",
   },
 ];
