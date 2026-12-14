@@ -107,4 +107,10 @@ export const navItems = [
     path: "/admin/settings",
     role: "admin",
   },
+  {
+    icon: <LayoutDashboard size={14} />,
+    label: "Dashboard",
+    path: "/technician/dashboard",
+    role: "admin",
+  },
 ];

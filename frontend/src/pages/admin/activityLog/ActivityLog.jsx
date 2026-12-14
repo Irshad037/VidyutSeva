@@ -20,7 +20,9 @@ import {
   X,
   ChevronDown,
   ArrowUpRight,
-} from "lucide-react"; 
+} from "lucide-react";
+import StatCard from "../monitoring/components/StatCard";
+import ActivityDetailsModal from "./components/modals/ActivityDetailsModal";
 
 const initialActivities = [
   {
@@ -144,7 +146,7 @@ const categoryStyles = {
   Settings: "bg-slate-100 text-slate-700",
 };
 
-export default function ActivityLog() { 
+export default function ActivityLog() {
 
   const [activities, setActivities] = useState(initialActivities);
   const [search, setSearch] = useState("");
@@ -153,7 +155,7 @@ export default function ActivityLog() {
   const [dateFilter, setDateFilter] = useState("All");
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [notice, setNotice] = useState("");
- 
+
 
   const filteredActivities = useMemo(() => {
     const today = "2026-10-27";
@@ -310,28 +312,28 @@ export default function ActivityLog() {
 
         {/* Metrics */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <MetricCard
+          <StatCard
             title="Total activities"
             value={activities.length}
-            caption="Recorded in demo data"
+            description="Recorded in demo data"
             icon={Activity}
-            tone="bg-purple-100 text-[#61197B]"
+            color="bg-purple-100 text-[#61197B]"
           />
-          <MetricCard
+          <StatCard
             title="Successful actions"
             value={successCount}
             caption="Completed operations"
             icon={CheckCircle2}
             tone="bg-emerald-100 text-emerald-700"
           />
-          <MetricCard
+          <StatCard
             title="Pending actions"
             value={pendingCount}
             caption="Awaiting next step"
             icon={Clock3}
             tone="bg-amber-100 text-amber-700"
           />
-          <MetricCard
+          <StatCard
             title="Security events"
             value={failedCount}
             caption="Failed events in sample"
@@ -341,7 +343,7 @@ export default function ActivityLog() {
         </section>
 
         {/* Activity table */}
-        <section className="overflow-hidden rounded-2xl border border-[#E8DDEC] bg-white shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] shadow-sm">
 
           <div className="border-b border-[#EEE5F0] p-5 sm:p-6">
             <h2 className="text-lg font-bold">System activity</h2>
@@ -428,7 +430,7 @@ export default function ActivityLog() {
           {/* Responsive table */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
-              <thead className="bg-[#FBF7ED] text-xs uppercase tracking-wide text-slate-500">
+              <thead className="bg-[#FBF7ED] text-xs uppercase tracking-wide text-slate-500 border-y-[1px] border-[#61197B]">
                 <tr>
                   <th className="px-5 py-4 font-semibold">Activity</th>
                   <th className="px-5 py-4 font-semibold">Performed by</th>
@@ -439,7 +441,7 @@ export default function ActivityLog() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#F0E8F2]">
+              <tbody className="divide-y divide-zinc-200">
                 {filteredActivities.map((item) => {
                   const Icon = item.icon;
 
@@ -485,10 +487,9 @@ export default function ActivityLog() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium ${
-                            categoryStyles[item.category] ||
+                          className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium ${categoryStyles[item.category] ||
                             "bg-slate-100 text-slate-700"
-                          }`}
+                            }`}
                         >
                           {item.category}
                         </span>
@@ -505,9 +506,8 @@ export default function ActivityLog() {
 
                       <td className="px-5 py-4">
                         <span
-                          className={`whitespace-nowrap rounded-full border px-2.5 py-1.5 text-xs font-semibold ${
-                            resultStyles[item.result]
-                          }`}
+                          className={`whitespace-nowrap rounded-full border px-2.5 py-1.5 text-xs font-semibold ${resultStyles[item.result]
+                            }`}
                         >
                           {item.result}
                         </span>
@@ -563,7 +563,7 @@ export default function ActivityLog() {
         </section>
 
         {/* Activity timeline */}
-        <section className="rounded-2xl border border-[#E8DDEC] bg-white p-5 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-[#F6B317]/20 p-3 text-[#8A5A00]">
               <Clock3 size={21} />
@@ -631,114 +631,16 @@ export default function ActivityLog() {
 
       {/* Activity detail modal */}
       {selectedActivity && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setSelectedActivity(null);
-            }
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="activity-detail-title"
-            className="w-full max-w-lg rounded-2xl border border-[#E8DDEC] bg-white p-5 shadow-2xl sm:p-7"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-semibold text-[#61197B]">
-                  {selectedActivity.id}
-                </p>
-                <h2
-                  id="activity-detail-title"
-                  className="mt-2 text-xl font-bold"
-                >
-                  {selectedActivity.action}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedActivity(null)}
-                aria-label="Close activity details"
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <p className="mt-4 text-sm leading-6 text-slate-600">
-              {selectedActivity.description}
-            </p>
-
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <Detail
-                label="Performed by"
-                value={selectedActivity.actor}
-              />
-              <Detail
-                label="Role"
-                value={selectedActivity.role}
-              />
-              <Detail
-                label="Category"
-                value={selectedActivity.category}
-              />
-              <Detail
-                label="Target"
-                value={selectedActivity.target}
-              />
-              <Detail
-                label="Date"
-                value={selectedActivity.date}
-              />
-              <Detail
-                label="Time"
-                value={selectedActivity.time}
-              />
-            </div>
-
-            <div className="mt-5 flex items-center justify-between rounded-xl bg-[#FBF7ED] p-4">
-              <span className="text-sm font-semibold">Action result</span>
-              <span
-                className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                  resultStyles[selectedActivity.result]
-                }`}
-              >
-                {selectedActivity.result}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSelectedActivity(null)}
-              className="mt-6 w-full rounded-xl bg-[#61197B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4E1263]"
-            >
-              Close details
-            </button>
-          </div>
-        </div>
+        <ActivityDetailsModal
+          selectedActivity={selectedActivity}
+          setSelectedActivity={setSelectedActivity}
+          resultStyles={resultStyles}
+        />
       )}
     </div>
   );
 }
 
-function MetricCard({ title, value, caption, icon: Icon, tone }) {
-  return (
-    <div className="rounded-2xl border border-[#E8DDEC] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-sm text-slate-500">{title}</p>
-          <p className="mt-3 text-3xl font-bold text-[#30163C]">{value}</p>
-          <p className="mt-2 text-xs text-slate-500">{caption}</p>
-        </div>
-        <div className={`rounded-xl p-3 ${tone}`}>
-          <Icon size={21} />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function FilterSelect({ icon: Icon, value, onChange, options }) {
   return (

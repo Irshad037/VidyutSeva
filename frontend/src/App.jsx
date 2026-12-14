@@ -5,6 +5,7 @@ import Layout from './layouts/Layout';
 import CommonRoutes from './CommonRoutes';
 import CitizenRoutes from './CitizenRoutes'; 
 import AdminRoutes from './AdminRoutes';
+import Technician from './Technician';
 
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,8 @@ const App = () => {
 
       {/*admin */}
       <Route path="/citizen/*" element={<CitizenRoutes />} />
+
+      <Route path="/technician/*" element={<Technician />} />
 
       {/*common */} 
       <Route path="/*" element={<CommonRoutes />} />
