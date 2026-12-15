@@ -1,11 +1,13 @@
 import React, { useState } from 'react' 
-import { Route, Routes } from 'react-router-dom'; 
+import { Navigate, Route, Routes } from 'react-router-dom'; 
 import About from './pages/about/About';  
-import Layout from './layouts/Layout';
-import CommonRoutes from './CommonRoutes';
-import CitizenRoutes from './CitizenRoutes'; 
-import AdminRoutes from './AdminRoutes';
-import Technician from './Technician';
+import Layout from './layouts/Layout';  
+import CommonRoutes from './routes/CommonRoutes';
+import Technician from './routes/TechnicianRoutes';
+import AdminRoutes from './routes/AdminRoutes';
+import CitizenRoutes from './routes/CitizenRoutes'; 
+import Login from './pages/auth/Login';
+import Signup from './pages/auth/Signup';
 
 const App = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,6 +16,11 @@ const App = () => {
   };
   return (
     <Routes>
+      {/*Auth */}
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+
       {/*admin */}
       <Route path="/admin/*" element={<AdminRoutes />} />
 
