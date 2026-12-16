@@ -1,8 +1,9 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { User, Mail, Phone, Lock, Eye, EyeOff } from "lucide-react"; 
+import { User, Mail, Phone, Lock, Eye, EyeOff } from "lucide-react";
 import AuthLayout from "./components/AuthLayout";
+import { useSignup } from "../../hooks/auth/useSignup";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -23,18 +24,22 @@ const Signup = () => {
     });
   };
 
+  const signupMutation = useSignup();
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
       return;
     }
 
-    // Connect signup API here.
-    console.log(formData);
+    const { confirmPassword, ...signupData } = formData;
 
-    navigate("/login");
+    signupMutation.mutate(signupData, {
+      onSuccess: () => {
+        navigate("/login");
+      },
+    });
   };
 
   const fields = [
@@ -112,10 +117,17 @@ const Signup = () => {
 
         <button
           type="submit"
-          className="w-full bg-[#61197B] hover:bg-[#4d1263] text-white py-3 rounded-xl font-semibold transition"
+          disabled={signupMutation.isPending}
+          className="cursor-pointer w-full bg-[#61197B] hover:bg-[#4d1263] disabled:opacity-60 text-white py-3 rounded-xl font-semibold transition"
         >
-          Create Account
+          {signupMutation.isPending ? "Creating Account..." : "Create Account"}
         </button>
+        {signupMutation.isError && (
+          <p className="text-red-500 text-sm text-center">
+            {signupMutation.error?.response?.data?.error ||
+              "Something went wrong. Please try again."}
+          </p>
+        )}
 
         <p className="text-center text-sm text-gray-600">
           Already have an account?{" "}

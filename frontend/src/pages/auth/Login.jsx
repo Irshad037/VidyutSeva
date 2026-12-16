@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
 import AuthLayout from "./components/AuthLayout";
+import { useLogin } from "../../hooks/auth/useLogin";
 
 const Login = () => {
   const navigate = useNavigate();
+  const loginMutation = useLogin();
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -14,6 +16,28 @@ const Login = () => {
     password: "",
   });
 
+
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    loginMutation.mutate(formData, {
+      onSuccess: (data) => {
+        const role = data.user.role;
+
+        if (role === "admin") {
+          navigate("/admin/dashboard");
+        } else if (role === "citizen") {
+          navigate("/citizen/complaint");
+        } else if (role === "technician") {
+          navigate("/technician/dashboard");
+        }
+
+        
+      },
+    });
+  };
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -21,20 +45,6 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      // TODO: Connect login API here
-      console.log(formData);
-
-      // Temporary navigation until backend integration
-      navigate("/citizen/dashboard");
-
-    } catch (error) {
-      console.error("Login failed:", error);
-    }
-  };
 
   return (
     <AuthLayout
@@ -126,10 +136,18 @@ const Login = () => {
         {/* Login Button */}
         <button
           type="submit"
-          className="w-full bg-[#61197B] hover:bg-[#4d1263] text-white py-3 rounded-xl font-semibold transition shadow-md hover:shadow-lg"
+          disabled={loginMutation.isPending}
+          className="cursor-pointer w-full bg-[#61197B] hover:bg-[#4d1263] text-white py-3 rounded-xl font-semibold transition shadow-md hover:shadow-lg"
         >
-          Login to Account
+          {loginMutation.isPending ? "Logging in..." : "Login to Account"}
         </button>
+        {loginMutation.isError && (
+          <p className="text-red-500 text-sm text-center">
+            {loginMutation.error?.response?.data?.error ||
+              "Something went wrong. Please try again."}
+          </p>
+        )}
+        
 
         {/* Signup Link */}
         <p className="text-center text-sm text-gray-600 pt-2">
