@@ -104,7 +104,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <button
                             onClick={handleLogout}
                             disabled={logoutMutation.isPending}
-                            className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-red-600 font-semibold border border-red-100 hover:bg-red-50 transition-all duration-300 disabled:opacity-50"
+                            className="cursor-pointer  w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-purple-700 font-semibold bg-[#FFFEF6] border border-[#D8C6E4] hover:bg-red-50 transition-all duration-300 disabled:opacity-50"
                         >
                             <LogOut size={20} />
 
