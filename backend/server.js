@@ -4,6 +4,8 @@ import 'dotenv/config'
 import cookieParser from 'cookie-parser';
 import connectMongoDB from './src/config/mongodb.js';
 import authRoutes from './src/routes/auth.route.js';
+import complaintRoutes from "./src/routes/complaint.routes.js";
+
 
 const app = express();
 
@@ -26,6 +28,7 @@ app.get('/', (req, res) => {
 
 
 app.use("/api/auth", authRoutes);
+app.use("/api/complaints", complaintRoutes);
 
 const PORT = process.env.PORT || 3000;
 

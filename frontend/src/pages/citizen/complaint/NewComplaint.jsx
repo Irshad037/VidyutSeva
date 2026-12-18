@@ -379,8 +379,8 @@ export default function NewComplaint() {
                     <option>Voltage fluctuation</option>
                     <option>Street light issue</option>
                     <option>Meter problem</option>
-                    <option>Billing issue</option>
-                    <option>New connection</option>
+                    <option>Electricity bill issue</option>
+                    <option>Voltage fluctuation</option>
                     <option>Other</option>
                   </select>
                 </div>
