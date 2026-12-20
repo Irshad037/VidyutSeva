@@ -8,6 +8,13 @@ const complaintSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    // User who registered this complaint
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      index: true,
+    },
 
     // Consumer information
     consumer: {
@@ -135,13 +142,13 @@ const complaintSchema = new mongoose.Schema(
     // Staff / repair team assignment
     assignedTeam: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Staff",
+       ref: "User",
       default: null,
     },
 
     assignedTechnician: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Staff",
+       ref: "User",
       default: null,
     },
 

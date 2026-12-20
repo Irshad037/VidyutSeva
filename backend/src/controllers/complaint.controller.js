@@ -4,7 +4,7 @@ import Complaint from "../models/complaint.model.js";
 import cloudinary from "../config/cloudinary.js";
 import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 
-const registerComplaint = async (req, res) => {
+export const registerComplaint = async (req, res) => {
     const uploadedImages = [];
 
     try {
@@ -68,6 +68,7 @@ const registerComplaint = async (req, res) => {
 
         // 7. Create complaint
         const complaint = await Complaint.create({
+            createdBy: req.user._id,
             complaintId,
             consumer,
             location,
@@ -112,5 +113,68 @@ const registerComplaint = async (req, res) => {
         });
     }
 };
+ 
 
-export { registerComplaint };
+// GET: Fetch logged-in citizen's complaints
+export const getMyComplaints = async (req, res) => {
+    try {
+        const complaints = await Complaint.find({
+            createdBy: req.user._id,
+        })
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.status(200).json({
+            success: true,
+            data: {
+                complaints,
+                total: complaints.length,
+            },
+        });
+
+    } catch (error) {
+        console.error("Get my complaints:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch complaints.",
+        });
+    }
+};
+
+// GET: Fetch single complaint details
+export const getComplaintById = async (req, res) => {
+    try {
+        const { complaintId } = req.params;
+
+        const complaint = await Complaint.findOne({
+            complaintId,
+            createdBy: req.user._id,
+        })
+            .populate("assignedTeam", "name email phone department designation")
+            .populate("assignedTechnician", "name email phone department designation")
+            .lean();
+
+        if (!complaint) {
+            return res.status(404).json({
+                success: false,
+                message: "Complaint not found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            data: { complaint },
+        });
+
+    } catch (error) {
+        console.error("Get complaint details:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch complaint details.",
+        });
+    }
+};
+
+ 
