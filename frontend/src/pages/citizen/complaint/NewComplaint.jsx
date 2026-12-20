@@ -11,14 +11,23 @@ import {
   UserRound,
   Phone,
   Mail,
-  Hash,
   MapPinned,
   ShieldCheck,
   Search,
+  X,
+  LoaderCircle,
 } from "lucide-react";
+import { toast } from "sonner";
+
 import Layout from "../../../layouts/Layout";
+import { useRegisterComplaint } from "../../../hooks/complaints/citizen/useRegisterComplaint";
 
 export default function NewComplaint() {
+  const {
+    mutate: submitComplaint,
+    isPending,
+  } = useRegisterComplaint();
+
   const [formData, setFormData] = useState({
     consumerNumber: "",
     name: "",
@@ -30,8 +39,14 @@ export default function NewComplaint() {
     category: "Power outage",
   });
 
-  const [image, setImage] = useState(null);
+  const [images, setImages] = useState([]);
   const [consumerFound, setConsumerFound] = useState(false);
+  const [isFetchingLocation, setIsFetchingLocation] = useState(false);
+
+  const [location, setLocation] = useState({
+    latitude: null,
+    longitude: null,
+  });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -42,36 +57,171 @@ export default function NewComplaint() {
     }));
   };
 
-  // Demo consumer lookup. Connect this to your API.
+  // Demo consumer lookup
   const handleConsumerLookup = () => {
-    if (formData.consumerNumber.trim()) {
-      setConsumerFound(true);
+    if (!formData.consumerNumber.trim()) {
+      toast.error("Please enter your consumer number.");
+      return;
     }
+
+    setConsumerFound(true);
+    toast.info("Demo lookup: Consumer verification is not connected yet.");
   };
 
+  // Image selection
+  const handleImageChange = (e) => {
+    const selectedFiles = Array.from(e.target.files || []);
+
+    if (images.length + selectedFiles.length > 5) {
+      toast.error("You can upload a maximum of 5 images.");
+      e.target.value = "";
+      return;
+    }
+
+    const validFiles = selectedFiles.filter((file) => {
+      if (!file.type.startsWith("image/")) {
+        toast.error(`${file.name} is not a valid image.`);
+        return false;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error(`${file.name} exceeds the 5 MB limit.`);
+        return false;
+      }
+
+      return true;
+    });
+
+    setImages((prev) => [...prev, ...validFiles]);
+    e.target.value = "";
+  };
+
+  const removeImage = (index) => {
+    setImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  // Get current location
+  const handleGetLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser.");
+      return;
+    }
+
+    setIsFetchingLocation(true);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        });
+
+        setIsFetchingLocation(false);
+        toast.success("Location captured successfully.");
+      },
+      (error) => {
+        setIsFetchingLocation(false);
+
+        toast.error(
+          error.code === error.PERMISSION_DENIED
+            ? "Location permission denied. Please allow location access."
+            : "Unable to get your location. Please try again."
+        );
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0,
+      }
+    );
+  };
+
+  // Register complaint
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!formData.consumerNumber.trim()) {
-      alert("Please enter your consumer number.");
+      toast.error("Please enter your consumer number.");
       return;
     }
 
-    if (!formData.name.trim() || !formData.mobile.trim()) {
-      alert("Please enter your name and mobile number.");
+    if (!formData.name.trim()) {
+      toast.error("Please enter your name.");
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(formData.mobile)) {
+      toast.error("Please enter a valid 10-digit mobile number.");
       return;
     }
 
     if (!formData.description.trim()) {
-      alert("Please describe your complaint.");
+      toast.error("Please describe your complaint.");
       return;
     }
 
-    // Replace with your backend API request.
-    console.log("Complaint data:", formData);
-    console.log("Uploaded image:", image);
+    const payload = new FormData();
 
-    alert("Form validated! Connect your complaint submission API.");
+    const consumer = {
+      consumerNumber: formData.consumerNumber.trim(),
+      consumerName: formData.name.trim(),
+      address: formData.address.trim(),
+      pincode: formData.pincode,
+      email: formData.email.trim(),
+      mobileNumber: formData.mobile,
+    };
+
+    const issueLocation = {
+      latitude: location.latitude,
+      longitude: location.longitude,
+      address: formData.address.trim(),
+    };
+
+    payload.append("consumer", JSON.stringify(consumer));
+    payload.append("location", JSON.stringify(issueLocation));
+    payload.append("description", formData.description.trim());
+    payload.append("category", formData.category);
+
+    images.forEach((file) => {
+      payload.append("images", file);
+    });
+
+
+    submitComplaint(payload, {
+      onSuccess: (response) => {
+        toast.success(
+          `Complaint registered successfully! ID: ${response.data.complaintId}`
+        );
+
+        setFormData({
+          consumerNumber: "",
+          name: "",
+          address: "",
+          pincode: "",
+          email: "",
+          mobile: "",
+          description: "",
+          category: "Power outage",
+        });
+
+        setImages([]);
+        setLocation({
+          latitude: null,
+          longitude: null,
+        });
+
+        setConsumerFound(false);
+      },
+
+      onError: (error) => {
+        console.error("Complaint registration error:", error);
+
+        toast.error(
+          error.response?.data?.message ||
+          "Failed to register complaint."
+        );
+      },
+    });
   };
 
   const inputClass =
@@ -82,12 +232,11 @@ export default function NewComplaint() {
 
   return (
     <Layout parentTitle="Complaint" currTitle="New-complaint">
-
       <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
+
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
           <div>
-
             <h1 className="mt-2 text-3xl font-bold text-[#2D103B] md:text-4xl">
               Tell us what happened
             </h1>
@@ -97,6 +246,7 @@ export default function NewComplaint() {
               right department.
             </p>
           </div>
+
 
           <button
             type="button"
@@ -109,10 +259,13 @@ export default function NewComplaint() {
 
         <form onSubmit={handleSubmit}>
           <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+
             {/* LEFT COLUMN */}
             <div className="space-y-6">
+
               {/* Consumer Information */}
               <section className="rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 md:p-6">
+
                 <div className="mb-6 flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0E3F5] text-[#61197B]">
                     <UserRound size={21} />
@@ -122,6 +275,7 @@ export default function NewComplaint() {
                     <h2 className="text-xl font-bold text-[#2D103B]">
                       Consumer information
                     </h2>
+
                     <p className="mt-1 text-sm text-[#6B4C7B]">
                       Enter your electricity connection details.
                     </p>
@@ -162,8 +316,7 @@ export default function NewComplaint() {
 
                   {consumerFound && (
                     <p className="mt-2 text-sm text-[#9A6500]">
-                      Demo lookup only. Verify the consumer details with the
-                      electricity provider to confirm the connection.
+                      Demo lookup only. Consumer verification is not connected.
                     </p>
                   )}
                 </div>
@@ -173,6 +326,7 @@ export default function NewComplaint() {
                   <label htmlFor="name" className={labelClass}>
                     Consumer name <span className="text-red-600">*</span>
                   </label>
+
                   <input
                     id="name"
                     name="name"
@@ -190,6 +344,7 @@ export default function NewComplaint() {
                   <label htmlFor="address" className={labelClass}>
                     Consumer address
                   </label>
+
                   <textarea
                     id="address"
                     name="address"
@@ -207,23 +362,27 @@ export default function NewComplaint() {
                   <label htmlFor="pincode" className={labelClass}>
                     Pincode
                   </label>
+
                   <div className="relative">
                     <MapPinned
                       size={18}
                       className="absolute left-3 top-1/2 -translate-y-1/2 text-[#786A7D]"
                     />
+
                     <input
                       id="pincode"
                       name="pincode"
                       value={formData.pincode}
-                      onChange={(e) =>
-                        handleChange({
-                          target: {
-                            name: "pincode",
-                            value: e.target.value.replace(/\D/g, "").slice(0, 6),
-                          },
-                        })
-                      }
+                      onChange={(e) => {
+                        const value = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 6);
+
+                        setFormData((prev) => ({
+                          ...prev,
+                          pincode: value,
+                        }));
+                      }}
                       placeholder="6-digit pincode"
                       inputMode="numeric"
                       maxLength={6}
@@ -238,11 +397,13 @@ export default function NewComplaint() {
                   <label htmlFor="email" className={labelClass}>
                     Email address
                   </label>
+
                   <div className="relative">
                     <Mail
                       size={18}
                       className="absolute left-3 top-1/2 -translate-y-1/2 text-[#786A7D]"
                     />
+
                     <input
                       id="email"
                       name="email"
@@ -261,17 +422,28 @@ export default function NewComplaint() {
                   <label htmlFor="mobile" className={labelClass}>
                     Mobile number <span className="text-red-600">*</span>
                   </label>
+
                   <div className="relative">
                     <Phone
                       size={18}
                       className="absolute left-3 top-1/2 -translate-y-1/2 text-[#786A7D]"
                     />
+
                     <input
                       id="mobile"
                       name="mobile"
                       type="tel"
                       value={formData.mobile}
-                      onChange={handleChange}
+                      onChange={(e) => {
+                        const value = e.target.value
+                          .replace(/\D/g, "")
+                          .slice(0, 10);
+
+                        setFormData((prev) => ({
+                          ...prev,
+                          mobile: value,
+                        }));
+                      }}
                       placeholder="10-digit mobile number"
                       inputMode="numeric"
                       autoComplete="tel"
@@ -282,20 +454,23 @@ export default function NewComplaint() {
                   </div>
                 </div>
 
-                {/* Authentication Status */}
+                {/* Aadhaar Authentication */}
                 <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#E3D4E8] bg-[#F5EDF7] p-4">
                   <ShieldCheck
                     size={22}
                     className="shrink-0 text-[#61197B]"
                   />
+
                   <div>
                     <h3 className="font-semibold text-[#2D103B]">
                       Aadhaar authentication
                     </h3>
+
                     <p className="mt-1 text-sm leading-6 text-[#6B4C7B]">
                       Authentication status will be displayed after integration
                       with an authorized verification service.
                     </p>
+
                     <span className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-xs text-[#786A7D]">
                       Not verified
                     </span>
@@ -309,6 +484,7 @@ export default function NewComplaint() {
                   Complaint details
                 </h2>
 
+                {/* Description */}
                 <div className="mt-5">
                   <label htmlFor="description" className={labelClass}>
                     Describe your complaint{" "}
@@ -333,11 +509,12 @@ export default function NewComplaint() {
                   </div>
                 </div>
 
+                {/* Voice and Image Upload */}
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() =>
-                      alert("Connect a speech-to-text service for voice complaints.")
+                      toast.info("Voice complaint feature is coming soon.")
                     }
                     className="flex items-center gap-2 rounded-xl border border-[#D8C6E4] px-4 py-3 text-sm text-[#2D103B] hover:bg-[#F5EDF7]"
                   >
@@ -347,26 +524,53 @@ export default function NewComplaint() {
 
                   <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D8C6E4] px-4 py-3 text-sm text-[#2D103B] hover:bg-[#F5EDF7]">
                     <ImagePlus size={18} />
-                    {image ? "Change image" : "Upload image"}
+                    Upload images
+
                     <input
                       type="file"
                       accept="image/*"
+                      multiple
                       className="hidden"
-                      onChange={(e) => setImage(e.target.files?.[0] || null)}
+                      onChange={handleImageChange}
                     />
                   </label>
                 </div>
 
-                {image && (
-                  <p className="mt-3 break-all text-sm text-[#61197B]">
-                    Selected image: {image.name}
-                  </p>
+                {/* Selected Images */}
+                {images.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    {images.map((file, index) => (
+                      <div
+                        key={`${file.name}-${index}`}
+                        className="flex items-center justify-between gap-3 rounded-lg bg-[#F5EDF7] p-3"
+                      >
+                        <p className="break-all text-sm text-[#61197B]">
+                          {file.name}
+                        </p>
+
+                        <button
+                          type="button"
+                          onClick={() => removeImage(index)}
+                          className="shrink-0 text-red-600 hover:text-red-800"
+                          aria-label={`Remove ${file.name}`}
+                        >
+                          <X size={18} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 )}
 
+                <p className="mt-2 text-xs text-[#786A7D]">
+                  Maximum 5 images, 5 MB each.
+                </p>
+
+                {/* Category */}
                 <div className="mt-6">
                   <label htmlFor="category" className={labelClass}>
                     Complaint category
                   </label>
+
                   <select
                     id="category"
                     name="category"
@@ -374,29 +578,42 @@ export default function NewComplaint() {
                     onChange={handleChange}
                     className={inputClass}
                   >
-                    <option>Power outage</option>
-                    <option>Transformer failure</option>
-                    <option>Voltage fluctuation</option>
-                    <option>Street light issue</option>
-                    <option>Meter problem</option>
-                    <option>Electricity bill issue</option>
-                    <option>Voltage fluctuation</option>
-                    <option>Other</option>
+                    <option value="Power outage">Power outage</option>
+                    <option value="Transformer issue">Transformer issue</option>
+                    <option value="Voltage fluctuation">Voltage fluctuation</option>
+                    <option value="Streetlight issue">Streetlight issue</option>
+                    <option value="Meter issue">Meter issue</option>
+                    <option value="Electricity bill issue">
+                      Electricity bill issue
+                    </option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
 
+                {/* Submit */}
                 <button
                   type="submit"
-                  className="mt-7 flex items-center justify-center gap-2 rounded-xl bg-[#61197B] px-6 py-3 font-medium text-white transition hover:bg-[#4E1263]"
+                  disabled={isPending}
+                  className="mt-7 flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl bg-[#61197B] px-6 py-3 font-medium text-white transition hover:bg-[#4E1263] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
-                  Submit complaint
-                  <ArrowRight size={18} />
+                  {isPending ? (
+                    <>
+                      <LoaderCircle size={18} className="animate-spin" />
+                      Submitting...
+                    </>
+                  ) : (
+                    <>
+                      Submit Complaint
+                      <ArrowRight size={18} />
+                    </>
+                  )}
                 </button>
               </section>
             </div>
 
             {/* RIGHT COLUMN */}
             <div className="space-y-6">
+
               {/* Location */}
               <section className="overflow-hidden rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6]">
                 <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -404,45 +621,86 @@ export default function NewComplaint() {
                     <h3 className="font-bold text-[#2D103B]">
                       Issue location
                     </h3>
+
                     <p className="mt-1 text-sm text-[#6B4C7B]">
                       Where is the problem?
                     </p>
                   </div>
 
+
                   <button
                     type="button"
-                    onClick={() =>
-                      alert("Connect browser geolocation to select your location.")
-                    }
-                    className="flex items-center justify-center gap-2 rounded-xl border border-[#D8C6E4] px-3 py-2 text-sm hover:bg-[#F5EDF7]"
+                    onClick={handleGetLocation}
+                    disabled={isFetchingLocation}
+                    className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-[#D8C6E4] px-3 py-2 text-sm hover:bg-[#F5EDF7] disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <LocateFixed size={16} />
-                    Use my location
+                    {isFetchingLocation ? (
+                      <>
+                        <LoaderCircle size={16} className="animate-spin" />
+                        Fetching location...
+                      </>
+                    ) : (
+                      <>
+                        <LocateFixed size={16} />
+                        {location.latitude !== null
+                          ? "Update location"
+                          : "Use my location"}
+                      </>
+                    )}
                   </button>
                 </div>
 
-                {/* Decorative map placeholder */}
+                {/* Map placeholder */}
                 <div className="relative h-64 bg-[#D9EEF8] sm:h-72">
                   <div className="absolute inset-0 bg-[linear-gradient(#7DB7D6_1px,transparent_1px),linear-gradient(90deg,#7DB7D6_1px,transparent_1px)] bg-[size:42px_42px] opacity-30" />
 
                   <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#D6C2E8]">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F6B317]">
-                        <MapPin size={24} className="text-[#3A2200]" />
-                      </div>
-                    </div>
-                    <div className="mt-3 whitespace-nowrap rounded-xl bg-white px-4 py-2 text-sm shadow">
-                      Select your issue location
-                    </div>
+
+                    {isFetchingLocation ? (
+                      <>
+                        <LoaderCircle
+                          size={42}
+                          className="mx-auto animate-spin text-[#61197B]"
+                        />
+
+                        <div className="mt-4 rounded-xl bg-white px-4 py-2 text-sm shadow">
+                          Fetching your location...
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#D6C2E8]">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F6B317]">
+                            <MapPin size={24} className="text-[#3A2200]" />
+                          </div>
+                        </div>
+
+                        <div className="mt-3 whitespace-nowrap rounded-xl bg-white px-4 py-2 text-sm shadow">
+                          {location.latitude !== null
+                            ? "Location captured"
+                            : "Select your issue location"}
+                        </div>
+                      </>
+                    )}
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2 p-5 text-sm text-[#61197B]">
                   <MapPin size={18} className="shrink-0" />
-                  <span>
-                    Select a location to provide the address of the electricity
-                    issue.
-                  </span>
+
+                  <div>
+                    {location.latitude !== null ? (
+                      <>
+                        <p>Latitude: {location.latitude.toFixed(6)}</p>
+                        <p>Longitude: {location.longitude.toFixed(6)}</p>
+                      </>
+                    ) : (
+                      <span>
+                        Use your location to capture the coordinates of the
+                        electricity issue.
+                      </span>
+                    )}
+                  </div>
                 </div>
               </section>
 
@@ -450,7 +708,10 @@ export default function NewComplaint() {
               <section className="rounded-3xl border border-[#D8C6E4] bg-[#EFDFF3] p-6">
                 <div className="flex items-center gap-3 text-[#61197B]">
                   <Sparkles size={21} />
-                  <h3 className="font-bold">Smart routing</h3>
+
+                  <h3 className="font-bold">
+                    Smart routing
+                  </h3>
                 </div>
 
                 <p className="mt-3 text-sm leading-7 text-[#5E4A67]">
@@ -464,6 +725,7 @@ export default function NewComplaint() {
                 <h3 className="font-semibold text-[#2D103B]">
                   Need assistance?
                 </h3>
+
                 <p className="mt-2 text-sm leading-6 text-[#6B4C7B]">
                   For electricity-related assistance, contact your electricity
                   provider through its official customer support channels.
@@ -474,6 +736,5 @@ export default function NewComplaint() {
         </form>
       </div>
     </Layout>
-
   );
 }

@@ -3,8 +3,13 @@
 import React from "react";
 import { Bell, ChevronDown, Menu, UserRound } from "lucide-react";
 import { FiMoon } from "react-icons/fi";
+import { useAuth } from "../../hooks/auth/useAuth";
 
 const Header = ({ parentTitle = "", currTitle = "Create Complaint", toggleSidebar }) => {
+  const { data, isPending } = useAuth();
+   const userRole = data?.user.role;
+    
+   
   return (
     <header className="w-full px-2 pt-1">
 
@@ -88,7 +93,7 @@ const Header = ({ parentTitle = "", currTitle = "Create Complaint", toggleSideba
             </div>
 
             <span className="text-[16px] font-medium fontcorm text-black">
-              Citizen
+              {userRole}
             </span>
           </div>
 

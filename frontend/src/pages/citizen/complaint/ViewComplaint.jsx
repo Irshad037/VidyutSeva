@@ -1,216 +1,411 @@
 
 import React from "react";
 import {
-  Globe,
-  ChevronDown,
-  Check,
-  Zap,
-  MapPin,
-  Plus,
-  Paperclip,
+    Globe,
+    ChevronDown,
+    Check,
+    Zap,
+    MapPin,
+    Plus,
+    Paperclip,
+    LoaderCircle,
+    AlertCircle,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import Layout from "../../../layouts/Layout";
+import { useNavigate, useParams } from "react-router-dom";
+
+import Layout from "../../../layouts/Layout"; 
+import { useComplaintDetails } from "../../../hooks/complaints/citizen/useComplaintDetails";
 
 const ViewComplaint = () => {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
+    const { complaintId } = useParams();
+    console.log("Complaint ID from URL:", complaintId);
 
-  const steps = [
-    {
-      title: "Complaint registered",
-      time: "Today, 10:42 AM",
-      status: "completed",
-    },
-    {
-      title: "AI analysis completed",
-      time: "Today, 10:43 AM",
-      status: "completed",
-    },
-    {
-      title: "Technician assigned",
-      time: "Today, 10:48 AM",
-      status: "completed",
-    },
-    {
-      title: "Repair work started",
-      time: "In progress",
-      status: "active",
-    },
-    {
-      title: "Resolved",
-      time: "Pending",
-      status: "pending",
-    },
-  ];
+    const {
+        data,
+        isPending,
+        isError,
+        error,
+        refetch,
+        isFetching,
+    } = useComplaintDetails(complaintId);
 
-  return (
-    <Layout parentTitle="Complaint > View-complaint" currTitle="ID1">
+    const complaint = data?.data?.complaint;
 
-      <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold text-[#29113A]">
-              Complaint status
-            </h1>
+    const formatDate = (date) => {
+        if (!date) return "Not recorded";
 
-            <p className="mt-3 text-[#75647B]">
-              Follow the progress of your complaint from registration to
-              resolution.
-            </p>
-          </div>
+        return new Date(date).toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+    };
 
-          <button
-            type="button"
-            className="hidden sm:flex items-center gap-2 text-sm text-[#29113A]"
-          >
-            <Globe size={18} className="text-[#75647B]" />
-            English
-            <ChevronDown size={15} />
-            <ChevronDown size={15} className="text-[#75647B]" />
-          </button>
-        </div>
+    const statusOrder = [
+        "Pending",
+        "Under Review",
+        "Assigned",
+        "In Progress",
+        "Resolved",
+    ];
 
-        {/* Main Content */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Complaint Timeline */}
-          <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-6 md:p-9 shadow-sm">
-            {/* Complaint ID */}
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-sm text-[#75647B]">Complaint ID</p>
+    const currentStatus = complaint?.status;
+    const currentIndex = statusOrder.indexOf(currentStatus);
 
-                <h2 className="mt-2 font-bold text-[#29113A]">
-                  URJ-2024-08241
-                </h2>
-              </div>
+    const steps = [
+        {
+            title: "Complaint registered",
+            completed: true,
+            time: formatDate(complaint?.createdAt),
+        },
+        {
+            title: "AI analysis completed",
+            completed: Boolean(complaint?.aiAnalysis?.processedAt),
+            time: formatDate(complaint?.aiAnalysis?.processedAt),
+        },
+        {
+            title: "Technician assigned",
+            completed: Boolean(complaint?.assignedTechnician) ||
+                ["In Progress", "Resolved"].includes(currentStatus),
+            time: "Assignment timestamp not available",
+        },
+        {
+            title: "Repair work started",
+            completed: ["In Progress", "Resolved"].includes(currentStatus),
+            time: ["In Progress", "Resolved"].includes(currentStatus)
+                ? "Work started (exact time not recorded)"
+                : "Pending",
+        },
+        {
+            title: "Resolved",
+            completed: currentStatus === "Resolved",
+            time: complaint?.resolvedAt
+                ? formatDate(complaint.resolvedAt)
+                : "Pending",
+        },
+    ];
 
-              <span className="rounded-full bg-[#FFF0C2] px-4 py-1 text-sm font-semibold text-[#29113A]">
-                In progress
-              </span>
-            </div>
+    // Loading
+    if (isPending) {
+        return (
+            <Layout parentTitle="Complaint" currTitle="View-complaint">
+                <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#F7F2E8]">
+                    <LoaderCircle
+                        size={40}
+                        className="animate-spin text-[#61197B]"
+                    />
+                    <p className="mt-4 text-[#75647B]">
+                        Loading complaint details...
+                    </p>
+                </div>
+            </Layout>
+        );
+    }
 
-            <div className="my-7 border-t border-[#DECBE5]" />
+    // Error
+    if (isError || !complaint) {
+        return (
+            <Layout parentTitle="Complaint" currTitle="View-complaint">
+                <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#F7F2E8] px-4 text-center">
+                    <AlertCircle size={42} className="text-red-500" />
 
-            {/* Timeline */}
-            <div>
-              {steps.map((step, index) => {
-                const completed = step.status === "completed";
-                const active = step.status === "active";
-                const last = index === steps.length - 1;
+                    <h2 className="mt-4 text-xl font-bold text-[#29113A]">
+                        Unable to load complaint
+                    </h2>
 
-                return (
-                  <div key={step.title} className="flex gap-4">
-                    {/* Timeline Icon and Line */}
-                    <div className="flex flex-col items-center">
-                      <div
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 ${completed
-                            ? "border-[#61197B] bg-[#61197B] text-white"
-                            : active
-                              ? "border-[#DECBE5] bg-white text-[#61197B]"
-                              : "border-[#F0DDF6] bg-[#F0DDF6] text-[#806B8A]"
-                          }`}
-                      >
-                        {completed ? (
-                          <Check size={19} />
-                        ) : active ? (
-                          <Zap size={19} />
-                        ) : (
-                          <Check size={19} />
+                    <p className="mt-2 text-sm text-[#75647B]">
+                        {error?.response?.data?.message ||
+                            "Complaint not found or you don't have access to it."}
+                    </p>
+
+                    <button
+                        onClick={() => refetch()}
+                        disabled={isFetching}
+                        className="mt-5 rounded-lg bg-[#61197B] px-5 py-2 text-white"
+                    >
+                        {isFetching ? "Retrying..." : "Try again"}
+                    </button>
+                </div>
+            </Layout>
+        );
+    }
+
+    const statusStyle =
+        currentStatus === "Resolved"
+            ? "bg-green-100 text-green-700"
+            : currentStatus === "Rejected"
+                ? "bg-red-100 text-red-700"
+                : currentStatus === "In Progress" ||
+                    currentStatus === "Assigned"
+                    ? "bg-orange-100 text-orange-700"
+                    : "bg-[#FFF0C2] text-[#29113A]";
+
+    const assignedTeam =
+        complaint.assignedTeam?.name ||
+        complaint.assignedTeam?.department ||
+        "Not assigned yet";
+
+    const assignedTechnician =
+        complaint.assignedTechnician?.name ||
+        "Not assigned yet";
+
+    return (
+        <Layout parentTitle="Complaint" currTitle={complaint.complaintId}>
+            <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
+
+                {/* Header */}
+                <div className="flex items-start justify-between gap-4">
+                    <div>
+                        <h1 className="text-3xl font-bold text-[#29113A] md:text-4xl">
+                            Complaint status
+                        </h1>
+
+                        <p className="mt-3 text-[#75647B]">
+                            Follow the progress of your complaint from registration to resolution.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="hidden items-center gap-2 text-sm text-[#29113A] sm:flex"
+                    >
+                        <Globe size={18} className="text-[#75647B]" />
+                        English
+                        <ChevronDown size={15} />
+                    </button>
+                </div>
+
+                {/* Main Content */}
+                <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+                    {/* Complaint Timeline */}
+                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-6 shadow-sm md:p-9">
+
+                        {/* Complaint ID */}
+                        <div className="flex items-start justify-between gap-3">
+                            <div>
+                                <p className="text-sm text-[#75647B]">
+                                    Complaint ID
+                                </p>
+
+                                <h2 className="mt-2 font-bold text-[#29113A]">
+                                    {complaint.complaintId}
+                                </h2>
+                            </div>
+
+                            <span className={`rounded-full px-4 py-1 text-sm font-semibold ${statusStyle}`}>
+                                {currentStatus}
+                            </span>
+                        </div>
+
+                        <div className="my-7 border-t border-[#DECBE5]" />
+
+                        {/* Timeline */}
+                        <div>
+                            {steps.map((step, index) => {
+                                const last = index === steps.length - 1;
+
+                                const active =
+                                    !step.completed &&
+                                    (
+                                        (index === 1 && currentStatus === "Pending") ||
+                                        (index === 2 && currentStatus === "Assigned") ||
+                                        (index === 3 && currentStatus === "In Progress") ||
+                                        (index === 4 && currentStatus === "Resolved")
+                                    );
+
+                                return (
+                                    <div key={step.title} className="flex gap-4">
+
+                                        <div className="flex flex-col items-center">
+                                            <div
+                                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 ${
+                                                    step.completed
+                                                        ? "border-[#61197B] bg-[#61197B] text-white"
+                                                        : active
+                                                            ? "border-[#61197B] bg-white text-[#61197B]"
+                                                            : "border-[#F0DDF6] bg-[#F0DDF6] text-[#806B8A]"
+                                                }`}
+                                            >
+                                                {step.completed ? (
+                                                    <Check size={19} />
+                                                ) : (
+                                                    <Zap size={19} />
+                                                )}
+                                            </div>
+
+                                            {!last && (
+                                                <div
+                                                    className={`min-h-[54px] w-0.5 ${
+                                                        step.completed
+                                                            ? "bg-[#61197B]"
+                                                            : "bg-[#DECBE5]"
+                                                    }`}
+                                                />
+                                            )}
+                                        </div>
+
+                                        <div className="pb-8 pt-2">
+                                            <h3
+                                                className={`font-bold ${
+                                                    active
+                                                        ? "text-[#61197B]"
+                                                        : "text-[#29113A]"
+                                                }`}
+                                            >
+                                                {step.title}
+                                            </h3>
+
+                                            <p className="mt-2 text-sm text-[#75647B]">
+                                                {step.time}
+                                            </p>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {currentStatus === "Rejected" && (
+                            <div className="mt-3 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+                                This complaint has been rejected. Please contact support for more information.
+                            </div>
                         )}
-                      </div>
-
-                      {!last && (
-                        <div
-                          className={`w-0.5 min-h-[54px] ${completed ? "bg-[#61197B]" : "bg-[#DECBE5]"
-                            }`}
-                        />
-                      )}
                     </div>
 
-                    {/* Timeline Text */}
-                    <div className="pt-2 pb-8">
-                      <h3
-                        className={`font-bold ${active ? "text-[#61197B]" : "text-[#29113A]"
-                          }`}
-                      >
-                        {step.title}
-                      </h3>
+                    {/* Right Side */}
+                    <div className="space-y-6">
 
-                      <p className="mt-2 text-sm text-[#75647B]">
-                        {step.time}
-                      </p>
+                        {/* Complaint Summary */}
+                        <div className="rounded-2xl border border-[#DECBE5] bg-[#FFFCF5] p-6 shadow-sm">
+                            <h2 className="text-lg font-bold text-[#29113A]">
+                                Complaint summary
+                            </h2>
+
+                            <div className="mt-6 space-y-5">
+
+                                <div>
+                                    <p className="text-sm text-[#75647B]">
+                                        Issue
+                                    </p>
+
+                                    <p className="mt-2 text-[#29113A]">
+                                        {complaint.description}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-[#75647B]">
+                                        Category
+                                    </p>
+
+                                    <p className="mt-2 text-[#29113A]">
+                                        {complaint.category}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-[#75647B]">
+                                        Location
+                                    </p>
+
+                                    <p className="mt-2 flex items-center gap-2 text-[#29113A]">
+                                        <MapPin size={17} className="shrink-0 text-[#61197B]" />
+                                        {complaint.location?.address ||
+                                            complaint.consumer?.address ||
+                                            "Location not provided"}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-[#75647B]">
+                                        Priority
+                                    </p>
+
+                                    <p className="mt-2 font-semibold text-[#29113A]">
+                                        {complaint.priority}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-[#75647B]">
+                                        Assigned team
+                                    </p>
+
+                                    <p className="mt-2 text-[#29113A]">
+                                        {assignedTeam}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-[#75647B]">
+                                        Assigned technician
+                                    </p>
+
+                                    <p className="mt-2 text-[#29113A]">
+                                        {assignedTechnician}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Uploaded Images */}
+                        {complaint.images?.length > 0 && (
+                            <div className="rounded-2xl border border-[#DECBE5] bg-[#FFFCF5] p-6 shadow-sm">
+                                <h2 className="font-bold text-[#29113A]">
+                                    Uploaded evidence
+                                </h2>
+
+                                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                    {complaint.images.map((image) => (
+                                        <a
+                                            key={image._id || image.publicId}
+                                            href={image.url}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                        >
+                                            <img
+                                                src={image.url}
+                                                alt="Complaint evidence"
+                                                className="h-28 w-full rounded-lg border border-[#DECBE5] object-cover"
+                                            />
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Register Another Complaint */}
+                        <button
+                            type="button"
+                            onClick={() => navigate("/citizen/complaint")}
+                            className="flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl border border-[#DECBE5] px-4 py-3 text-[#29113A] transition hover:bg-[#F4E8F6]"
+                        >
+                            <Plus size={18} />
+                            Register another complaint
+                        </button>
+
+                        {/* Help */}
+                        <div className="flex items-center gap-3 rounded-2xl bg-[#F4E5F3] p-5 text-sm text-[#61197B]">
+                            <Paperclip size={18} />
+
+                            <span>
+                                Need help? Call{" "}
+                                <a
+                                    href="tel:1912"
+                                    className="ml-1 font-bold text-[#29113A] hover:underline"
+                                >
+                                    1912
+                                </a>
+                            </span>
+                        </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Side */}
-          <div className="space-y-6">
-            {/* Complaint Summary */}
-            <div className="rounded-2xl border border-[#DECBE5] bg-[#FFFCF5] p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-[#29113A]">
-                Complaint summary
-              </h2>
-
-              <div className="mt-6 space-y-5">
-                <div>
-                  <p className="text-sm text-[#75647B]">Issue</p>
-                  <p className="mt-2 text-[#29113A]">
-                    No electricity in Bandra West since last night
-                  </p>
                 </div>
-
-                <div>
-                  <p className="text-sm text-[#75647B]">Location</p>
-
-                  <p className="mt-2 flex items-center gap-2 text-[#29113A]">
-                    <MapPin size={17} className="text-[#61197B]" />
-                    14th Road, Bandra West
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-sm text-[#75647B]">Assigned team</p>
-                  <p className="mt-2 text-[#29113A]">
-                    MSEDCL · Bandra Division
-                  </p>
-                </div>
-              </div>
             </div>
-
-            {/* Register Another Complaint */}
-            <button
-              type="button"
-              onClick={() => navigate("/citizen/complaint")}
-              className="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl border border-[#DECBE5] px-4 py-3 text-[#29113A] transition hover:bg-[#F4E8F6]"
-            >
-              <Plus size={18} />
-              Register another complaint
-            </button>
-
-            {/* Help */}
-            <div className="flex items-center gap-3 rounded-2xl bg-[#F4E5F3] p-5 text-sm text-[#61197B]">
-              <Paperclip size={18} />
-
-              <span>
-                Need help? Call{" "}
-                <a
-                  href="tel:1912"
-                  className="ml-1 font-bold text-[#29113A] hover:underline"
-                >
-                  1912
-                </a>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Layout>
-
-  );
+        </Layout>
+    );
 };
 
 export default ViewComplaint;

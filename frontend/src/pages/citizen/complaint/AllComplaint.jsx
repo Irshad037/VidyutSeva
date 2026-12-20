@@ -1,191 +1,324 @@
 
 import React, { useState } from "react";
 import {
-  Plus,
-  ClipboardList,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  ArrowRight,
+    Plus,
+    ClipboardList,
+    Search,
+    SlidersHorizontal,
+    Sparkles,
+    ArrowRight,
+    LoaderCircle,
+    RefreshCw,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import Layout from "../../../layouts/Layout";
+
+import Layout from "../../../layouts/Layout"; 
+import { useMyComplaints } from "../../../hooks/complaints/citizen/useMyComplaints";
 
 const AllComplaint = () => {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
+    const navigate = useNavigate();
+    const [search, setSearch] = useState("");
 
-  // Sample data — replace with API data later
-  const complaints = [
-    {
-      id: "VS-1024",
-      category: "Power outage",
-      location: "Bandra West, Mumbai",
-      status: "In progress",
-      priority: "High",
-      aiSummary:
-        "Possible area-level power failure. Similar reports detected nearby.",
-    },
-  ];
+    const {
+        data,
+        isPending,
+        isError,
+        error,
+        refetch,
+        isFetching,
+    } = useMyComplaints();
 
-  const filteredComplaints = complaints.filter(
-    (complaint) =>
-      complaint.id.toLowerCase().includes(search.toLowerCase()) ||
-      complaint.category.toLowerCase().includes(search.toLowerCase()) ||
-      complaint.location.toLowerCase().includes(search.toLowerCase())
-  );
+    // Actual API data
+    const complaints = data?.data?.complaints || [];
 
-  return (
-    <Layout parentTitle="Complaint" currTitle="View-complaint">
+    // Statistics
+    const totalComplaints = complaints.length;
 
-      <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-4">
-          <div>  
-            <h1 className="mt-2 text-3xl font-bold text-[#2D1738]">
-              My Complaints
-            </h1>
+    const inProgressComplaints = complaints.filter(
+        (complaint) =>
+            !["Resolved", "Rejected"].includes(complaint.status)
+    ).length;
 
-            <p className="mt-2 text-[#786A7D]">
-              Track your electricity service requests.
-            </p>
-          </div>
+    const resolvedComplaints = complaints.filter(
+        (complaint) => complaint.status === "Resolved"
+    ).length;
 
-          <button
-            onClick={() => navigate("/citizen/complaint")}
-            aria-label="Create complaint"
-            className="cursor-pointer flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#61197B] text-white transition hover:bg-[#7B3097]"
-          >
-            <Plus size={22} />
-          </button>
-        </div>
+    // Search complaints
+    const filteredComplaints = complaints.filter((complaint) => {
+        const searchValue = search.toLowerCase();
 
-        {/* Statistics */}
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6]  p-4 sm:col-span-2">
-            <div className="flex items-center justify-between">
-              <p className="text-[#786A7D]">Total complaints</p>
-              <ClipboardList size={20} className="text-[#61197B]" />
-            </div>
-            <h2 className="mt-2 text-3xl font-bold text-[#2D1738]">12</h2>
-            <p className="mt-1 text-sm text-[#786A7D]">
-              All submitted requests
-            </p>
-          </div>
+        return (
+            complaint.complaintId?.toLowerCase().includes(searchValue) ||
+            complaint.category?.toLowerCase().includes(searchValue) ||
+            complaint.location?.address?.toLowerCase().includes(searchValue) ||
+            complaint.description?.toLowerCase().includes(searchValue)
+        );
+    });
 
-          <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
-            <p className="text-[#786A7D]">In progress</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#A66A00]">3</h2>
-          </div>
+    // Status styling
+    const getStatusStyle = (status) => {
+        switch (status) {
+            case "Resolved":
+                return "bg-green-100 text-green-700";
 
-          <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
-            <p className="text-[#786A7D]">Resolved</p>
-            <h2 className="mt-2 text-2xl font-bold text-[#287547]">9</h2>
-          </div>
-        </div>
+            case "Rejected":
+                return "bg-red-100 text-red-700";
 
-        {/* Complaint List */}
-        <div className="mt-4 rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
-          {/* Search */}
-          <div className="flex items-center gap-3 border-b border-[#EDE3F0] pb-4">
-            <Search size={20} className="shrink-0 text-[#786A7D]" />
+            case "In Progress":
+            case "Assigned":
+                return "bg-orange-100 text-orange-700";
 
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search complaint ID or issue"
-              className="w-full bg-transparent text-[#2D1738] outline-none placeholder:text-[#786A7D]"
-            />
+            case "Under Review":
+                return "bg-blue-100 text-blue-700";
 
-            <button
-              type="button"
-              aria-label="Filter complaints"
-              className="text-[#61197B] transition hover:text-[#7B3097]"
-            >
-              <SlidersHorizontal size={20} />
-            </button>
-          </div>
+            default:
+                return "bg-yellow-100 text-yellow-700";
+        }
+    };
 
-          {/* Complaints */}
-          <div className="mt-5 space-y-5">
-            {filteredComplaints.length > 0 ? (
-              filteredComplaints.map((complaint) => (
-                <div key={complaint.id}>
-                  <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+    return (
+        <Layout parentTitle="Complaint" currTitle="View-complaint">
+            <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
+
+                {/* Header */}
+                <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-sm text-[#61197B]">
-                        {complaint.id}
-                      </p>
+                        <h1 className="mt-2 text-3xl font-bold text-[#2D1738]">
+                            My Complaints
+                        </h1>
 
-                      <h3 className="mt-1 text-lg font-semibold text-[#2D1738]">
-                        {complaint.category}
-                      </h3>
-
-                      <p className="mt-1 text-sm text-[#786A7D]">
-                        {complaint.location}
-                      </p>
+                        <p className="mt-2 text-[#786A7D]">
+                            Track your electricity service requests.
+                        </p>
                     </div>
 
-                    <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
-                      <span className="rounded-full bg-[#FFE8DC] px-3 py-1 text-sm font-medium text-[#B54708]">
-                        {complaint.status}
-                      </span>
-
-                      <span className="text-sm text-[#786A7D]">
-                        {complaint.priority} priority
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* AI Analysis */}
-                  <div className="mt-4 rounded-lg bg-[#F5EDF7] p-4">
-                    <div className="flex items-center gap-2 text-[#61197B]">
-                      <Sparkles size={20} />
-                      <h4 className="font-semibold">AI issue detected</h4>
-                    </div>
-
-                    <p className="mt-3 text-sm leading-6 text-[#5F5066]">
-                      {complaint.aiSummary}
-                    </p>
-                  </div>
-
-                  {/* Details */}
-                  <button
-                    onClick={() =>
-                      navigate(`/citizen/view-complaint/${complaint.id}`)
-                    }
-                    className="mt-4 cursor-pointer flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-3 font-semibold text-white transition hover:bg-[#333333]"
-                  >
-                    View complaint details
-                    <ArrowRight size={18} />
-                  </button>
+                    <button
+                        onClick={() => navigate("/citizen/complaint")}
+                        aria-label="Create complaint"
+                        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#61197B] text-white transition hover:bg-[#7B3097]"
+                    >
+                        <Plus size={22} />
+                    </button>
                 </div>
-              ))
-            ) : (
-              <div className="py-10 text-center">
-                <ClipboardList
-                  size={36}
-                  className="mx-auto text-[#B8A5C2]"
-                />
-                <p className="mt-3 font-medium text-[#2D1738]">
-                  No complaints found
-                </p>
-                <p className="mt-1 text-sm text-[#786A7D]">
-                  Try another complaint ID or search term.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
 
-        <p className="mt-4 text-xs text-[#786A7D]">
-          Showing sample complaint data for demonstration.
-        </p>
-      </div>
-    </Layout>
+                {/* Statistics */}
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-  );
+                    <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4 sm:col-span-2">
+                        <div className="flex items-center justify-between">
+                            <p className="text-[#786A7D]">
+                                Total complaints
+                            </p>
+
+                            <ClipboardList size={20} className="text-[#61197B]" />
+                        </div>
+
+                        <h2 className="mt-2 text-3xl font-bold text-[#2D1738]">
+                            {totalComplaints}
+                        </h2>
+
+                        <p className="mt-1 text-sm text-[#786A7D]">
+                            All submitted requests
+                        </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
+                        <p className="text-[#786A7D]">In progress</p>
+
+                        <h2 className="mt-2 text-2xl font-bold text-[#A66A00]">
+                            {inProgressComplaints}
+                        </h2>
+                    </div>
+
+                    <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
+                        <p className="text-[#786A7D]">Resolved</p>
+
+                        <h2 className="mt-2 text-2xl font-bold text-[#287547]">
+                            {resolvedComplaints}
+                        </h2>
+                    </div>
+                </div>
+
+                {/* Complaint List */}
+                <div className="mt-4 rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
+
+                    {/* Search */}
+                    <div className="flex items-center gap-3 border-b border-[#EDE3F0] pb-4">
+                        <Search size={20} className="shrink-0 text-[#786A7D]" />
+
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search complaint ID or issue"
+                            className="w-full bg-transparent text-[#2D1738] outline-none placeholder:text-[#786A7D]"
+                        />
+
+                        <button
+                            type="button"
+                            onClick={() => refetch()}
+                            aria-label="Refresh complaints"
+                            className="cursor-pointer text-[#61197B] transition hover:text-[#7B3097]"
+                        >
+                            <RefreshCw
+                                size={20}
+                                className={isFetching ? "animate-spin" : ""}
+                            />
+                        </button>
+                    </div>
+
+                    {/* Loading */}
+                    {isPending && (
+                        <div className="flex flex-col items-center justify-center py-16">
+                            <LoaderCircle
+                                size={36}
+                                className="animate-spin text-[#61197B]"
+                            />
+
+                            <p className="mt-3 text-[#786A7D]">
+                                Loading your complaints...
+                            </p>
+                        </div>
+                    )}
+
+                    {/* Error */}
+                    {isError && (
+                        <div className="py-12 text-center">
+                            <p className="font-semibold text-red-600">
+                                Failed to load complaints
+                            </p>
+
+                            <p className="mt-2 text-sm text-[#786A7D]">
+                                {error?.response?.data?.message ||
+                                    error?.message ||
+                                    "Something went wrong."}
+                            </p>
+
+                            <button
+                                onClick={() => refetch()}
+                                className="mt-4 rounded-lg bg-[#61197B] px-5 py-2 text-white hover:bg-[#7B3097]"
+                            >
+                                Try again
+                            </button>
+                        </div>
+                    )}
+
+                    {/* Complaints */}
+                    {!isPending && !isError && (
+                        <div className="mt-5 space-y-5">
+
+                            {filteredComplaints.length > 0 ? (
+                                filteredComplaints.map((complaint) => {
+                                    const aiSummary =
+                                        complaint.aiAnalysis?.summary;
+
+                                    return (
+                                        <div
+                                            key={complaint._id}
+                                            className="border-b border-[#EDE3F0] pb-5 last:border-0"
+                                        >
+                                            {/* Complaint Information */}
+                                            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                                                <div>
+                                                    <p className="text-sm text-[#61197B]">
+                                                        {complaint.complaintId}
+                                                    </p>
+
+                                                    <h3 className="mt-1 text-lg font-semibold text-[#2D1738]">
+                                                        {complaint.category}
+                                                    </h3>
+
+                                                    <p className="mt-1 text-sm text-[#786A7D]">
+                                                        {complaint.location?.address ||
+                                                            complaint.consumer?.address ||
+                                                            "Location not provided"}
+                                                    </p>
+                                                </div>
+
+                                                <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+                                                    <span
+                                                        className={`rounded-full px-3 py-1 text-sm font-medium ${getStatusStyle(
+                                                            complaint.status
+                                                        )}`}
+                                                    >
+                                                        {complaint.status}
+                                                    </span>
+
+                                                    <span className="text-sm text-[#786A7D]">
+                                                        {complaint.priority} priority
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            {/* AI Analysis */}
+                                            {(aiSummary ||
+                                                complaint.aiAnalysis?.isDuplicate ||
+                                                complaint.aiAnalysis?.identifiedCategory) && (
+                                                <div className="mt-4 rounded-lg bg-[#F5EDF7] p-4">
+                                                    <div className="flex items-center gap-2 text-[#61197B]">
+                                                        <Sparkles size={20} />
+
+                                                        <h4 className="font-semibold">
+                                                            AI issue analysis
+                                                        </h4>
+                                                    </div>
+
+                                                    <p className="mt-3 text-sm leading-6 text-[#5F5066]">
+                                                        {aiSummary ||
+                                                            complaint.aiAnalysis?.identifiedCategory ||
+                                                            "Similar complaint detected."}
+                                                    </p>
+
+                                                    {complaint.aiAnalysis?.isDuplicate && (
+                                                        <p className="mt-2 text-xs font-medium text-[#61197B]">
+                                                            Similar complaints detected.
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            )}
+
+                                            {/* Details */}
+                                            <button
+                                                onClick={() =>
+                                                    navigate(
+                                                        `/citizen/view-complaint/${complaint.complaintId}`
+                                                    )
+                                                }
+                                                className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-3 font-semibold text-white transition hover:bg-[#333333]"
+                                            >
+                                                View complaint details
+                                                <ArrowRight size={18} />
+                                            </button>
+                                        </div>
+                                    );
+                                })
+                            ) : (
+                                <div className="py-10 text-center">
+                                    <ClipboardList
+                                        size={36}
+                                        className="mx-auto text-[#B8A5C2]"
+                                    />
+
+                                    <p className="mt-3 font-medium text-[#2D1738]">
+                                        {search
+                                            ? "No complaints found"
+                                            : "You haven't registered any complaints yet"}
+                                    </p>
+
+                                    <p className="mt-1 text-sm text-[#786A7D]">
+                                        {search
+                                            ? "Try another complaint ID or search term."
+                                            : "Your submitted complaints will appear here."}
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+
+            </div>
+        </Layout>
+    );
 };
 
-export default AllComplaint; 
+export default AllComplaint;

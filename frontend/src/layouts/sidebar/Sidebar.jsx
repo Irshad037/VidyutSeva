@@ -6,12 +6,14 @@ import { ChevronDown, LogOut } from "lucide-react";
 
 import logo from "../../assets/logo/logo6.png";
 import { useLogout } from "../../hooks/auth/useLogout";
+import { useAuth } from "../../hooks/auth/useAuth";
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
 
     const logoutMutation = useLogout();
-
-    let currRole = "citizen";
+ 
+     const { data, isPending } = useAuth();
+       const currRole = data?.user.role;
 
     const handleLogout = () => {
         logoutMutation.mutate();
