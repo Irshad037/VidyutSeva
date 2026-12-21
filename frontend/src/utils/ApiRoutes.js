@@ -8,6 +8,7 @@ const ApiRoutes = {
     COMPLAINT: {
         CREATE: "complaints/register",
         MY_COMPLAINT: "/complaints/my-complaints",
+        NEARBY_COMPLAINT: "/complaints/nearby",
         COMPLAINT_BYID: (complaintId) => `/complaints/${complaintId}`,
     },
 };

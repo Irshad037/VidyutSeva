@@ -28,3 +28,12 @@ export const getComplaintById = async (complaintId) => {
 
   return data;
 };
+
+export const getNearbyComplaints = async (params) => {
+  const { data } = await axiosInstance.get(
+    ApiRoutes.COMPLAINT.NEARBY_COMPLAINT,
+    { params }
+  );
+
+  return data;
+};
