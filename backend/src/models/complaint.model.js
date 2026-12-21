@@ -60,6 +60,16 @@ const complaintSchema = new mongoose.Schema(
         type: String,
         trim: true,
       },
+      geo: {
+        type: {
+          type: String,
+          enum: ["Point"],
+          default: "Point",
+        },
+        coordinates: {
+          type: [Number], // [longitude, latitude]
+        },
+      },
     },
 
     // Complaint details
@@ -142,13 +152,13 @@ const complaintSchema = new mongoose.Schema(
     // Staff / repair team assignment
     assignedTeam: {
       type: mongoose.Schema.Types.ObjectId,
-       ref: "User",
+      ref: "User",
       default: null,
     },
 
     assignedTechnician: {
       type: mongoose.Schema.Types.ObjectId,
-       ref: "User",
+      ref: "User",
       default: null,
     },
 
@@ -179,8 +189,7 @@ const complaintSchema = new mongoose.Schema(
 
 // Geospatial index for nearby complaint detection
 complaintSchema.index({
-  "location.latitude": 1,
-  "location.longitude": 1,
+  "location.geo": "2dsphere",
 });
 
 const Complaint = mongoose.model("Complaint", complaintSchema);

@@ -20,10 +20,6 @@ export const registerComplaint = async (req, res) => {
                 : req.body.location;
 
         const { description, category } = req.body;
-        console.log("REQUEST BODY:", req.body);
-        console.log("CONSUMER:", req.body.consumer);
-        console.log("LOCATION:", req.body.location);
-        console.log("FILES:", req.files);
 
         // 2. Validate required fields
         if (
@@ -71,7 +67,19 @@ export const registerComplaint = async (req, res) => {
             createdBy: req.user._id,
             complaintId,
             consumer,
-            location,
+            location: {
+                latitude: Number(location.latitude),
+                longitude: Number(location.longitude),
+                address: location.address,
+
+                geo: {
+                    type: "Point",
+                    coordinates: [
+                        Number(location.longitude),
+                        Number(location.latitude),
+                    ],
+                },
+            },
             description: description.trim(),
             category,
             images: uploadedImages,
@@ -113,7 +121,7 @@ export const registerComplaint = async (req, res) => {
         });
     }
 };
- 
+
 
 // GET: Fetch logged-in citizen's complaints
 export const getMyComplaints = async (req, res) => {
@@ -177,4 +185,236 @@ export const getComplaintById = async (req, res) => {
     }
 };
 
- 
+
+const escapeRegex = (value) =>
+    value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export const getNearbyComplaints = async (req, res) => {
+    try {
+        const {
+            latitude,
+            longitude,
+            radius = 5,
+            category,
+            status,
+            search = "",
+            page = 1,
+            limit = 10,
+        } = req.query;
+
+        // Validate coordinates
+        const lat = Number(latitude);
+        const lng = Number(longitude);
+        const radiusKm = Number(radius);
+        const currentPage = Number(page);
+        const pageLimit = Number(limit);
+
+        if (
+            latitude === undefined ||
+            longitude === undefined ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 ||
+            lat > 90 ||
+            lng < -180 ||
+            lng > 180
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid latitude and longitude are required.",
+            });
+        }
+
+        if (
+            !Number.isFinite(radiusKm) ||
+            radiusKm <= 0 ||
+            radiusKm > 100 ||
+            !Number.isInteger(currentPage) ||
+            currentPage < 1 ||
+            !Number.isInteger(pageLimit) ||
+            pageLimit < 1 ||
+            pageLimit > 100
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid radius or pagination values.",
+            });
+        }
+
+        // Build filters
+        const filters = {};
+
+        if (category && category !== "All Categories") {
+            filters.category = category;
+        }
+
+        if (status && status !== "All Statuses") {
+            filters.status = status;
+        }
+
+        if (search.trim()) {
+            const searchRegex = new RegExp(
+                escapeRegex(search.trim()),
+                "i"
+            );
+
+            filters.$or = [
+                { complaintId: searchRegex },
+                { description: searchRegex },
+                { category: searchRegex },
+                { "location.address": searchRegex },
+            ];
+        }
+
+        const skip = (currentPage - 1) * pageLimit;
+
+        const result = await Complaint.aggregate([
+            {
+                $geoNear: {
+                    near: {
+                        type: "Point",
+                        coordinates: [lng, lat],
+                    },
+                    key: "location.geo",
+                    distanceField: "distanceMeters",
+                    maxDistance: radiusKm * 1000,
+                    spherical: true,
+                },
+            },
+            {
+                $facet: {
+                    // Statistics for all complaints within the radius
+                    stats: [
+                        {
+                            $group: {
+                                _id: null,
+                                totalNearby: { $sum: 1 },
+
+                                activeIssues: {
+                                    $sum: {
+                                        $cond: [
+                                            {
+                                                $in: [
+                                                    "$status",
+                                                    [
+                                                        "Pending",
+                                                        "Under Review",
+                                                        "Assigned",
+                                                        "In Progress",
+                                                    ],
+                                                ],
+                                            },
+                                            1,
+                                            0,
+                                        ],
+                                    },
+                                },
+
+                                criticalIssues: {
+                                    $sum: {
+                                        $cond: [
+                                            { $eq: ["$priority", "Critical"] },
+                                            1,
+                                            0,
+                                        ],
+                                    },
+                                },
+
+                                resolvedIssues: {
+                                    $sum: {
+                                        $cond: [
+                                            { $eq: ["$status", "Resolved"] },
+                                            1,
+                                            0,
+                                        ],
+                                    },
+                                },
+                            },
+                        },
+                        {
+                            $project: {
+                                _id: 0,
+                                totalNearby: 1,
+                                activeIssues: 1,
+                                criticalIssues: 1,
+                                resolvedIssues: 1,
+                            },
+                        },
+                    ],
+
+                    // Filtered complaint list
+                    complaints: [
+                        { $match: filters },
+                        { $sort: { distanceMeters: 1, createdAt: -1 } },
+                        { $skip: skip },
+                        { $limit: pageLimit },
+                        {
+                            $addFields: {
+                                distanceKm: {
+                                    $round: [
+                                        { $divide: ["$distanceMeters", 1000] },
+                                        2,
+                                    ],
+                                },
+                            },
+                        },
+                        {
+                            $project: {
+                                complaintId: 1,
+                                category: 1,
+                                description: 1,
+                                status: 1,
+                                priority: 1,
+                                location: 1,
+                                images: 1,
+                                createdAt: 1,
+                                distanceKm: 1,
+                            },
+                        },
+                    ],
+
+                    // Count after applying filters
+                    filteredCount: [
+                        { $match: filters },
+                        { $count: "total" },
+                    ],
+                },
+            },
+        ]);
+
+        const data = result[0];
+
+        const stats = data.stats[0] || {
+            totalNearby: 0,
+            activeIssues: 0,
+            criticalIssues: 0,
+            resolvedIssues: 0,
+        };
+
+        const total = data.filteredCount[0]?.total || 0;
+
+        return res.status(200).json({
+            success: true,
+            message: "Nearby complaints fetched successfully.",
+            data: {
+                stats,
+                complaints: data.complaints,
+                pagination: {
+                    total,
+                    page: currentPage,
+                    limit: pageLimit,
+                    totalPages: Math.ceil(total / pageLimit),
+                },
+            },
+        });
+    } catch (error) {
+        console.error("Get nearby complaints error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to fetch nearby complaints.",
+        });
+    }
+};
+
+

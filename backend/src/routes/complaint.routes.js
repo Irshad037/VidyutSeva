@@ -1,6 +1,6 @@
 
 import express from "express";
-import { getComplaintById, getMyComplaints, registerComplaint } from "../controllers/complaint.controller.js"; 
+import { getComplaintById, getMyComplaints, getNearbyComplaints, registerComplaint } from "../controllers/complaint.controller.js"; 
 import upload from "../middleware/upload.middleware.js";
 import { protectRoute } from "../middleware/protectRoute.js";
 
@@ -8,7 +8,7 @@ const router = express.Router();
 
 router.post( "/register", upload.array("images", 5),protectRoute, registerComplaint );
 router.get("/my-complaints", protectRoute, getMyComplaints);
-
+router.get("/nearby", protectRoute, getNearbyComplaints);
 router.get("/:complaintId", protectRoute, getComplaintById);
 
 export default router;
