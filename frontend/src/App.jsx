@@ -12,6 +12,7 @@ import Signup from "./pages/auth/Signup";
 import PublicRoute from "./routes/PublicRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { Toaster } from "sonner";
+import AdminSettings from "./pages/admin/settings/AdminSettings";
 
 const App = () => {
     return (
@@ -39,6 +40,10 @@ const App = () => {
                 {/* Technician Routes */}
                 <Route element={<ProtectedRoute allowedRoles={["technician"]} />}>
                     <Route path="/technician/*" element={<Technician />} />
+                </Route>
+
+                <Route element={<ProtectedRoute allowedRoles={["admin", "technician"]} />}>
+                    <Route path="/settings" element={<AdminSettings />} />
                 </Route>
 
                 {/* Common Routes */}

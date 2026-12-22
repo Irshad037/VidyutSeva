@@ -23,7 +23,15 @@ const Login = () => {
 
     loginMutation.mutate(formData, {
       onSuccess: (data) => {
-        const role = data.user.role;
+        const user = data.user;
+        const role = user.role;
+        console.log(user.mustChangePassword);
+        
+
+        if (user.mustChangePassword) {
+          navigate("/settings", { replace: true });
+          return;
+        }
 
         if (role === "admin") {
           navigate("/admin/dashboard");
@@ -32,8 +40,6 @@ const Login = () => {
         } else if (role === "technician") {
           navigate("/technician/dashboard");
         }
-
-        
       },
     });
   };
@@ -147,7 +153,7 @@ const Login = () => {
               "Something went wrong. Please try again."}
           </p>
         )}
-        
+
 
         {/* Signup Link */}
         <p className="text-center text-sm text-gray-600 pt-2">

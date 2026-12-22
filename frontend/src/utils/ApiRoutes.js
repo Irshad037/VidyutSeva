@@ -4,12 +4,21 @@ const ApiRoutes = {
         SIGNUP: "/auth/signup",
         LOGOUT: "/auth/logout",
         GETME: "/auth/me",
+        RESET_PASSWORD: "/auth/change-password",
     },
-    COMPLAINT: {
-        CREATE: "complaints/register",
-        MY_COMPLAINT: "/complaints/my-complaints",
-        NEARBY_COMPLAINT: "/complaints/nearby",
-        COMPLAINT_BYID: (complaintId) => `/complaints/${complaintId}`,
+    CITIZEN: {
+        COMPLAINT: {
+            CREATE: "complaints/register",
+            MY_COMPLAINT: "/complaints/my-complaints",
+            NEARBY_COMPLAINT: "/complaints/nearby",
+            COMPLAINT_BYID: (complaintId) => `/complaints/${complaintId}`,
+        },
+    },
+
+    ADMIN: {
+        STAFF: {
+            CREATE: "/admin/staff",
+        },
     },
 };
 

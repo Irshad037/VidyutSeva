@@ -11,13 +11,18 @@ import { useAuth } from "../../hooks/auth/useAuth";
 const Sidebar = ({ isOpen, toggleSidebar }) => {
 
     const logoutMutation = useLogout();
- 
-     const { data, isPending } = useAuth();
-       const currRole = data?.user.role;
+
+    const { data, isPending } = useAuth(); 
 
     const handleLogout = () => {
         logoutMutation.mutate();
     };
+
+    const filteredItems = navItems.filter((item) =>
+        Array.isArray(item.role)
+            ? item.role.includes(data?.user.role)
+            : item.role === data?.user.role || item.role === "common"
+    );
 
     return (
         <>
@@ -31,9 +36,9 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
             <aside
                 className={`fixed top-0 left-0 h-screen z-40 transition-transform duration-300 fontcorm
                 ${isOpen
-                    ? "translate-x-0"
-                    : "-translate-x-[110%] md:translate-x-0"
-                }`}
+                        ? "translate-x-0"
+                        : "-translate-x-[110%] md:translate-x-0"
+                    }`}
             >
                 <div className="h-full w-50 lg:w-72 bg-[#fffef6] border border-[#dacbe1] flex flex-col">
 
@@ -49,13 +54,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                     {/* Navigation */}
                     <nav className="mt-5 px-5 flex-1">
                         <ul className="space-y-5">
-                            {navItems
-                                .filter(
-                                    item =>
-                                        item.role === currRole ||
-                                        item.role === "common"
-                                )
-                                .map((item) => (
+                            {filteredItems.map((item) => (
                                     <li key={item.path}>
                                         <NavLink
                                             to={item.path}
@@ -69,17 +68,17 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                                                 <div
                                                     className={`flex items-center justify-between rounded-2xl px-4 py-3 border-y border-transparent transition-all duration-300
                                                     ${isActive
-                                                        ? "bg-[#61197b] text-white"
-                                                        : "hover:bg-[#7b3097] hover:text-white"
-                                                    }`}
+                                                            ? "bg-[#61197b] text-white"
+                                                            : "hover:bg-[#7b3097] hover:text-white"
+                                                        }`}
                                                 >
                                                     <div className="flex items-center gap-2">
                                                         <div
                                                             className={`w-7 h-7 flex items-center justify-center rounded-lg
                                                             ${isActive
-                                                                ? "bg-[#f3eee1] text-[#61197b]"
-                                                                : "bg-[#61197b] text-white"
-                                                            }`}
+                                                                    ? "bg-[#f3eee1] text-[#61197b]"
+                                                                    : "bg-[#61197b] text-white"
+                                                                }`}
                                                         >
                                                             {item.icon}
                                                         </div>
@@ -106,7 +105,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         <button
                             onClick={handleLogout}
                             disabled={logoutMutation.isPending}
-                            className="cursor-pointer  w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-purple-700 font-semibold bg-[#FFFEF6] border border-[#D8C6E4] hover:bg-red-50 transition-all duration-300 disabled:opacity-50"
+                            className="cursor-pointer  w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-[#61197b] font-semibold bg-[#FFFEF6] border border-[#D8C6E4] hover:bg-red-50 transition-all duration-300 disabled:opacity-50"
                         >
                             <LogOut size={20} />
 

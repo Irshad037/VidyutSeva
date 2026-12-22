@@ -1,6 +1,6 @@
 
 import { useMutation } from "@tanstack/react-query"; 
-import { registerComplaint } from "../../../api/complaint";
+import { registerComplaint } from "../../../api/citizen/complaint";
 
 export const useRegisterComplaint = () => {
   return useMutation({

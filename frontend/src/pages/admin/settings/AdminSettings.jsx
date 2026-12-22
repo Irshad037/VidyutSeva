@@ -23,6 +23,7 @@ import {
 import Layout from "../../../layouts/Layout";
 import Toggle from "./components/Toggle";
 import InputField from "./components/InputField";
+import { useChangePassword } from "../../../hooks/auth/useChangePassword";
 
 const AdminSettings = () => {
   const [activeTab, setActiveTab] = useState("Profile");
@@ -67,8 +68,6 @@ const AdminSettings = () => {
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
-    twoFactor: false,
-    sessionTimeout: "30",
   });
 
   const tabs = [
@@ -84,19 +83,52 @@ const AdminSettings = () => {
     setSaved(false);
   };
 
+  const changePasswordMutation = useChangePassword();
+
   const handleSave = () => {
-    if (
-      activeTab === "Security" &&
-      security.newPassword &&
-      security.newPassword !== security.confirmPassword
-    ) {
-      alert("New password and confirm password do not match.");
+    if (activeTab === "Security") {
+      if (
+        !security.currentPassword ||
+        !security.newPassword ||
+        !security.confirmPassword
+      ) {
+        alert("Please fill all password fields.");
+        return;
+      }
+
+      if (security.newPassword.length < 8) {
+        alert("Password must be at least 8 characters long.");
+        return;
+      }
+
+      if (security.newPassword !== security.confirmPassword) {
+        alert("New password and confirm password do not match.");
+        return;
+      }
+
+      changePasswordMutation.mutate(
+        {
+          currentPassword: security.currentPassword,
+          newPassword: security.newPassword,
+        },
+        {
+          onSuccess: () => {
+            setSecurity({
+              currentPassword: "",
+              newPassword: "",
+              confirmPassword: "",
+            });
+
+            setSaved(true);
+          },
+        }
+      );
+
       return;
     }
 
-    // Demo only: connect this handler to your backend API.
+    // Other settings are currently frontend-only.
     setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
   };
 
   const handleReset = () => {
@@ -149,15 +181,13 @@ const AdminSettings = () => {
         currentPassword: "",
         newPassword: "",
         confirmPassword: "",
-        twoFactor: false,
-        sessionTimeout: "30",
       });
     }
 
     setSaved(false);
   };
 
- 
+
 
   const SectionHeading = ({ title, description }) => (
     <div className="mb-6">
@@ -203,8 +233,8 @@ const AdminSettings = () => {
                       setSaved(false);
                     }}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${activeTab === tab.name
-                        ? "bg-[#61197B] text-white"
-                        : "text-gray-600 hover:bg-purple-50 hover:text-[#61197B]"
+                      ? "bg-[#61197B] text-white"
+                      : "text-gray-600 hover:bg-purple-50 hover:text-[#61197B]"
                       }`}
                   >
                     <Icon size={19} />
@@ -567,32 +597,6 @@ const AdminSettings = () => {
                     ))}
                   </div>
 
-                  <div className="mt-7 pt-5 border-t">
-                    <Toggle
-                      title="Two-Factor Authentication"
-                      description="Require an additional verification step when logging in."
-                      checked={security.twoFactor}
-                      onChange={(v) => updateState(setSecurity, "twoFactor", v)}
-                    />
-
-                    <div className="mt-5">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Session Timeout
-                      </label>
-                      <select
-                        value={security.sessionTimeout}
-                        onChange={(e) =>
-                          updateState(setSecurity, "sessionTimeout", e.target.value)
-                        }
-                        className="w-full md:w-1/2 border border-gray-200 rounded-xl px-4 py-3 outline-none"
-                      >
-                        <option value="15">15 Minutes</option>
-                        <option value="30">30 Minutes</option>
-                        <option value="60">1 Hour</option>
-                        <option value="120">2 Hours</option>
-                      </select>
-                    </div>
-                  </div>
                 </>
               )}
 
@@ -610,8 +614,8 @@ const AdminSettings = () => {
                   onClick={handleSave}
                   className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#61197B] hover:bg-[#4E1263] text-white font-medium transition"
                 >
-                  {saved ? <CheckCircle2 size={18} /> : <Save size={18} />}
-                  {saved ? "Saved Successfully" : "Save Changes"}
+                  {saved || changePasswordMutation.isPending ? <CheckCircle2 size={18} /> : <Save size={18} />}
+                  {saved || changePasswordMutation.isPending ? "Saved Successfully" : "Save Changes"}
                 </button>
               </div>
 

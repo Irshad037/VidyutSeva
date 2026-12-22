@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"; 
-import { getNearbyComplaints } from "../../../api/complaint";
+import { getNearbyComplaints } from "../../../api/citizen/complaint";
 
 export const useNearbyComplaints = (params) => {
   return useQuery({

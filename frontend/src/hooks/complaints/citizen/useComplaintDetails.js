@@ -1,6 +1,6 @@
 
-import { useQuery } from "@tanstack/react-query"; 
-import { getComplaintById } from "../../../api/complaint";
+import { useQuery } from "@tanstack/react-query";  
+import { getComplaintById } from "../../../api/citizen/complaint";
 
 export const useComplaintDetails = (complaintId) => {
     return useQuery({

@@ -22,10 +22,11 @@ import {
   Clock,
   AlertCircle,
 } from "lucide-react";
-import Layout from "../../../layouts/Layout"; 
+import Layout from "../../../layouts/Layout";
 import StaffFormModal from "./components/modals/StaffFormModal";
 import StaffDetailsModal from "./components/modals/StaffDetailsModal";
 import StatCard from "./components/modals/StatCard";
+import { useCreateStaff } from "../../../hooks/staff/useCreateStaff";
 
 const initialStaff = [
   {
@@ -46,7 +47,7 @@ const initialStaff = [
     email: "amit.patil@gmail.com",
     phone: "9876543211",
     department: "Maintenance",
-    designation: "Repair Team",
+    designation: "Technician",
     location: "Borivali",
     status: "On Leave",
     complaints: 8,
@@ -58,7 +59,7 @@ const initialStaff = [
     email: "priya.d@gmail.com",
     phone: "9876543212",
     department: "Operations",
-    designation: "Department Officer",
+    designation: "Technician",
     location: "Thane",
     status: "Active",
     complaints: 5,
@@ -82,7 +83,7 @@ const initialStaff = [
     email: "sneha.joshi@gmail.com",
     phone: "9876543214",
     department: "Maintenance",
-    designation: "Repair Team",
+    designation: "Technician",
     location: "Dadar",
     status: "Active",
     complaints: 15,
@@ -97,7 +98,7 @@ const emptyForm = {
   department: "Electrical",
   designation: "Technician",
   location: "",
-  status: "Active",
+  status: "active",
 };
 
 const StaffManagement = () => {
@@ -109,6 +110,8 @@ const StaffManagement = () => {
   const [selectedStaff, setSelectedStaff] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
+
+  const createStaffMutation = useCreateStaff();
 
   const stats = useMemo(() => ({
     total: staff.length,
@@ -159,31 +162,23 @@ const StaffManagement = () => {
     e.preventDefault();
 
     if (editingId) {
-      setStaff((prev) =>
-        prev.map((person) =>
-          person.id === editingId
-            ? { ...person, ...form }
-            : person
-        )
-      );
-    } else {
-      const newStaff = {
-        ...form,
-        id: `STF${String(Date.now()).slice(-5)}`,
-        complaints: 0,
-        joined: new Date().toLocaleDateString("en-IN", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }),
-      };
-
-      setStaff((prev) => [newStaff, ...prev]);
+      // We will connect the update API separately.
+      return;
     }
 
-    setModal("");
-    setForm(emptyForm);
-    setEditingId(null);
+    createStaffMutation.mutate(form, {
+      onSuccess: (response) => {
+        const temporaryPassword = response.data.temporaryPassword;
+
+        setModal("");
+        setForm(emptyForm);
+        setEditingId(null);
+
+        window.alert(
+          `Staff created successfully!\n\nEmail: ${form.email}\nTemporary Password: ${temporaryPassword}\n\nShare these credentials securely with the staff member.`
+        );
+      },
+    });
   };
 
   const deleteStaff = (id) => {
@@ -293,16 +288,7 @@ const StaffManagement = () => {
                   <option value="On Leave">On Leave</option>
                 </select>
 
-                <select
-                  value={roleFilter}
-                  onChange={(e) => setRoleFilter(e.target.value)}
-                  className="border border-gray-200 rounded-xl px-3 py-2.5 outline-none text-sm"
-                >
-                  <option value="All">All Roles</option>
-                  <option value="Technician">Technician</option>
-                  <option value="Repair Team">Repair Team</option>
-                  <option value="Department Officer">Department Officer</option>
-                </select>
+
               </div>
             </div>
           </div>
@@ -417,6 +403,7 @@ const StaffManagement = () => {
             setForm={setForm}
             handleSubmit={handleSubmit}
             setModal={setModal}
+            isPending={createStaffMutation.isPending}
           />
         )}
 

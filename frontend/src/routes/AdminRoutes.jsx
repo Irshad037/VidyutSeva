@@ -19,8 +19,7 @@ const AdminRoutes = () => {
                 <Route path="activity-log" element={<ActivityLog />} />
                 <Route path="staff" element={<StaffManagement />} />
                 <Route path="city-monitoring" element={<CityWiseMonitoring />} />
-                <Route path="notifications" element={<Notifications />} />
-                <Route path="settings" element={<AdminSettings />} />
+                <Route path="notifications" element={<Notifications />} /> 
             </Routes>
         </Layout>
     )

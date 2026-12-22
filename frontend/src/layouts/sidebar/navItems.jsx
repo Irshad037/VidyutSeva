@@ -53,11 +53,21 @@ export const navItems = [
   },
 
 
+
+
+  
+
   {
     icon: <LayoutDashboard size={14} />,
     label: "Dashboard",
     path: "/admin/dashboard",
     role: "admin"
+  },
+  {
+    icon: <LayoutDashboard size={14} />,
+    label: "Dashboard",
+    path: "/technician/dashboard",
+    role: "technician",
   },
   {
     icon: <ClipboardList size={14} />,
@@ -96,21 +106,15 @@ export const navItems = [
     role: "admin",
   },
   {
+    icon: <Settings size={18} />,
+    label: "Settings",
+    path: "/settings",
+    role: ["admin", "technician"],
+  },
+  {
     icon: <FaInfo size={13} />,
     label: "About",
     path: "/about",
     role: "common"
-  },
-  {
-    icon: <Settings size={18} />,
-    label: "Settings",
-    path: "/admin/settings",
-    role: "admin",
-  },
-  {
-    icon: <LayoutDashboard size={14} />,
-    label: "Dashboard",
-    path: "/technician/dashboard",
-    role: "admin",
   },
 ];

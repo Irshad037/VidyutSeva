@@ -33,3 +33,12 @@ export const logoutUser = async () => {
     return data;
 };
 
+export const changePassword = async (passwordData) => {
+    const { data } = await axiosInstance.patch(
+        ApiRoutes.AUTHS.RESET_PASSWORD,
+        passwordData
+    );
+
+    return data;
+};
+

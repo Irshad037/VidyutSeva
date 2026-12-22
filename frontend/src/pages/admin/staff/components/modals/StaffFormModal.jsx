@@ -8,8 +8,11 @@ const StaffFormModal = ({
   setForm,
   handleSubmit,
   setModal,
+  isPending,
 }) => {
   if (modal !== "form") return null;
+
+
 
   const fields = [
     { label: "Full Name", name: "name", placeholder: "Enter full name" },
@@ -106,9 +109,9 @@ const StaffFormModal = ({
                 }
                 className="w-full mt-2 px-4 py-2.5 border border-gray-200 rounded-xl outline-none"
               >
-                <option>Technician</option>
-                <option>Repair Team</option>
-                <option>Department Officer</option>
+                <option value="Technician">Technician</option>
+                <option value="Repair Team">Repair Team</option>
+                <option value="Department Officer">Department Officer</option>
               </select>
             </div>
 
@@ -124,9 +127,9 @@ const StaffFormModal = ({
                 }
                 className="w-full mt-2 px-4 py-2.5 border border-gray-200 rounded-xl outline-none"
               >
-                <option>Active</option>
-                <option>Inactive</option>
-                <option>On Leave</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="on_leave">On Leave</option>
               </select>
             </div>
           </div>
@@ -142,10 +145,15 @@ const StaffFormModal = ({
             </button>
 
             <button
+              className="px-5 py-2.5 bg-[#61197B] hover:bg-[#4E1263] text-white rounded-xl font-medium disabled:opacity-60"
               type="submit"
-              className="px-5 py-2.5 bg-[#61197B] hover:bg-[#4E1263] text-white rounded-xl font-medium"
+              disabled={isPending}
             >
-              {editingId ? "Save Changes" : "Add Staff"}
+              {isPending
+                ? "Creating..."
+                : editingId
+                  ? "Update Staff"
+                  : "Add Staff"}
             </button>
           </div>
         </form>
