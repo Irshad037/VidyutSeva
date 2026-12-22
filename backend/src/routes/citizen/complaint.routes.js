@@ -1,8 +1,8 @@
 
 import express from "express";
-import { getComplaintById, getMyComplaints, getNearbyComplaints, registerComplaint } from "../controllers/complaint.controller.js"; 
-import upload from "../middleware/upload.middleware.js";
-import { protectRoute } from "../middleware/protectRoute.js";
+import { getComplaintById, getMyComplaints, getNearbyComplaints, registerComplaint } from "../../controllers/citizen/complaint.controller.js"; 
+import upload from "../../middleware/upload.middleware.js";
+import { protectRoute } from "../../middleware/protectRoute.js";
 
 const router = express.Router();
 

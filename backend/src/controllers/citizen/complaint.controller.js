@@ -1,8 +1,8 @@
 
 import { randomUUID } from "crypto";
-import Complaint from "../models/complaint.model.js";
-import cloudinary from "../config/cloudinary.js";
-import uploadToCloudinary from "../utils/uploadToCloudinary.js";
+import Complaint from "../../models/complaint.model.js";
+import cloudinary from "../../config/cloudinary.js";
+import uploadToCloudinary from "../../utils/uploadToCloudinary.js";
 
 export const registerComplaint = async (req, res) => {
     const uploadedImages = [];

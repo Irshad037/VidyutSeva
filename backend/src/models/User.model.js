@@ -95,12 +95,20 @@ const userSchema = new mongoose.Schema(
         "Department Officer",
       ],
     },
+    workLocation: {
+      type: String,
+      trim: true,
+    },
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,
   }
 );
- 
+
 
 const User = mongoose.model("User", userSchema);
 

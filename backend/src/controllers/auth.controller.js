@@ -92,7 +92,7 @@ export const login = async (req, res) => {
         );
 
         if (!isPasswordCorrect) {
-            return res.status(400).json({ error: "Invalid email or password"  });
+            return res.status(400).json({ error: "Invalid email or password" });
         }
 
         // Generate JWT token
@@ -107,7 +107,8 @@ export const login = async (req, res) => {
                 name: user.name,
                 email: user.email,
                 phone: user.phone,
-                role: user.role
+                role: user.role,
+                mustChangePassword: user.mustChangePassword,
             }
         });
 
@@ -144,6 +145,73 @@ export const getMe = async (req, res) => {
         console.error("Error in getme controller:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
-}
+} 
 
+export const changePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+
+        if (!currentPassword || !newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "Current and new passwords are required.",
+            });
+        }
+
+        if (newPassword.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "New password must be at least 8 characters long.",
+            });
+        }
+
+        if (currentPassword === newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: "New password must be different from the current password.",
+            });
+        }
+
+        // Fetch password because select:false is configured in User model.
+        const user = await User.findById(req.user._id).select("+password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found.",
+            });
+        }
+
+        const isPasswordCorrect = await bcrypt.compare(
+            currentPassword,
+            user.password
+        );
+
+        if (!isPasswordCorrect) {
+            return res.status(400).json({
+                success: false,
+                message: "Current password is incorrect.",
+            });
+        }
+
+        const salt = await bcrypt.genSalt(10);
+        user.password = await bcrypt.hash(newPassword, salt);
+        user.mustChangePassword = false;
+
+        await user.save();
+
+        return res.status(200).json({
+            success: true,
+            message: "Password changed successfully.",
+        });
+
+    } catch (error) {
+        console.error("Change password error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to change password.",
+        });
+    }
+};
 
