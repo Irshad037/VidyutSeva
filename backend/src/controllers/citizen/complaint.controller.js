@@ -1,6 +1,6 @@
 
 import { randomUUID } from "crypto";
-import Complaint from "../../models/complaint.model.js";
+import Complaint from "../../models/Complaint.model.js";
 import cloudinary from "../../config/cloudinary.js";
 import uploadToCloudinary from "../../utils/uploadToCloudinary.js";
 

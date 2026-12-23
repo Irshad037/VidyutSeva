@@ -6,6 +6,7 @@ import connectMongoDB from './src/config/mongodb.js';
 import authRoutes from './src/routes/auth.route.js';
 import complaintRoutes from "./src/routes/citizen/complaint.routes.js";
 import staffRoutes from "./src/routes/admin/staff.routes.js";
+import teamRoutes from "./src/routes/admin/team.routes.js";
 
 
 const app = express();
@@ -31,6 +32,7 @@ app.get('/', (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/admin/staff", staffRoutes);
+app.use("/api/admin/teams", teamRoutes);
 
 const PORT = process.env.PORT || 3000;
 
