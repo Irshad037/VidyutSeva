@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router-dom"; 
+import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../hooks/auth/useAuth";
 const PublicRoute = () => {
     const { data, isPending, isError } = useAuth();
@@ -19,9 +19,10 @@ const PublicRoute = () => {
 
     // Already logged in
     const role = data.user.role; 
-    console.log(role);
-    
-    
+
+    if ( data?.user?.mustChangePassword) {
+        return <Navigate to="/settings" replace />;
+    }
 
     if (role === "admin") {
         return <Navigate to="/admin/dashboard" replace />;

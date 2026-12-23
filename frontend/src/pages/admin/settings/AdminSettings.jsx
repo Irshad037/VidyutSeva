@@ -118,17 +118,14 @@ const AdminSettings = () => {
               newPassword: "",
               confirmPassword: "",
             });
-
-            setSaved(true);
+ 
           },
         }
       );
 
       return;
     }
-
-    // Other settings are currently frontend-only.
-    setSaved(true);
+ 
   };
 
   const handleReset = () => {

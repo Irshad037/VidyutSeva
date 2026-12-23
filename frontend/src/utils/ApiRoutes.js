@@ -14,10 +14,13 @@ const ApiRoutes = {
             COMPLAINT_BYID: (complaintId) => `/complaints/${complaintId}`,
         },
     },
-
+    
     ADMIN: {
         STAFF: {
             CREATE: "/admin/staff",
+            ALL_STAFF:"/admin/staff",
+            UPDATE_BYID: (id) =>  `/admin/staff/${id}`,
+            DELETE_BYID: (id) =>  `/admin/staff/${id}`,
         },
     },
 };
