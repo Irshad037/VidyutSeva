@@ -48,7 +48,7 @@ const complaintSchema = new mongoose.Schema(
       },
     },
 
-    // Issue location
+    // Issue location 
     location: {
       latitude: {
         type: Number,
@@ -59,6 +59,16 @@ const complaintSchema = new mongoose.Schema(
       address: {
         type: String,
         trim: true,
+      },
+      city: {
+        type: String,
+        trim: true,
+        index: true,
+      },
+      area: {
+        type: String,
+        trim: true,
+        index: true,
       },
       geo: {
         type: {

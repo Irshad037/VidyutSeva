@@ -71,6 +71,8 @@ export const registerComplaint = async (req, res) => {
                 latitude: Number(location.latitude),
                 longitude: Number(location.longitude),
                 address: location.address,
+                city: location.city,
+                area: location.area,
 
                 geo: {
                     type: "Point",
