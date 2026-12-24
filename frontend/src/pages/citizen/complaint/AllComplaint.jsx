@@ -9,15 +9,18 @@ import {
     ArrowRight,
     LoaderCircle,
     RefreshCw,
+    Trash2,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import Layout from "../../../layouts/Layout"; 
 import { useMyComplaints } from "../../../hooks/complaints/citizen/useMyComplaints";
+import { useDeleteComplaint } from "../../../hooks/complaints/citizen/useDeleteComplaint";
 
 const AllComplaint = () => {
     const navigate = useNavigate();
     const [search, setSearch] = useState("");
+    const deleteComplaintMutation = useDeleteComplaint();
 
     const {
         data,
@@ -278,17 +281,43 @@ const AllComplaint = () => {
                                             )}
 
                                             {/* Details */}
-                                            <button
-                                                onClick={() =>
-                                                    navigate(
-                                                        `/citizen/view-complaint/${complaint.complaintId}`
-                                                    )
-                                                }
-                                                className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-3 font-semibold text-white transition hover:bg-[#333333]"
-                                            >
-                                                View complaint details
-                                                <ArrowRight size={18} />
-                                            </button>
+                                            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                                                <button
+                                                    onClick={() =>
+                                                        navigate(
+                                                            `/citizen/view-complaint/${complaint.complaintId}`
+                                                        )
+                                                    }
+                                                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-3 font-semibold text-white transition hover:bg-[#333333]"
+                                                >
+                                                    View complaint details
+                                                    <ArrowRight size={18} />
+                                                </button>
+
+                                                {complaint.status === "Pending" && (
+                                                    <button
+                                                        type="button"
+                                                        disabled={deleteComplaintMutation.isPending}
+                                                        onClick={() => {
+                                                            const confirmed = window.confirm(
+                                                                `Are you sure you want to delete complaint ${complaint.complaintId}? This action cannot be undone.`
+                                                            );
+
+                                                            if (confirmed) {
+                                                                deleteComplaintMutation.mutate(
+                                                                    complaint.complaintId
+                                                                );
+                                                            }
+                                                        }}
+                                                        className="cursor-pointer flex items-center justify-center gap-2 rounded-full border border-[#D8C6E4] px-5 py-3 font-semibold text-[#61197b] transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                                                    >
+                                                        <Trash2 size={18} />
+                                                        {deleteComplaintMutation.isPending
+                                                            ? "Deleting..."
+                                                            : "Delete"}
+                                                    </button>
+                                                )}
+                                            </div>
                                         </div>
                                     );
                                 })

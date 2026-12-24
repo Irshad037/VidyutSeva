@@ -37,3 +37,11 @@ export const getNearbyComplaints = async (params) => {
 
   return data;
 };
+
+export const deleteComplaint = async (complaintId) => {
+  const { data } = await axiosInstance.delete(
+    ApiRoutes.CITIZEN.COMPLAINT.DELETE_BYID(complaintId)
+  );
+
+  return data;
+};

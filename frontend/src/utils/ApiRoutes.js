@@ -12,6 +12,7 @@ const ApiRoutes = {
             MY_COMPLAINT: "/complaints/my-complaints",
             NEARBY_COMPLAINT: "/complaints/nearby",
             COMPLAINT_BYID: (complaintId) => `/complaints/${complaintId}`,
+            DELETE_BYID: (complaintId) => `/complaints/${complaintId}`,
         },
     },
 
