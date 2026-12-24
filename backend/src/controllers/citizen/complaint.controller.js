@@ -420,3 +420,51 @@ export const getNearbyComplaints = async (req, res) => {
 };
 
 
+export const deleteComplaint = async (req, res) => {
+  try {
+    const { complaintId } = req.params;
+
+    const complaint = await Complaint.findOne({
+      complaintId,
+      createdBy: req.user._id,
+    });
+
+    if (!complaint) {
+      return res.status(404).json({
+        success: false,
+        message: "Complaint not found.",
+      });
+    }
+
+    if (complaint.status !== "Pending") {
+      return res.status(400).json({
+        success: false,
+        message: "Only pending complaints can be deleted.",
+      });
+    }
+
+    // Delete uploaded images from Cloudinary
+    if (complaint.images?.length) {
+      await Promise.allSettled(
+        complaint.images.map((image) =>
+          cloudinary.uploader.destroy(image.publicId)
+        )
+      );
+    }
+
+    await complaint.deleteOne();
+
+    return res.status(200).json({
+      success: true,
+      message: "Complaint deleted successfully.",
+    });
+  } catch (error) {
+    console.error("Delete complaint error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to delete complaint.",
+    });
+  }
+};
+

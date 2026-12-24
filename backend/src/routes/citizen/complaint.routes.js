@@ -1,6 +1,6 @@
 
 import express from "express";
-import { getComplaintById, getMyComplaints, getNearbyComplaints, registerComplaint } from "../../controllers/citizen/complaint.controller.js"; 
+import { deleteComplaint, getComplaintById, getMyComplaints, getNearbyComplaints, registerComplaint } from "../../controllers/citizen/complaint.controller.js"; 
 import upload from "../../middleware/upload.middleware.js";
 import { protectRoute } from "../../middleware/protectRoute.js";
 
@@ -10,5 +10,8 @@ router.post( "/register", upload.array("images", 5),protectRoute, registerCompla
 router.get("/my-complaints", protectRoute, getMyComplaints);
 router.get("/nearby", protectRoute, getNearbyComplaints);
 router.get("/:complaintId", protectRoute, getComplaintById);
+
+
+router.delete("/:complaintId", protectRoute, deleteComplaint);
 
 export default router;
