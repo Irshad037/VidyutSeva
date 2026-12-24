@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   MapPinned,
   HardHat,
+  UsersRound,
 
 } from "lucide-react";
 import { FaBook } from "react-icons/fa";
@@ -55,7 +56,7 @@ export const navItems = [
 
 
 
-  
+
 
   {
     icon: <LayoutDashboard size={14} />,
@@ -85,6 +86,12 @@ export const navItems = [
     icon: <HardHat size={18} />,
     label: "Staff Management",
     path: "/admin/staff",
+    role: "admin",
+  },
+  {
+    icon: <UsersRound size={18} />,
+    label: "Team Management",
+    path: "/admin/teams",
     role: "admin",
   },
   {

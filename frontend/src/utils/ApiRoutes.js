@@ -22,6 +22,12 @@ const ApiRoutes = {
             UPDATE_BYID: (id) =>  `/admin/staff/${id}`,
             DELETE_BYID: (id) =>  `/admin/staff/${id}`,
         },
+        TEAM: {
+            CREATE: "/admin/teams",
+            ALL_TEAM:"/admin/teams",
+            UPDATE_BYID: (id) =>  `/admin/teams/${id}`,
+            DELETE_BYID: (id) =>  `/admin/teams/${id}`,
+        },
     },
 };
 

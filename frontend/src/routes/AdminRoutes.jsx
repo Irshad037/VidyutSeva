@@ -8,6 +8,7 @@ import StaffManagement from '../pages/admin/staff/StaffManagement'
 import CityWiseMonitoring from '../pages/admin/monitoring/CityWiseMonitoring'
 import Notifications from '../pages/admin/notifications/Notifications'
 import AdminSettings from '../pages/admin/settings/AdminSettings'
+import TeamManagement from '../pages/admin/teams/TeamManagement'
 
 const AdminRoutes = () => {
     return (
@@ -18,6 +19,7 @@ const AdminRoutes = () => {
                 <Route path="complaints" element={<ComplaintManagement />} />
                 <Route path="activity-log" element={<ActivityLog />} />
                 <Route path="staff" element={<StaffManagement />} />
+                <Route path="/teams" element={<TeamManagement />} />
                 <Route path="city-monitoring" element={<CityWiseMonitoring />} />
                 <Route path="notifications" element={<Notifications />} /> 
             </Routes>
