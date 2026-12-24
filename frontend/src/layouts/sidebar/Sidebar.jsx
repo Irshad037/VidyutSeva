@@ -53,7 +53,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
                     {/* Navigation */}
                     <nav className="mt-5 px-5 flex-1">
-                        <ul className="space-y-5">
+                        <ul className="space-y-3">
                             {filteredItems.map((item) => (
                                     <li key={item.path}>
                                         <NavLink

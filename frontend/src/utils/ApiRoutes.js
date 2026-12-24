@@ -14,19 +14,22 @@ const ApiRoutes = {
             COMPLAINT_BYID: (complaintId) => `/complaints/${complaintId}`,
         },
     },
-    
+
     ADMIN: {
         STAFF: {
             CREATE: "/admin/staff",
-            ALL_STAFF:"/admin/staff",
-            UPDATE_BYID: (id) =>  `/admin/staff/${id}`,
-            DELETE_BYID: (id) =>  `/admin/staff/${id}`,
+            ALL_STAFF: "/admin/staff",
+            UPDATE_BYID: (id) => `/admin/staff/${id}`,
+            DELETE_BYID: (id) => `/admin/staff/${id}`,
         },
         TEAM: {
             CREATE: "/admin/teams",
-            ALL_TEAM:"/admin/teams",
-            UPDATE_BYID: (id) =>  `/admin/teams/${id}`,
-            DELETE_BYID: (id) =>  `/admin/teams/${id}`,
+            ALL_TEAM: "/admin/teams",
+            UPDATE_BYID: (id) => `/admin/teams/${id}`,
+            DELETE_BYID: (id) => `/admin/teams/${id}`,
+        },
+        MONITORING: {
+            CITY_WISE: "/admin/monitoring/city-wise",
         },
     },
 };

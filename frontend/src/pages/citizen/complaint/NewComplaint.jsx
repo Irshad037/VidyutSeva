@@ -46,6 +46,9 @@ export default function NewComplaint() {
   const [location, setLocation] = useState({
     latitude: null,
     longitude: null,
+    address: "",
+    city: "",
+    area: "",
   });
 
   const handleChange = (e) => {
@@ -111,10 +114,11 @@ export default function NewComplaint() {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        setLocation({
+        setLocation((prev) => ({
+          ...prev,
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
-        });
+        }));
 
         setIsFetchingLocation(false);
         toast.success("Location captured successfully.");
@@ -160,6 +164,11 @@ export default function NewComplaint() {
       return;
     }
 
+    if (!location.city.trim() || !location.area.trim()) {
+      toast.error("Please enter the city and area where the issue occurred.");
+      return;
+    }
+
     const payload = new FormData();
 
     const consumer = {
@@ -174,7 +183,9 @@ export default function NewComplaint() {
     const issueLocation = {
       latitude: location.latitude,
       longitude: location.longitude,
-      address: formData.address.trim(),
+      address: location.address.trim(),
+      city: location.city.trim(),
+      area: location.area.trim(),
     };
 
     payload.append("consumer", JSON.stringify(consumer));
@@ -208,6 +219,9 @@ export default function NewComplaint() {
         setLocation({
           latitude: null,
           longitude: null,
+          address: "",
+          city: "",
+          area: "",
         });
 
         setConsumerFound(false);
@@ -685,21 +699,82 @@ export default function NewComplaint() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 gap-4 px-5 pt-5 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <label htmlFor="issueAddress" className={labelClass}>
+                      Issue address
+                    </label>
+                    <textarea
+                      id="issueAddress"
+                      value={location.address}
+                      onChange={(e) =>
+                        setLocation((prev) => ({
+                          ...prev,
+                          address: e.target.value,
+                        }))
+                      }
+                      placeholder="Enter the address where the electricity issue occurred"
+                      rows={2}
+                      className={`${inputClass} resize-none`}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="issueCity" className={labelClass}>
+                      City <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="issueCity"
+                      value={location.city}
+                      onChange={(e) =>
+                        setLocation((prev) => ({
+                          ...prev,
+                          city: e.target.value,
+                        }))
+                      }
+                      placeholder="e.g. Navi Mumbai"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="issueArea" className={labelClass}>
+                      Area / locality <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="issueArea"
+                      value={location.area}
+                      onChange={(e) =>
+                        setLocation((prev) => ({
+                          ...prev,
+                          area: e.target.value,
+                        }))
+                      }
+                      placeholder="e.g. Kharghar"
+                      className={inputClass}
+                      required
+                    />
+                  </div>
+                </div>
+
                 <div className="flex items-start gap-2 p-5 text-sm text-[#61197B]">
                   <MapPin size={18} className="shrink-0" />
 
                   <div>
-                    {location.latitude !== null ? (
+                    {location.latitude !== null && location.longitude !== null ? (
                       <>
                         <p>Latitude: {location.latitude.toFixed(6)}</p>
                         <p>Longitude: {location.longitude.toFixed(6)}</p>
                       </>
                     ) : (
                       <span>
-                        Use your location to capture the coordinates of the
-                        electricity issue.
+                        GPS coordinates are optional. Use your location to capture
+                        them for nearby complaint detection.
                       </span>
                     )}
+                    {location.city && <p>City: {location.city}</p>}
+                    {location.area && <p>Area: {location.area}</p>}
                   </div>
                 </div>
               </section>

@@ -1,172 +1,19 @@
 
 import React, { useMemo, useState } from "react";
 import {
-  MapPin,
   Search,
-  Filter,
   Zap,
   AlertTriangle,
   CheckCircle2,
   Clock,
-  TrendingUp,
-  Users,
   Activity,
-  ArrowUpRight,
-  ChevronDown,
-  X,
   Eye,
-  Map,
   Building2,
 } from "lucide-react";
 import Layout from "../../../layouts/Layout";
 import StatCard from "./components/StatCard";
-import AreaDetailsModal from "./components/modals/AreaDetailsModal";
-
-const cityData = [
-  {
-    id: 1,
-    city: "Mumbai",
-    region: "Maharashtra",
-    total: 1250,
-    resolved: 890,
-    pending: 210,
-    progress: 150,
-    areas: 24,
-    priority: "High",
-    percentage: 71,
-  },
-  {
-    id: 2,
-    city: "Pune",
-    region: "Maharashtra",
-    total: 840,
-    resolved: 680,
-    pending: 90,
-    progress: 70,
-    areas: 18,
-    priority: "Medium",
-    percentage: 81,
-  },
-  {
-    id: 3,
-    city: "Thane",
-    region: "Maharashtra",
-    total: 620,
-    resolved: 450,
-    pending: 100,
-    progress: 70,
-    areas: 15,
-    priority: "Medium",
-    percentage: 73,
-  },
-  {
-    id: 4,
-    city: "Navi Mumbai",
-    region: "Maharashtra",
-    total: 570,
-    resolved: 470,
-    pending: 60,
-    progress: 40,
-    areas: 12,
-    priority: "Low",
-    percentage: 82,
-  },
-  {
-    id: 5,
-    city: "Nagpur",
-    region: "Maharashtra",
-    total: 460,
-    resolved: 310,
-    pending: 100,
-    progress: 50,
-    areas: 10,
-    priority: "High",
-    percentage: 67,
-  },
-];
-
-const areaData = [
-  {
-    id: "AR001",
-    area: "Andheri East",
-    city: "Mumbai",
-    complaints: 185,
-    resolved: 120,
-    pending: 45,
-    progress: 20,
-    priority: "High",
-  },
-  {
-    id: "AR002",
-    area: "Borivali",
-    city: "Mumbai",
-    complaints: 140,
-    resolved: 115,
-    pending: 15,
-    progress: 10,
-    priority: "Low",
-  },
-  {
-    id: "AR003",
-    area: "Kurla",
-    city: "Mumbai",
-    complaints: 165,
-    resolved: 100,
-    pending: 40,
-    progress: 25,
-    priority: "High",
-  },
-  {
-    id: "AR004",
-    area: "Hinjewadi",
-    city: "Pune",
-    complaints: 110,
-    resolved: 90,
-    pending: 10,
-    progress: 10,
-    priority: "Low",
-  },
-  {
-    id: "AR005",
-    area: "Kothrud",
-    city: "Pune",
-    complaints: 95,
-    resolved: 70,
-    pending: 15,
-    progress: 10,
-    priority: "Medium",
-  },
-  {
-    id: "AR006",
-    area: "Ghodbunder Road",
-    city: "Thane",
-    complaints: 125,
-    resolved: 80,
-    pending: 30,
-    progress: 15,
-    priority: "High",
-  },
-  {
-    id: "AR007",
-    area: "Vashi",
-    city: "Navi Mumbai",
-    complaints: 90,
-    resolved: 75,
-    pending: 10,
-    progress: 5,
-    priority: "Low",
-  },
-  {
-    id: "AR008",
-    area: "Sitabuldi",
-    city: "Nagpur",
-    complaints: 105,
-    resolved: 65,
-    pending: 25,
-    progress: 15,
-    priority: "High",
-  },
-];
+import AreaDetailsModal from "./components/modals/AreaDetailsModal"; 
+import { useCityWiseMonitoring } from "../../../hooks/monitoring/useCityWiseMonitoring";
 
 const CityWiseMonitoring = () => {
   const [selectedCity, setSelectedCity] = useState("All");
@@ -174,40 +21,60 @@ const CityWiseMonitoring = () => {
   const [search, setSearch] = useState("");
   const [selectedArea, setSelectedArea] = useState(null);
 
-  const total = cityData.reduce((sum, city) => sum + city.total, 0);
-  const resolved = cityData.reduce((sum, city) => sum + city.resolved, 0);
-  const pending = cityData.reduce((sum, city) => sum + city.pending, 0);
-  const progress = cityData.reduce((sum, city) => sum + city.progress, 0);
+  const {
+    data: response,
+    isPending,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useCityWiseMonitoring();
+
+  const summary = response?.data?.summary ?? {
+    total: 0,
+    resolved: 0,
+    pending: 0,
+    progress: 0,
+    rejected: 0,
+  };
+
+  const cityData = response?.data?.cities ?? [];
+  const areaData = response?.data?.areas ?? [];
+
+  const { total, resolved, pending, progress } = summary;
 
   const filteredCities = useMemo(() => {
     return cityData.filter((city) => {
       const matchesCity =
         selectedCity === "All" || city.city === selectedCity;
-
       const matchesSearch = city.city
         .toLowerCase()
         .includes(search.toLowerCase());
 
       return matchesCity && matchesSearch;
     });
-  }, [selectedCity, search]);
+  }, [cityData, selectedCity, search]);
 
-  const filteredAreas = areaData.filter((area) => {
-    const matchesCity =
-      selectedCity === "All" || area.city === selectedCity;
+  const filteredAreas = useMemo(() => {
+    return areaData.filter((area) => {
+      const matchesCity =
+        selectedCity === "All" || area.city === selectedCity;
 
-    const matchesSearch =
-      area.area.toLowerCase().includes(search.toLowerCase()) ||
-      area.city.toLowerCase().includes(search.toLowerCase());
+      const matchesSearch =
+        area.area.toLowerCase().includes(search.toLowerCase()) ||
+        area.city.toLowerCase().includes(search.toLowerCase());
 
-    const matchesStatus =
-      selectedStatus === "All" ||
-      (selectedStatus === "Pending" && area.pending > 0) ||
-      (selectedStatus === "Resolved" && area.pending === 0) ||
-      (selectedStatus === "In Progress" && area.progress > 0);
+      const matchesStatus =
+        selectedStatus === "All" ||
+        (selectedStatus === "Pending" && area.pending > 0) ||
+        (selectedStatus === "Resolved" &&
+          area.pending === 0 &&
+          area.progress === 0) ||
+        (selectedStatus === "In Progress" && area.progress > 0);
 
-    return matchesCity && matchesSearch && matchesStatus;
-  });
+      return matchesCity && matchesSearch && matchesStatus;
+    });
+  }, [areaData, selectedCity, selectedStatus, search]);
 
   const priorityStyle = {
     High: "bg-red-100 text-red-700",
@@ -216,6 +83,43 @@ const CityWiseMonitoring = () => {
   };
 
 
+
+  if (isPending) {
+    return (
+      <Layout currTitle="Monitoring">
+        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-[#FBF7ED]">
+          <div className="w-10 h-10 border-4 border-purple-200 border-t-[#61197B] rounded-full animate-spin" />
+          <p className="mt-4 text-sm text-gray-600">
+            Loading city monitoring data...
+          </p>
+        </div>
+      </Layout>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Layout currTitle="Monitoring">
+        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-[#FBF7ED] p-6 text-center">
+          <AlertTriangle size={36} className="text-red-500 mb-3" />
+          <h2 className="text-lg font-semibold text-[#30163C]">
+            Unable to load monitoring data
+          </h2>
+          <p className="text-sm text-gray-600 mt-2 max-w-md">
+            {error?.response?.data?.message ||
+              error?.message ||
+              "Something went wrong while fetching city-wise monitoring data."}
+          </p>
+          <button
+            onClick={() => refetch()}
+            className="mt-5 rounded-xl bg-[#61197B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#4f1465]"
+          >
+            Try again
+          </button>
+        </div>
+      </Layout>
+    );
+  }
 
   return (
     <Layout currTitle="Monitoring">
@@ -235,7 +139,7 @@ const CityWiseMonitoring = () => {
 
           <div className="flex items-center gap-2 text-sm border border-[#E3D4E8] bg-[#FFFEF6] rounded-xl px-4 py-3 text-gray-600">
             <Activity size={18} className="text-[#61197B]" />
-            Regional Overview
+            {isFetching ? "Updating..." : "Regional Overview"}
           </div>
         </div>
 
@@ -356,19 +260,19 @@ const CityWiseMonitoring = () => {
                     <div
                       className="bg-green-500"
                       style={{
-                        width: `${(city.resolved / city.total) * 100}%`,
+                        width: `${city.total ? (city.resolved / city.total) * 100 : 0}%`,
                       }}
                     />
                     <div
                       className="bg-yellow-400"
                       style={{
-                        width: `${(city.progress / city.total) * 100}%`,
+                        width: `${city.total ? (city.progress / city.total) * 100 : 0}%`,
                       }}
                     />
                     <div
                       className="bg-red-400"
                       style={{
-                        width: `${(city.pending / city.total) * 100}%`,
+                        width: `${city.total ? (city.pending / city.total) * 100 : 0}%`,
                       }}
                     />
                   </div>
@@ -437,6 +341,12 @@ const CityWiseMonitoring = () => {
                     </p>
                   </div>
                 ))}
+
+              {cityData.every((city) => city.priority !== "High") && (
+                <p className="rounded-xl border border-green-100 bg-green-50 p-4 text-sm text-green-700">
+                  No high-priority city alerts at the moment.
+                </p>
+              )}
 
               <div className="p-4 rounded-xl bg-purple-50 border border-purple-100">
                 <p className="text-sm font-semibold text-[#61197B]">
