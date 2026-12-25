@@ -24,8 +24,8 @@ import {
     ImagePlus,
     ChevronRight,
 } from "lucide-react";
-import Layout from "../../../layouts/Layout";
-import StatCard from "../staff/components/modals/StatCard";
+import Layout from "../../layouts/Layout";
+import StatCard from "../admin/staff/components/modals/StatCard";
 import TechnicianJobDetails from "./TechnicianJobDetails";
 
 const initialJobs = [

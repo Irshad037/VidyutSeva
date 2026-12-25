@@ -113,6 +113,12 @@ export const navItems = [
     role: "admin",
   },
   {
+    icon: <Users size={14} />,
+    label: "My Teams",
+    path: "/technician/my-team",
+    role: "technician",
+  },
+  {
     icon: <Settings size={18} />,
     label: "Settings",
     path: "/settings",

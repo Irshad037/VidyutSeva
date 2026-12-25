@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Globe,
   Mic,
@@ -42,6 +42,9 @@ export default function NewComplaint() {
   const [images, setImages] = useState([]);
   const [consumerFound, setConsumerFound] = useState(false);
   const [isFetchingLocation, setIsFetchingLocation] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const [voiceLanguage, setVoiceLanguage] = useState("en-IN");
+  const recognitionRef = useRef(null);
 
   const [location, setLocation] = useState({
     latitude: null,
@@ -59,6 +62,85 @@ export default function NewComplaint() {
       [name]: value,
     }));
   };
+
+  // Voice-to-text complaint description using the browser Web Speech API.
+  const handleVoiceInput = () => {
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      toast.error(
+        "Voice input is not supported in this browser. Please use Chrome or Edge."
+      );
+      return;
+    }
+
+    // Clicking again stops the current recording.
+    if (recognitionRef.current && isListening) {
+      recognitionRef.current.stop();
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = voiceLanguage;
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      setIsListening(true);
+      toast.info("Listening... Speak your complaint.");
+    };
+
+    recognition.onresult = (event) => {
+      let transcript = "";
+
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        if (event.results[i].isFinal) {
+          transcript += event.results[i][0].transcript;
+        }
+      }
+
+      if (transcript.trim()) {
+        setFormData((prev) => ({
+          ...prev,
+          description: `${prev.description.trim()}${prev.description.trim() ? " " : ""}${transcript.trim()}`,
+        }));
+      }
+    };
+
+    recognition.onerror = (event) => {
+      setIsListening(false);
+
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        toast.error("Microphone permission was denied. Please allow microphone access.");
+      } else if (event.error === "no-speech") {
+        toast.error("No speech detected. Please try speaking again.");
+      } else if (event.error !== "aborted") {
+        toast.error("Voice recognition failed. Please try again.");
+      }
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+      recognitionRef.current = null;
+    };
+
+    recognitionRef.current = recognition;
+
+    try {
+      recognition.start();
+    } catch (error) {
+      recognitionRef.current = null;
+      setIsListening(false);
+      toast.error("Could not start voice input. Please try again.");
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      recognitionRef.current?.stop();
+    };
+  }, []);
 
   // Demo consumer lookup
   const handleConsumerLookup = () => {
@@ -524,16 +606,31 @@ export default function NewComplaint() {
                 </div>
 
                 {/* Voice and Image Upload */}
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <select
+                    value={voiceLanguage}
+                    onChange={(e) => setVoiceLanguage(e.target.value)}
+                    disabled={isListening}
+                    aria-label="Voice input language"
+                    className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] px-3 py-3 text-sm text-[#2D103B] outline-none focus:border-[#61197B] disabled:opacity-60"
+                  >
+                    <option value="en-IN">English</option>
+                    <option value="hi-IN">हिन्दी</option>
+                    <option value="mr-IN">मराठी</option>
+                  </select>
+
                   <button
                     type="button"
-                    onClick={() =>
-                      toast.info("Voice complaint feature is coming soon.")
-                    }
-                    className="flex items-center gap-2 rounded-xl border border-[#D8C6E4] px-4 py-3 text-sm text-[#2D103B] hover:bg-[#F5EDF7]"
+                    onClick={handleVoiceInput}
+                    className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm transition ${
+                      isListening
+                        ? "border-red-300 bg-red-50 text-red-700 hover:bg-red-100"
+                        : "border-[#D8C6E4] text-[#2D103B] hover:bg-[#F5EDF7]"
+                    }`}
+                    aria-pressed={isListening}
                   >
-                    <Mic size={18} />
-                    Add voice complaint
+                    <Mic size={18} className={isListening ? "animate-pulse" : ""} />
+                    {isListening ? "Stop recording" : "Add voice complaint"}
                   </button>
 
                   <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D8C6E4] px-4 py-3 text-sm text-[#2D103B] hover:bg-[#F5EDF7]">
@@ -549,6 +646,17 @@ export default function NewComplaint() {
                     />
                   </label>
                 </div>
+
+                {isListening && (
+                  <p className="mt-2 flex items-center gap-2 text-sm text-red-700">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" />
+                    Listening... Speak clearly, then select Stop recording.
+                  </p>
+                )}
+
+                <p className="mt-2 text-xs text-[#786A7D]">
+                  Voice input supports English, Hindi and Marathi in compatible browsers.
+                </p>
 
                 {/* Selected Images */}
                 {images.length > 0 && (

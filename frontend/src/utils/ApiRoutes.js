@@ -33,6 +33,10 @@ const ApiRoutes = {
             CITY_WISE: "/admin/monitoring/city-wise",
         },
     },
+
+    STAFF:{
+        MY_TEAM:"/staff/my-team"
+    },
 };
 
 export default ApiRoutes;
