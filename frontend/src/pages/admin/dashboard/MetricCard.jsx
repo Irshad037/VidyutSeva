@@ -5,10 +5,10 @@ const MetricCard = ({ title, value, subtitle, icon: Icon, tone, onClick }) => {
         <button
             type="button"
             onClick={onClick}
-            className="min-w-0 rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-4 text-left transition hover:-translate-y-1 hover:shadow-md sm:p-5"
+            className="min-w-0 rounded-2xl border border-border bg-card p-4 text-left transition hover:-translate-y-1 hover:shadow-md sm:p-5"
         >
             <div className="flex items-center justify-between gap-2">
-                <span className="text-sm text-slate-500">{title}</span>
+                <span className="text-sm text-foreground">{title}</span>
                 <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}
                 >
@@ -16,7 +16,7 @@ const MetricCard = ({ title, value, subtitle, icon: Icon, tone, onClick }) => {
                 </span>
             </div>
 
-            <div className="mt-4 text-3xl font-bold tracking-tight text-[#30163C]">
+            <div className="mt-4 text-3xl font-bold tracking-tight text-primary">
                 {value}
             </div>
 

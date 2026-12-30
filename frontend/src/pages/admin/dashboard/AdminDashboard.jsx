@@ -93,7 +93,7 @@ const priorityStyle = {
   Critical: "bg-red-50 text-red-700 border-red-200",
   High: "bg-orange-50 text-orange-700 border-orange-200",
   Medium: "bg-amber-50 text-amber-700 border-amber-200",
-  Low: "bg-slate-100 text-slate-600 border-slate-200",
+  Low: "bg-slate-100 text-muted-foreground border-slate-200",
 };
 
 const statusStyle = {
@@ -103,7 +103,7 @@ const statusStyle = {
   Resolved: "bg-emerald-50 text-emerald-700",
 };
 
- 
+
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -209,20 +209,20 @@ export default function AdminDashboard() {
 
   return (
     <Layout currTitle="Dashboard">
-      <div className="min-h-screen bg-[#FBF7ED]  text-[#30163C]">
+      <div className="min-h-screen bg-background  text-foreground">
         <main className="mx-auto w-full max-w-[1600px] space-y-7 p-4 sm:p-6 lg:p-9">
           {/* Welcome section */}
           <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="text-sm font-medium text-[#61197B]">
+              <p className="text-sm font-medium text-primary">
                 Saturday · October 10, 2026
               </p>
 
-              <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+              <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl text-foreground">
                 Good evening, Administrator
               </h1>
 
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Here's what's happening across your electricity service area.
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function AdminDashboard() {
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={exportComplaints}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#E3D4E8] bg-[#FFFEF6] px-4 py-2.5 text-sm font-semibold transition hover:bg-purple-50"
+                className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card  px-4 py-2.5 text-sm font-semibold transition hover:bg-secondary"
               >
                 <Download size={17} />
                 Export report
@@ -301,11 +301,11 @@ export default function AdminDashboard() {
 
           {/* Activity chart and AI insights */}
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.55fr_1fr]">
-            <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 sm:p-6">
+            <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold">Complaint activity</h2>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Incoming versus resolved complaints
                   </p>
                 </div>
@@ -320,7 +320,7 @@ export default function AdminDashboard() {
                 </select>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-4 text-xs text-slate-500">
+              <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 rounded-sm bg-[#61197B]" />
                   Received
@@ -354,7 +354,7 @@ export default function AdminDashboard() {
                       />
                     </div>
 
-                    <span className="mt-3 pb-2 text-[11px] text-slate-500">
+                    <span className="mt-3 pb-2 text-[11px] text-muted-foreground">
                       {day.day}
                     </span>
                   </div>
@@ -372,7 +372,7 @@ export default function AdminDashboard() {
               <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full border-[25px] border-white/5" />
 
               <div className="relative flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3eee1] text-[#30163C]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-background text-primary">
                   <Sparkles size={23} />
                 </span>
 
@@ -411,7 +411,7 @@ export default function AdminDashboard() {
 
               <button
                 onClick={() => navigate("/admin/intelligence")}
-                className="relative mt-5 flex w-full items-center justify-between rounded-xl bg-[#f3eee1] px-4 py-3 text-sm font-bold text-[#30163C] transition hover:bg-yellow-300"
+                className="relative mt-5 flex w-full items-center justify-between rounded-xl bg-background text-primary px-4 py-3 text-sm font-bold transition hover:bg-yellow-300 dark:hover:text-[#61197B]"
               >
                 Review AI insights
                 <ArrowRight size={18} />
@@ -420,11 +420,11 @@ export default function AdminDashboard() {
           </section>
 
           {/* Complaint priority queue */}
-          <section className="overflow-hidden rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6]">
+          <section className="overflow-hidden rounded-2xl border border-border bg-card">
             <div className="flex flex-col justify-between gap-4 border-b border-[#EEE5F0] p-5 md:flex-row md:items-center sm:p-6">
               <div>
                 <h2 className="text-lg font-bold">Complaint priority queue</h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-muted-foreground">
                   Review reported issues and coordinate response.
                 </p>
               </div>
@@ -439,17 +439,21 @@ export default function AdminDashboard() {
 
             {/* Search and filters */}
             <div className="flex flex-col gap-3 border-b border-[#EEE5F0] p-4 lg:flex-row">
-              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[#D8C6E4] px-3 py-2.5">
-                <Search size={17} className="shrink-0 text-slate-400" />
+              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-border bg-input px-3 py-2.5 transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
+                <Search
+                  size={17}
+                  className="shrink-0 text-muted-foreground"
+                />
+
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search ID, issue, location or team..."
-                  className="w-full min-w-0 bg-transparent text-sm outline-none"
+                  className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
                 />
               </div>
 
-              <div className="flex items-center gap-2 rounded-xl border border-[#D8C6E4] px-3">
+              <div className="flex items-center gap-2 rounded-xl border border-border bg-input px-3">
                 <Filter size={16} className="text-[#61197B]" />
                 <select
                   value={priorityFilter}
@@ -467,7 +471,7 @@ export default function AdminDashboard() {
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] px-3 py-2.5 text-sm outline-none"
+                className="rounded-xl border border-border bg-card px-3 py-2.5 text-sm outline-none"
               >
                 <option value="All">All statuses</option>
                 <option value="Pending approval">Pending approval</option>
@@ -480,7 +484,7 @@ export default function AdminDashboard() {
             {/* Complaints table */}
             <div className="overflow-x-auto">
               <table className="w-full min-w-[850px] text-left text-sm">
-                <thead className="bg-[#FBF7ED] text-xs uppercase tracking-wide text-slate-500  border-y-[1px] border-[#61197B]">
+                <thead className="bg-background text-xs uppercase tracking-wide text-muted-foreground  border-y-[1px] border-[#61197B]">
                   <tr>
                     <th className="px-5 py-4 font-semibold">Complaint</th>
                     <th className="px-5 py-4 font-semibold">Location</th>
@@ -496,22 +500,22 @@ export default function AdminDashboard() {
                   {filteredComplaints.map((item) => (
                     <tr
                       key={item.id}
-                      className="transition hover:bg-[#FCFAFE]"
+                      className="transition hover:bg-secondary"
                     >
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-[#30163C]">
+                        <p className="font-semibold  text-primary">
                           {item.issue}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-muted-foreground">
                           {item.id} · {item.time}
                         </p>
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className="flex items-center gap-1.5 whitespace-nowrap text-slate-600">
+                        <span className="flex items-center gap-1.5 whitespace-nowrap text-muted-foreground">
                           <MapPin
                             size={14}
-                            className="shrink-0 text-[#8B6B97]"
+                            className="shrink-0 text-primary"
                           />
                           {item.location}
                         </span>
@@ -519,7 +523,7 @@ export default function AdminDashboard() {
 
                       <td className="px-5 py-4">
                         <span className="font-semibold">{item.reports}</span>
-                        <span className="ml-1 text-xs text-slate-500">
+                        <span className="ml-1 text-xs text-muted-foreground">
                           reports
                         </span>
                       </td>
@@ -540,7 +544,7 @@ export default function AdminDashboard() {
                         </span>
                       </td>
 
-                      <td className="px-5 py-4 text-slate-600">
+                      <td className="px-5 py-4 text-muted-foreground">
                         {item.team}
                       </td>
 
@@ -561,7 +565,7 @@ export default function AdminDashboard() {
                     <tr>
                       <td
                         colSpan={7}
-                        className="px-5 py-12 text-center text-slate-500"
+                        className="px-5 py-12 text-center text-muted-foreground"
                       >
                         No complaints match your search or filters.
                       </td>
@@ -571,7 +575,7 @@ export default function AdminDashboard() {
               </table>
             </div>
 
-            <div className="flex flex-col justify-between gap-2 border-t border-[#EEE5F0] px-5 py-4 text-xs text-slate-500 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-2 border-t border-[#EEE5F0] px-5 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center">
               <span>
                 Showing {filteredComplaints.length} of {complaints.length} sample
                 complaints
@@ -590,14 +594,14 @@ export default function AdminDashboard() {
           <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <button
               onClick={() => navigate("/admin/approvals")}
-              className="flex items-center gap-4 rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 text-left transition hover:border-[#C6A8D2] hover:shadow-sm"
+              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 text-left transition hover:bg-primary-hover hover:shadow-sm"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#61197B]">
                 <ClipboardCheck size={23} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">Review approvals</span>
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   Review grouped repair requests
                 </span>
               </span>
@@ -606,14 +610,14 @@ export default function AdminDashboard() {
 
             <button
               onClick={() => navigate("/admin/teams")}
-              className="flex items-center gap-4 rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 text-left transition hover:border-[#C6A8D2] hover:shadow-sm"
+              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 text-left transition hover:border-[#C6A8D2] hover:shadow-sm"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                 <Truck size={23} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">Manage repair teams</span>
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   Coordinate field assignments
                 </span>
               </span>
@@ -622,14 +626,14 @@ export default function AdminDashboard() {
 
             <button
               onClick={() => navigate("/admin/notices")}
-              className="flex items-center gap-4 rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 text-left transition hover:border-[#C6A8D2] hover:shadow-sm"
+              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 text-left transition hover:border-[#C6A8D2] hover:shadow-sm"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#61197B]">
                 <Megaphone size={23} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-bold">Publish public notice</span>
-                <span className="mt-1 block text-xs text-slate-500">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   Share maintenance updates
                 </span>
               </span>
@@ -638,7 +642,7 @@ export default function AdminDashboard() {
           </section>
 
           {/* Footer */}
-          <footer className="flex flex-col justify-between gap-2 border-t border-[#E8DDEC] pt-5 text-xs text-slate-500 sm:flex-row">
+          <footer className="flex flex-col justify-between gap-2 border-t border-[#E8DDEC] pt-5 text-xs text-muted-foreground sm:flex-row">
             <span>
               VidyutSeva · AI-Powered Electricity Complaint Resolution
             </span>
@@ -663,7 +667,7 @@ export default function AdminDashboard() {
               role="dialog"
               aria-modal="true"
               aria-labelledby="complaint-modal-title"
-              className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-2xl sm:p-7"
+              className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -676,7 +680,7 @@ export default function AdminDashboard() {
                   >
                     {selectedComplaint.issue}
                   </h2>
-                  <p className="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
                     <MapPin size={15} />
                     {selectedComplaint.location}
                   </p>
@@ -693,14 +697,14 @@ export default function AdminDashboard() {
 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-[#FBF7ED] p-3">
-                  <p className="text-xs text-slate-500">Priority</p>
+                  <p className="text-xs text-muted-foreground">Priority</p>
                   <p className="mt-1 font-semibold">
                     {selectedComplaint.priority}
                   </p>
                 </div>
 
                 <div className="rounded-xl bg-[#FBF7ED] p-3">
-                  <p className="text-xs text-slate-500">Similar reports</p>
+                  <p className="text-xs text-muted-foreground">Similar reports</p>
                   <p className="mt-1 font-semibold">
                     {selectedComplaint.reports}
                   </p>
@@ -754,7 +758,7 @@ export default function AdminDashboard() {
                       status: event.target.value,
                     })
                   }
-                  className="mt-2 w-full rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] px-3 py-3 text-sm outline-none focus:border-[#61197B]"
+                  className="mt-2 w-full rounded-xl border border-border bg-card px-3 py-3 text-sm outline-none focus:border-[#61197B]"
                 >
                   <option>Pending approval</option>
                   <option>Assigned</option>

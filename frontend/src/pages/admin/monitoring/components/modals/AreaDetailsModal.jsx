@@ -6,16 +6,16 @@ const AreaDetailsModal = ({ selectedArea, setSelectedArea }) => {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-xl p-6">
+      <div className="bg-card w-full max-w-md rounded-2xl shadow-xl p-6">
         {/* Header */}
         <div className="flex justify-between items-center mb-5">
-          <h2 className="text-xl font-bold text-[#30163C]">
+          <h2 className="text-xl font-bold text-primary">
             Area Details
           </h2>
 
           <button
             onClick={() => setSelectedArea(null)}
-            className="p-2 rounded-lg hover:bg-gray-100"
+            className="p-2 rounded-lg hover:bg-secondary cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -23,12 +23,12 @@ const AreaDetailsModal = ({ selectedArea, setSelectedArea }) => {
 
         {/* Area Information */}
         <div className="flex items-center gap-3 mb-5">
-          <div className="p-3 bg-purple-100 rounded-xl text-[#61197B]">
+          <div className="p-3 bg-background rounded-xl text-primary">
             <MapPin size={24} />
           </div>
 
           <div>
-            <h3 className="font-bold text-[#30163C]">
+            <h3 className="font-bold text-foreground">
               {selectedArea.area}
             </h3>
             <p className="text-sm text-gray-500">
@@ -71,7 +71,7 @@ const AreaDetailsModal = ({ selectedArea, setSelectedArea }) => {
         {/* Close Button */}
         <button
           onClick={() => setSelectedArea(null)}
-          className="w-full mt-6 bg-[#61197B] hover:bg-[#4E1263] text-white py-3 rounded-xl font-medium"
+          className="cursor-pointer w-full mt-6 bg-primary hover:bg-[#4E1263] text-white py-3 rounded-xl font-medium"
         >
           Close
         </button>

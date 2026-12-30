@@ -212,14 +212,14 @@ const TechnicianDashboard = () => {
 
     return (
         <Layout currTitle="Dashboard">
-            <div className="min-h-screen bg-[#FBF7ED] p-4 sm:p-6 lg:p-8">
+            <div className="min-h-screen bg-background p-4 sm:p-6 lg:p-8">
                 {/* Page Header */}
                 <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-center">
                     <div>
-                        <p className="mb-1 text-sm font-semibold text-[#7B3097]">
+                        <p className="mb-1 text-sm font-semibold text-muted-foreground">
                             TECHNICIAN PORTAL
                         </p>
-                        <h1 className="text-2xl font-bold text-[#30163C] sm:text-3xl">
+                        <h1 className="text-2xl font-bold text-primary sm:text-3xl">
                             {selectedJob ? "Job Details" : "My Dashboard"}
                         </h1>
                         <p className="mt-1 text-sm text-gray-500">
@@ -229,12 +229,12 @@ const TechnicianDashboard = () => {
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-3 rounded-xl border border-[#D8C6E4] bg-[#FFFEF6]   p-3">
+                    <div className="flex items-center gap-3 rounded-xl border border-border bg-card   p-3">
                         <div className="rounded-full bg-[#61197B] p-2 text-white">
                             <User size={20} />
                         </div>
                         <div>
-                            <p className="font-semibold text-[#30163C]">
+                            <p className="font-semibold text-primary">
                                 Irshad Ali
                             </p>
                             <p className="text-xs text-gray-500">
@@ -320,13 +320,13 @@ const TechnicianDashboard = () => {
                         </div>
 
                         {/* Jobs Section */}
-                        <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-4 shadow-sm sm:p-6">
+                        <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
                             <div className="mb-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                                 <div>
-                                    <h2 className="text-xl font-bold text-[#30163C]">
+                                    <h2 className="text-xl font-bold text-primary">
                                         My Assigned Jobs
                                     </h2>
-                                    <p className="mt-1 text-sm text-gray-500">
+                                    <p className="mt-1 text-sm text-muted-foreground">
                                         View and manage the incidents assigned to you.
                                     </p>
                                 </div>
@@ -354,8 +354,8 @@ const TechnicianDashboard = () => {
                                             key={tab}
                                             onClick={() => setActiveTab(tab)}
                                             className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition ${activeTab === tab
-                                                ? "bg-[#61197B] text-white"
-                                                : "bg-gray-50 text-gray-600 hover:bg-purple-50 hover:text-[#61197B]"
+                                                ? "bg-primary text-background"
+                                                : "bg-background text-muted-foreground hover:bg-secondary hover:text-primary"
                                                 }`}
                                         >
                                             {tab}
@@ -378,10 +378,10 @@ const TechnicianDashboard = () => {
                                     >
                                         <div className="flex items-start justify-between gap-3">
                                             <div>
-                                                <p className="text-xs font-medium text-gray-400">
+                                                <p className="text-xs font-medium text-muted-foreground">
                                                     INCIDENT ID
                                                 </p>
-                                                <h3 className="mt-1 font-bold text-[#61197B]">
+                                                <h3 className="mt-1 font-bold text-foreground">
                                                     {job.id}
                                                 </h3>
                                             </div>
@@ -393,34 +393,34 @@ const TechnicianDashboard = () => {
                                             </span>
                                         </div>
 
-                                        <h3 className="mt-4 text-lg font-bold text-[#30163C]">
+                                        <h3 className="mt-4 text-lg font-bold text-primary">
                                             {job.category}
                                         </h3>
 
-                                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-500">
+                                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">
                                             {job.description}
                                         </p>
 
                                         <div className="mt-4 space-y-3 border-t border-gray-100 pt-4">
-                                            <div className="flex items-center gap-2 text-sm text-gray-600">
-                                                <MapPin size={16} className="shrink-0 text-[#61197B]" />
+                                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                                <MapPin size={16} className="shrink-0 text-primary" />
                                                 {job.location}
                                             </div>
 
-                                            <div className="flex items-center gap-2 text-sm text-gray-600">
-                                                <Users size={16} className="shrink-0 text-[#61197B]" />
+                                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                                <Users size={16} className="shrink-0 text-primary" />
                                                 {job.assignedTeam}
                                             </div>
 
-                                            <div className="flex items-center gap-2 text-sm text-gray-600">
-                                                <Truck size={16} className="shrink-0 text-[#61197B]" />
+                                            <div className="flex items-center gap-2 text-sm text-muted-foreground ">
+                                                <Truck size={16} className="shrink-0 text-primary" />
                                                 {job.vehicle}
                                             </div>
 
-                                            <div className="flex items-center gap-2 text-sm text-gray-600">
+                                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
                                                 <ClipboardList
                                                     size={16}
-                                                    className="shrink-0 text-[#61197B]"
+                                                    className="shrink-0 text-primary"
                                                 />
                                                 {job.complaintIds.length} Citizen Complaints
                                             </div>
@@ -438,7 +438,7 @@ const TechnicianDashboard = () => {
                                                     setSelectedJob(job);
                                                     setNotice("");
                                                 }}
-                                                className="flex items-center gap-1 rounded-lg bg-[#61197B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#4E1263]"
+                                                className="flex items-center gap-1 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
                                             >
                                                 View Details
                                                 <ChevronRight size={16} />
@@ -469,9 +469,9 @@ const TechnicianDashboard = () => {
                 {/* Completion Modal */}
                 {showCompleteModal && selectedJob && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-                        <div className="w-full max-w-lg rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-6 shadow-xl">
+                        <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-xl">
                             <div className="mb-4 flex items-center justify-between">
-                                <h2 className="text-xl font-bold text-[#30163C]">
+                                <h2 className="text-xl font-bold text-primary">
                                     Complete Job
                                 </h2>
                                 <button

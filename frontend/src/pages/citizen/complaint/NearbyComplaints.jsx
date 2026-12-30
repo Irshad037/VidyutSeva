@@ -146,11 +146,11 @@ const StatCard = ({
   description,
   iconClass,
 }) => (
-  <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm">
+  <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-sm text-gray-500">{label}</p>
-        <h3 className="mt-3 text-3xl font-bold text-[#30163C]">
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <h3 className="mt-3 text-3xl font-bold text-primary  ">
           {value}
         </h3>
       </div>
@@ -162,7 +162,7 @@ const StatCard = ({
       </div>
     </div>
 
-    <p className="mt-2 text-xs text-gray-500">{description}</p>
+    <p className="mt-2 text-xs text-muted-foreground">{description}</p>
   </div>
 );
 
@@ -181,7 +181,7 @@ const FilterSelect = ({
     <select
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="w-full rounded-xl border border-[#E8DDEC] bg-[#FFFEFA] px-3 py-3 text-sm text-[#30163C] outline-none focus:border-[#61197B]"
+      className="w-full rounded-xl border border-[#E8DDEC] bg-[#FFFEFA] px-3 py-3 text-sm text-primary    outline-none focus:border-[#61197B]"
     >
       {options.map((option) => {
         const item =
@@ -210,12 +210,12 @@ const Legend = ({ color, label }) => (
 // Reusable complaint detail item
 const DetailItem = ({ label, value, icon: Icon }) => (
   <div className="rounded-xl border border-[#E8DDEC] bg-[#FFFEFA] p-3">
-    <div className="flex items-center gap-2 text-gray-500">
+    <div className="flex items-center gap-2 text-muted-foreground">
       <Icon size={14} />
       <span className="text-xs">{label}</span>
     </div>
 
-    <p className="mt-2 break-words text-sm font-semibold text-[#30163C]">
+    <p className="mt-2 break-words text-sm font-semibold text-primary  ">
       {value || "Not available"}
     </p>
   </div>
@@ -426,22 +426,22 @@ const NearbyComplaints = () => {
 
   return (
     <Layout parentTitle="Complaint" currTitle="Nearby-Complaint">
-      <div className="min-h-screen bg-[#F7F2E8] px-4 py-5 pb-10 fontcorm md:px-6 lg:px-10">
+      <div className="min-h-screen bg-background px-4 py-5 pb-10 fontcorm md:px-6 lg:px-10">
         <div className="mx-auto max-w-[1500px] space-y-6">
 
           {/* Page heading */}
           <section className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D8C6E4] bg-[#FFFEF6] px-3 py-1.5 text-xs font-semibold text-[#61197B]">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-card-blur px-3 py-1.5 text-xs font-semibold text-primary">
                 <MapPinned size={15} />
                 COMMUNITY POWER WATCH
               </div>
 
-              <h1 className="text-2xl font-bold tracking-tight text-[#30163C] sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-primary   sm:text-3xl">
                 Nearby Complaints
               </h1>
 
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-600 sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
                 Stay informed about electricity issues in your surrounding
                 areas. Check reported faults, active outages, and resolution
                 updates.
@@ -452,7 +452,7 @@ const NearbyComplaints = () => {
               type="button"
               onClick={handleCurrentLocation}
               disabled={isFetchingLocation}
-              className="cursor-pointer inline-flex items-center justify-center gap-2 self-start rounded-xl bg-[#61197B] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#4E1263] disabled:cursor-not-allowed disabled:opacity-60 lg:self-auto"
+              className="cursor-pointer inline-flex items-center justify-center gap-2 self-start rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-background transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 lg:self-auto"
             >
               {isFetchingLocation ? (
                 <LoaderCircle size={17} className="animate-spin" />
@@ -467,13 +467,13 @@ const NearbyComplaints = () => {
           </section>
 
           {/* Location search */}
-          <section className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-4 shadow-sm sm:p-5">
+          <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
             <form
               onSubmit={handleLocationSearch}
               className="flex flex-col gap-3 md:flex-row"
             >
-              <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-[#E1D3E8] bg-[#FFFEFA] px-3.5 focus-within:border-[#61197B]">
-                <MapPin size={19} className="shrink-0 text-[#61197B]" />
+              <div className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border  border-[#E1D3E8] bg-background px-3.5 focus-within:border-border">
+                <MapPin size={19} className="shrink-0 text-primary" />
 
                 <input
                   value={locationInput}
@@ -482,7 +482,7 @@ const NearbyComplaints = () => {
                   }
                   placeholder="Enter your city or area..."
                   aria-label="Search city or area"
-                  className="w-full bg-transparent py-3 text-sm text-[#30163C] outline-none placeholder:text-gray-400"
+                  className="w-full bg-transparent py-3 text-sm text-primary    outline-none placeholder:text-gray-400"
                 />
 
                 {locationInput && (
@@ -499,7 +499,7 @@ const NearbyComplaints = () => {
 
               <button
                 type="submit"
-                className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-[#F6B317] px-6 py-3 text-sm font-bold text-[#30163C] transition hover:bg-[#e8a40b]"
+                className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background    transition hover:bg-primary-hover"
               >
                 <Search size={17} />
                 Find Issues
@@ -512,7 +512,7 @@ const NearbyComplaints = () => {
               </p>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span>Popular areas:</span>
 
               {["Vashi", "Nerul", "Sanpada", "Turbhe"].map((area) => (
@@ -520,7 +520,7 @@ const NearbyComplaints = () => {
                   key={area}
                   type="button"
                   onClick={() => handlePopularArea(area)}
-                  className="cursor-pointer rounded-full border border-[#E8DDEC] bg-[#FBF7ED] px-3 py-1.5 transition hover:border-[#61197B] hover:text-[#61197B]"
+                  className="cursor-pointer rounded-full border border-border bg-card-blur px-3 py-1.5 transition hover:border-border hover:text-primary  "
                 >
                   {area}
                 </button>
@@ -567,35 +567,35 @@ const NearbyComplaints = () => {
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.55fr_1fr]">
 
             {/* Interactive map */}
-            <div className="overflow-hidden rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0E7F3] px-5 py-4">
                 <div>
-                  <h2 className="font-bold text-[#30163C]">
+                  <h2 className="font-bold text-primary  ">
                     Area Overview
                   </h2>
 
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                     <MapPin size={13} className="text-[#61197B]" />
                     {location}
                   </p>
                 </div>
 
-                <span className="rounded-full bg-[#F3E8F8] px-3 py-1.5 text-xs font-semibold text-[#61197B]">
+                <span className="rounded-full bg-background px-3 py-1.5 text-xs font-semibold text-primary">
                   {pagination?.total || 0} matching issues
                 </span>
               </div>
 
-              <div className="relative h-105 bg-[#F2F0E8]">
+              <div className="relative h-105 bg-card-blur">
                 {coordinates.latitude === null ||
                 coordinates.longitude === null ? (
                   <div className="flex h-full flex-col items-center justify-center text-center">
                     <MapPin size={40} className="text-[#61197B]" />
 
-                    <h3 className="mt-3 font-bold text-[#30163C]">
+                    <h3 className="mt-3 font-bold text-primary   ">
                       Select your location
                     </h3>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Use your current location to view nearby complaints.
                     </p>
                   </div>
@@ -672,13 +672,13 @@ const NearbyComplaints = () => {
                         >
                           <Popup>
                             <div className="min-w-[220px]">
-                              <h3 className="mb-2 font-bold text-[#30163C]">
+                              <h3 className="mb-2 font-bold text-primary   ">
                                 {group.complaints.length} Complaint
                                 {group.complaints.length > 1 ? "s" : ""}
                                 {" "}at this location
                               </h3>
 
-                              <p className="mb-3 text-xs text-gray-500">
+                              <p className="mb-3 text-xs text-muted-foreground">
                                 {firstComplaint.location}
                               </p>
 
@@ -696,7 +696,7 @@ const NearbyComplaints = () => {
                                       {complaint.category}
                                     </p>
 
-                                    <p className="mt-1 text-xs text-gray-500">
+                                    <p className="mt-1 text-xs text-muted-foreground">
                                       Status: {complaint.status}
                                     </p>
 
@@ -723,7 +723,7 @@ const NearbyComplaints = () => {
                 {/* Map legend */}
                 {coordinates.latitude !== null && (
                   <div className="pointer-events-none absolute bottom-4 left-4 z-1000 rounded-xl bg-white/95 p-3 shadow-md">
-                    <p className="mb-2 text-xs font-bold text-[#30163C]">
+                    <p className="mb-2 text-xs font-bold text-primary  ">
                       Map legend
                     </p>
 
@@ -734,18 +734,18 @@ const NearbyComplaints = () => {
                   </div>
                 )}
 
-                <div className="pointer-events-none absolute right-4 top-4 z-1000 rounded-lg bg-white/95 px-3 py-2 text-[11px] font-medium text-gray-600 shadow">
+                <div className="pointer-events-none absolute right-4 top-4 z-1000 rounded-lg bg-background px-3 py-2 text-[11px] font-medium text-muted-foreground shadow">
                   Interactive map
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 border-t border-[#F0E7F3] bg-[#FFFEFA] px-5 py-3">
+              <div className="flex items-start gap-2 border-t border-border bg-card px-5 py-3">
                 <ShieldCheck
                   size={16}
-                  className="mt-0.5 shrink-0 text-[#61197B]"
+                  className="mt-0.5 shrink-0 text-primary"
                 />
 
-                <p className="text-xs leading-5 text-gray-500">
+                <p className="text-xs leading-5 text-muted-foreground">
                   Complaint markers show the reported locations. Select
                   a marker to view complaint information. Map data
                   provided by OpenStreetMap.
@@ -754,14 +754,14 @@ const NearbyComplaints = () => {
             </div>
 
             {/* Complaint list and filters */}
-            <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-4 shadow-sm sm:p-5">
+            <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-bold text-[#30163C]">
+                  <h2 className="font-bold text-primary  ">
                     Reported Around You
                   </h2>
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Browse issues by distance and status.
                   </p>
                 </div>
@@ -837,7 +837,7 @@ const NearbyComplaints = () => {
 
               {/* Results heading */}
               <div className="mt-5 flex items-center justify-between border-b border-[#F0E7F3] pb-3">
-                <span className="text-sm font-semibold text-[#30163C]">
+                <span className="text-sm font-semibold text-primary  ">
                   Issues
                 </span>
 
@@ -849,7 +849,7 @@ const NearbyComplaints = () => {
                     />
                   )}
 
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-muted-foreground">
                     {isFetching
                       ? "Updating..."
                       : `${pagination?.total || 0} results`}
@@ -875,7 +875,7 @@ const NearbyComplaints = () => {
                     size={30}
                   />
 
-                  <p className="mt-3 text-sm text-gray-500">
+                  <p className="mt-3 text-sm text-muted-foreground">
                     Finding nearby complaints...
                   </p>
                 </div>
@@ -889,11 +889,11 @@ const NearbyComplaints = () => {
                     size={28}
                   />
 
-                  <p className="mt-3 text-sm font-semibold text-[#30163C]">
+                  <p className="mt-3 text-sm font-semibold text-primary  ">
                     Failed to load nearby complaints
                   </p>
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {error?.response?.data?.message ||
                       "Please try again."}
                   </p>
@@ -918,11 +918,11 @@ const NearbyComplaints = () => {
                       size={28}
                     />
 
-                    <p className="mt-3 text-sm font-semibold text-[#30163C]">
+                    <p className="mt-3 text-sm font-semibold text-primary  ">
                       Select your location
                     </p>
 
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       Use your location or select a popular area to find
                       nearby complaints.
                     </p>
@@ -948,7 +948,7 @@ const NearbyComplaints = () => {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="text-sm font-semibold text-[#30163C] group-hover:text-[#61197B]">
+                          <h3 className="text-sm font-semibold text-primary   group-hover:text-[#61197B]">
                             {complaint.title}
                           </h3>
 
@@ -958,7 +958,7 @@ const NearbyComplaints = () => {
                           />
                         </div>
 
-                        <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
+                        <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                           <MapPin size={12} />
                           <span className="truncate">
                             {complaint.location}
@@ -975,7 +975,7 @@ const NearbyComplaints = () => {
                             {complaint.status}
                           </span>
 
-                          <span className="text-[11px] text-gray-500">
+                          <span className="text-[11px] text-muted-foreground">
                             {Number(complaint.distance || 0).toFixed(2)} km away
                           </span>
                         </div>
@@ -994,11 +994,11 @@ const NearbyComplaints = () => {
                       <Search size={21} />
                     </div>
 
-                    <h3 className="mt-3 text-sm font-bold text-[#30163C]">
+                    <h3 className="mt-3 text-sm font-bold text-primary   ">
                       No complaints found
                     </h3>
 
-                    <p className="mt-1 text-xs leading-5 text-gray-500">
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
                       Try another search or adjust your filters.
                     </p>
 
@@ -1013,7 +1013,7 @@ const NearbyComplaints = () => {
                 )}
 
               {complaints.length > 5 && (
-                <p className="mt-3 text-center text-xs text-gray-500">
+                <p className="mt-3 text-center text-xs text-muted-foreground">
                   Showing 5 of {pagination?.total || complaints.length}{" "}
                   matching complaints.
                 </p>
@@ -1022,9 +1022,9 @@ const NearbyComplaints = () => {
           </section>
 
           {/* Safety section */}
-          <section className="flex flex-col gap-4 rounded-2xl bg-[#61197B] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div className="flex items-start gap-3">
-              <div className="rounded-xl bg-white/15 p-3">
+          <section className="flex flex-col gap-4 rounded-2xl bg-primary  p-5 text-background sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div className="flex items-start gap-3 ">
+              <div className="rounded-xl bg-white/15 p-3 border border-background">
                 <ShieldCheck size={23} />
               </div>
 
@@ -1033,7 +1033,7 @@ const NearbyComplaints = () => {
                   See an electricity hazard?
                 </h2>
 
-                <p className="mt-1 max-w-xl text-sm leading-6 text-purple-100">
+                <p className="mt-1 max-w-xl text-sm leading-6 text-background">
                   Keep your distance from exposed wires and damaged
                   electrical equipment. Report dangerous conditions
                   through the official complaint channel.
@@ -1122,7 +1122,7 @@ const NearbyComplaints = () => {
                 {/* Complaint images */}
                 {selectedComplaint.images?.length > 0 && (
                   <div>
-                    <h3 className="mb-2 text-sm font-semibold text-[#30163C]">
+                    <h3 className="mb-2 text-sm font-semibold text-primary   ">
                       Complaint Evidence
                     </h3>
 
@@ -1147,7 +1147,7 @@ const NearbyComplaints = () => {
 
                 {/* Status */}
                 <div className="rounded-xl border border-[#E8DDEC] p-4">
-                  <p className="text-xs font-semibold text-gray-500">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     CURRENT STATUS
                   </p>
 
@@ -1160,7 +1160,7 @@ const NearbyComplaints = () => {
                     {selectedComplaint.status}
                   </span>
 
-                  <p className="mt-3 text-sm leading-6 text-[#30163C]">
+                  <p className="mt-3 text-sm leading-6 text-primary  ">
                     {selectedComplaint.updates}
                   </p>
                 </div>

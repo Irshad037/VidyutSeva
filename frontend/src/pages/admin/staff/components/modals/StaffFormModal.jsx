@@ -36,11 +36,11 @@ const StaffFormModal = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-2xl rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-background w-full max-w-2xl rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b">
           <div>
-            <h2 className="text-xl font-bold text-[#30163C]">
+            <h2 className="text-xl font-bold text-primary">
               {editingId ? "Edit Staff Member" : "Add New Staff"}
             </h2>
             <p className="text-sm text-gray-500 mt-1">
@@ -50,7 +50,7 @@ const StaffFormModal = ({
 
           <button
             onClick={() => setModal("")}
-            className="p-2 hover:bg-gray-100 rounded-lg"
+            className="p-2 hover:bg-secondary rounded-lg"
           >
             <X size={20} />
           </button>
@@ -61,7 +61,7 @@ const StaffFormModal = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {fields.map((field) => (
               <div key={field.name}>
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium text-foreground">
                   {field.label}
                 </label>
 
@@ -80,7 +80,7 @@ const StaffFormModal = ({
 
             {/* Department */}
             <div>
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-foreground">
                 Department
               </label>
               <select
@@ -99,7 +99,7 @@ const StaffFormModal = ({
 
             {/* Designation */}
             <div>
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-foreground">
                 Designation
               </label>
               <select
@@ -117,7 +117,7 @@ const StaffFormModal = ({
 
             {/* Status */}
             <div>
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-foreground">
                 Status
               </label>
               <select

@@ -100,9 +100,9 @@ const CityWiseMonitoring = () => {
   if (isError) {
     return (
       <Layout currTitle="Monitoring">
-        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-[#FBF7ED] p-6 text-center">
+        <div className="min-h-[70vh] flex flex-col items-center justify-center bg-background p-6 text-center">
           <AlertTriangle size={36} className="text-red-500 mb-3" />
-          <h2 className="text-lg font-semibold text-[#30163C]">
+          <h2 className="text-lg font-semibold text-primary">
             Unable to load monitoring data
           </h2>
           <p className="text-sm text-gray-600 mt-2 max-w-md">
@@ -123,22 +123,22 @@ const CityWiseMonitoring = () => {
 
   return (
     <Layout currTitle="Monitoring">
-      <div className="min-h-screen bg-[#FBF7ED] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-background p-4 md:p-6 lg:p-8">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-[#30163C]">
+            <h1 className="text-2xl md:text-3xl font-bold text-primary">
               City-wise Monitoring
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-foreground mt-1">
               Monitor electricity complaints and resolution performance
               across different cities.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-sm border border-[#E3D4E8] bg-[#FFFEF6] rounded-xl px-4 py-3 text-gray-600">
-            <Activity size={18} className="text-[#61197B]" />
+          <div className="flex items-center gap-2 text-sm border border-border bg-card rounded-xl px-4 py-3 text-foreground">
+            <Activity size={18} className="text-primary" />
             {isFetching ? "Updating..." : "Regional Overview"}
           </div>
         </div>
@@ -176,7 +176,7 @@ const CityWiseMonitoring = () => {
         </div>
 
         {/* Filters */}
-        <div className="border border-[#E3D4E8] bg-[#FFFEF6] rounded-2xl  p-4 mb-6">
+        <div className="border border-border bg-card rounded-2xl  p-4 mb-6">
           <div className="flex flex-col md:flex-row gap-3">
             <div className="relative flex-1">
               <Search
@@ -222,10 +222,10 @@ const CityWiseMonitoring = () => {
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-7">
 
           {/* City cards */}
-          <div className="xl:col-span-2 border border-[#E3D4E8] bg-[#FFFEF6]  rounded-2xl p-5">
+          <div className="xl:col-span-2 border border-border bg-card  rounded-2xl p-5">
             <div className="flex items-center justify-between mb-5">
               <div>
-                <h2 className="font-bold text-lg text-[#30163C]">
+                <h2 className="font-bold text-lg text-primary">
                   City Performance
                 </h2>
                 <p className="text-sm text-gray-500">
@@ -240,7 +240,7 @@ const CityWiseMonitoring = () => {
                 <div key={city.id}>
                   <div className="flex justify-between items-center mb-2">
                     <div>
-                      <p className="font-semibold text-[#30163C]">
+                      <p className="font-semibold text-primary">
                         {city.city}
                       </p>
                       <p className="text-xs text-gray-500">
@@ -312,10 +312,10 @@ const CityWiseMonitoring = () => {
           </div>
 
           {/* Priority alerts */}
-          <div className="border border-[#E3D4E8] bg-[#FFFEF6]  rounded-2xl p-5">
+          <div className="border border-border bg-card  rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-5">
               <AlertTriangle className="text-red-500" size={21} />
-              <h2 className="font-bold text-lg text-[#30163C]">
+              <h2 className="font-bold text-lg text-primary">
                 Priority Alerts
               </h2>
             </div>
@@ -329,7 +329,7 @@ const CityWiseMonitoring = () => {
                     className="p-4 bg-red-50 border border-red-100 rounded-xl"
                   >
                     <div className="flex justify-between items-center">
-                      <p className="font-semibold text-[#30163C]">
+                      <p className="font-semibold text-primary">
                         {city.city}
                       </p>
                       <span className="text-xs px-2 py-1 rounded-full bg-red-100 text-red-700">
@@ -362,10 +362,10 @@ const CityWiseMonitoring = () => {
         </div>
 
         {/* Area-wise table */}
-        <div className="border border-[#E3D4E8] bg-[#FFFEF6]  rounded-2xl shadow-sm">
-          <div className="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+        <div className="border border-border bg-card  rounded-2xl shadow-sm">
+          <div className="p-5 border-b border-border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
             <div>
-              <h2 className="font-bold text-lg text-[#30163C]">
+              <h2 className="font-bold text-lg text-primary">
                 Area-wise Monitoring
               </h2>
               <p className="text-sm text-gray-500 mt-1">
@@ -380,7 +380,7 @@ const CityWiseMonitoring = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left">
-              <thead className="bg-[#FBF7ED] text-gray-600 text-sm  border-y-[1px] border-[#61197B]">
+              <thead className="bg-background text-gray-600 text-sm  border-y-[2px] border-border">
                 <tr>
                   <th className="px-5 py-4">Area</th>
                   <th className="px-5 py-4">City</th>
@@ -394,8 +394,8 @@ const CityWiseMonitoring = () => {
 
               <tbody className="divide-y divide-gray-100">
                 {filteredAreas.map((area) => (
-                  <tr key={area.id} className="hover:bg-purple-50/40">
-                    <td className="px-5 py-4 font-semibold text-[#30163C]">
+                  <tr key={area.id} className="hover:bg-secondary">
+                    <td className="px-5 py-4 font-semibold text-primary">
                       {area.area}
                       <p className="text-xs text-gray-400 font-normal">
                         {area.id}
@@ -421,7 +421,7 @@ const CityWiseMonitoring = () => {
                     <td className="px-5 py-4 text-center">
                       <button
                         onClick={() => setSelectedArea(area)}
-                        className="p-2 text-[#61197B] hover:bg-purple-100 rounded-lg"
+                        className="p-2 text-primary hover:bg-secondary rounded-lg"
                         title="View area details"
                       >
                         <Eye size={18} />

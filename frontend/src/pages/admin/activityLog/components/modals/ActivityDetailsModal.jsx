@@ -9,9 +9,9 @@ const ActivityDetailsModal = ({
   if (!selectedActivity) return null;
 
   const Detail = ({ label, value }) => (
-    <div className="rounded-xl border border-[#E8DDED] bg-white p-3">
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-[#30163C]">
+    <div className="rounded-xl border border-border bg-background p-3">
+      <p className="text-xs text-foreground">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-primary">
         {value || "N/A"}
       </p>
     </div>
@@ -30,18 +30,18 @@ const ActivityDetailsModal = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="activity-detail-title"
-        className="w-full max-w-lg rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-2xl sm:p-7"
+        className="w-full max-w-lg rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-7"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold text-[#61197B]">
+            <p className="text-xs font-semibold text-primary">
               {selectedActivity.id}
             </p>
 
             <h2
               id="activity-detail-title"
-              className="mt-2 text-xl font-bold text-[#30163C]"
+              className="mt-2 text-xl font-bold text-primary"
             >
               {selectedActivity.action}
             </h2>
@@ -51,7 +51,7 @@ const ActivityDetailsModal = ({
             type="button"
             onClick={() => setSelectedActivity(null)}
             aria-label="Close activity details"
-            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-2 text-foreground hover:bg-secondary"
           >
             <X size={20} />
           </button>
@@ -96,7 +96,7 @@ const ActivityDetailsModal = ({
         </div>
 
         {/* Action Result */}
-        <div className="mt-5 flex items-center justify-between rounded-xl bg-[#FBF7ED] p-4">
+        <div className="mt-5 flex items-center justify-between rounded-xl bg-background p-4">
           <span className="text-sm font-semibold">
             Action result
           </span>
@@ -114,7 +114,7 @@ const ActivityDetailsModal = ({
         <button
           type="button"
           onClick={() => setSelectedActivity(null)}
-          className="mt-6 w-full rounded-xl bg-[#61197B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#4E1263]"
+          className="mt-6 w-full rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-background hover:text-foreground hover:bg-secondary"
         >
           Close details
         </button>

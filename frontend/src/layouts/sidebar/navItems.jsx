@@ -71,7 +71,7 @@ export const navItems = [
     role: "technician",
   },
   {
-    icon: <ClipboardList size={14} />,
+    icon: <ClipboardList size={15} />,
     label: "Complaints",
     path: "/admin/complaints",
     role: "admin"
@@ -83,25 +83,25 @@ export const navItems = [
   //   role: "admin",
   // },
   {
-    icon: <HardHat size={18} />,
+    icon: <HardHat size={16} />,
     label: "Staff Management",
     path: "/admin/staff",
     role: "admin",
   },
   {
-    icon: <UsersRound size={18} />,
+    icon: <UsersRound size={14} />,
     label: "Team Management",
     path: "/admin/teams",
     role: "admin",
   },
   {
-    icon: <MapPinned size={18} />,
+    icon: <MapPinned size={16} />,
     label: "City-wise Monitoring",
     path: "/admin/city-monitoring",
     role: "admin",
   },
   {
-    icon: <Bell size={18} />,
+    icon: <Bell size={16} />,
     label: "Notifications",
     path: "/admin/notifications",
     role: "admin",
@@ -119,7 +119,7 @@ export const navItems = [
     role: "technician",
   },
   {
-    icon: <Settings size={18} />,
+    icon: <Settings size={16} />,
     label: "Settings",
     path: "/settings",
     role: ["admin", "technician"],

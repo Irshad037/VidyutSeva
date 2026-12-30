@@ -270,20 +270,20 @@ const AdminComplaints = () => {
 
   return (
     <Layout currTitle="Complaint">
-      <div className="min-h-screen bg-[#FBF7ED]  text-[#30163C] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-background  text-foreground p-4 md:p-6 lg:p-8">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl md:text-3xl font-bold text-[#30163C]">
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground">
                 Complaint Management
               </h1>
               <span className="bg-purple-100 text-[#61197B] px-3 py-1 rounded-full text-xs font-semibold">
                 AI Powered
               </span>
             </div>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-foreground mt-2">
               Monitor citizen complaints, review AI incidents and manage repair assignments.
             </p>
           </div>
@@ -294,7 +294,7 @@ const AdminComplaints = () => {
               setActiveTab("All Incidents");
               selectIncident(incidents[0]);
             }}
-            className="flex items-center justify-center gap-2 bg-white border border-gray-200 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50"
+            className="flex items-center justify-center gap-2  border border-border bg-card px-4 py-3 rounded-xl text-sm font-medium text-foreground hover:bg-secondary"
           >
             <RefreshCw size={17} />
             Refresh View
@@ -354,13 +354,13 @@ const AdminComplaints = () => {
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
 
           {/* Incident list */}
-          <div className="xl:col-span-5 border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl shadow-sm overflow-hidden">
+          <div className="xl:col-span-5 border border-border bg-card rounded-2xl shadow-sm overflow-hidden">
 
             <div className="p-5 border-b border-gray-100">
-              <h2 className="font-bold text-[#30163C] text-lg">
+              <h2 className="font-bold text-primary text-lg">
                 AI Detected Incidents
               </h2>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-foreground mt-1">
                 Similar citizen complaints grouped into incidents.
               </p>
 
@@ -373,7 +373,7 @@ const AdminComplaints = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search incident, category or area..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-[#61197B]"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-foreground"
                 />
               </div>
 
@@ -384,7 +384,7 @@ const AdminComplaints = () => {
                     onClick={() => setActiveTab(tab)}
                     className={`px-3 py-2 rounded-lg text-xs font-semibold transition ${activeTab === tab
                       ? "bg-[#61197B] text-white"
-                      : "bg-[#FBF7ED] text-gray-600 hover:bg-purple-50"
+                      : "bg-background text-foreground hover:bg-secondary"
                       }`}
                   >
                     {tab}
@@ -398,17 +398,17 @@ const AdminComplaints = () => {
                 <button
                   key={incident.id}
                   onClick={() => selectIncident(incident)}
-                  className={`w-full text-left p-5 transition hover:bg-purple-50/50 ${selectedIncident?.id === incident.id
-                    ? "bg-purple-50 border-l-4 border-[#61197B] border-y-[0.5px]"
-                    : "border-l-4 border-transparent"
+                  className={`w-full text-left p-5 transition hover:bg-secondary ${selectedIncident?.id === incident.id
+                    ? "bg-secondary border-l-4 border-foreground border-y-[0.5px]"
+                    : "  border-transparent"
                     }`}
                 >
                   <div className="flex justify-between items-start gap-3">
                     <div>
-                      <p className="text-xs text-[#61197B] font-bold">
+                      <p className="text-xs text-foreground font-bold">
                         {incident.id}
                       </p>
-                      <h3 className="font-bold text-[#30163C] mt-1">
+                      <h3 className="font-bold text-primary mt-1">
                         {incident.title}
                       </h3>
                     </div>
@@ -418,12 +418,12 @@ const AdminComplaints = () => {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1 text-xs text-gray-500 mt-3">
+                  <div className="flex items-center gap-1 text-xs text-foreground mt-3">
                     <MapPin size={14} />
                     {incident.area}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-gray-500">
+                  <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-foreground">
                     <span className="flex items-center gap-1">
                       <Users size={14} />
                       {incident.complaints} complaints
@@ -444,7 +444,7 @@ const AdminComplaints = () => {
               ))}
 
               {filteredIncidents.length === 0 && (
-                <div className="p-10 text-center text-gray-500 text-sm">
+                <div className="p-10 text-center text-foreground text-sm">
                   No incidents found.
                 </div>
               )}
@@ -456,16 +456,16 @@ const AdminComplaints = () => {
             {selectedIncident ? (
               <>
                 {/* Incident overview */}
-                <div className=" rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] shadow-sm p-5 md:p-6">
+                <div className=" rounded-2xl border border-border bg-card shadow-sm p-5 md:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div>
-                      <p className="text-xs text-[#61197B] font-bold">
+                      <p className="text-xs text-primary font-bold">
                         INCIDENT DETAILS
                       </p>
-                      <h2 className="text-xl font-bold text-[#30163C] mt-2">
+                      <h2 className="text-xl font-bold text-primary mt-2">
                         {selectedIncident.title}
                       </h2>
-                      <p className="text-sm text-gray-500 mt-1">
+                      <p className="text-sm text-foreground mt-1">
                         {selectedIncident.id}
                       </p>
                     </div>
@@ -476,22 +476,22 @@ const AdminComplaints = () => {
                   </div>
 
                   <div className="grid grid-cols-2 gap-4 mt-6">
-                    <div className="bg-[#FBF7ED] rounded-xl p-4">
-                      <p className="text-xs text-gray-500">AI Confidence</p>
-                      <h3 className="text-2xl font-bold text-[#61197B] mt-1">
-                        {selectedIncident.confidence}%
+                    <div className="bg-background rounded-xl p-4">
+                      <p className="text-xs text-foreground">AI Confidence</p>
+                      <h3 className="text-2xl font-bold text-foreground mt-1">
+                        {selectedIncident.confidence}% 
                       </h3>
                       <div className="h-2 rounded-full bg-gray-200 mt-3 overflow-hidden">
                         <div
-                          className="h-full bg-[#61197B] rounded-full"
+                          className="h-full bg-foreground rounded-full"
                           style={{ width: `${selectedIncident.confidence}%` }}
                         />
                       </div>
                     </div>
 
-                    <div className="bg-[#FBF7ED] rounded-xl p-4">
-                      <p className="text-xs text-gray-500">Grouped Complaints</p>
-                      <h3 className="text-2xl font-bold text-[#30163C] mt-1">
+                    <div className="bg-background rounded-xl p-4">
+                      <p className="text-xs text-foreground">Grouped Complaints</p>
+                      <h3 className="text-2xl font-bold text-primary mt-1">
                         {selectedIncident.complaints}
                       </h3>
                       <p className="text-xs text-gray-400 mt-2">
@@ -501,7 +501,7 @@ const AdminComplaints = () => {
                   </div>
 
                   <div className="mt-6">
-                    <h3 className="font-bold text-[#30163C] mb-2">
+                    <h3 className="font-bold text-primary mb-2">
                       Incident Description
                     </h3>
                     <p className="text-sm text-gray-600 leading-relaxed">
@@ -512,13 +512,13 @@ const AdminComplaints = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
                     <div>
                       <p className="text-xs text-gray-400 mb-1">Category</p>
-                      <p className="text-sm font-semibold text-[#30163C]">
+                      <p className="text-sm font-semibold text-primary">
                         {selectedIncident.category}
                       </p>
                     </div>
                     <div>
                       <p className="text-xs text-gray-400 mb-1">Location</p>
-                      <p className="text-sm font-semibold text-[#30163C] flex items-center gap-1">
+                      <p className="text-sm font-semibold text-primary flex items-center gap-1">
                         <MapPin size={15} />
                         {selectedIncident.area}
                       </p>
@@ -531,7 +531,7 @@ const AdminComplaints = () => {
                     </div>
                     <div>
                       <p className="text-xs text-gray-400 mb-1">Reported</p>
-                      <p className="text-sm font-semibold text-[#30163C]">
+                      <p className="text-sm font-semibold text-primary">
                         {selectedIncident.time}
                       </p>
                     </div>
@@ -539,13 +539,13 @@ const AdminComplaints = () => {
                 </div>
 
                 {/* Grouped complaints */}
-                <div className="border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl shadow-sm p-5 md:p-6">
+                <div className="border border-border bg-card rounded-2xl shadow-sm p-5 md:p-6">
                   <div className="flex justify-between items-center gap-3 mb-4">
                     <div>
-                      <h2 className="font-bold text-[#30163C]">
+                      <h2 className="font-bold text-primary">
                         Grouped Citizen Complaints
                       </h2>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-foreground mt-1">
                         Individual complaints linked to this incident.
                       </p>
                     </div>
@@ -566,24 +566,24 @@ const AdminComplaints = () => {
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-[#61197B]">
+                              <span className="text-xs font-bold text-foreground">
                                 {complaint.id}
                               </span>
                               <span className="text-xs text-gray-400">
                                 {complaint.time}
                               </span>
                             </div>
-                            <p className="text-sm font-semibold text-[#30163C] mt-2">
+                            <p className="text-sm font-semibold text-primary mt-2">
                               {complaint.citizen}
                             </p>
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-foreground mt-1">
                               {complaint.description}
                             </p>
                           </div>
 
                           <button
                             onClick={() => setSelectedComplaint(complaint)}
-                            className="flex items-center gap-1 text-xs text-[#61197B] font-semibold hover:underline whitespace-nowrap"
+                            className="flex items-center gap-1 text-xs text-foreground font-semibold hover:underline whitespace-nowrap"
                           >
                             <Eye size={15} />
                             View
@@ -602,16 +602,16 @@ const AdminComplaints = () => {
                 </div>
 
                 {/* AI analysis */}
-                <div className="border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl shadow-sm p-5 md:p-6">
+                <div className="border border-border bg-card rounded-2xl shadow-sm p-5 md:p-6">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="p-3 bg-purple-100 rounded-xl text-[#61197B]">
                       <BrainCircuit size={22} />
                     </div>
                     <div>
-                      <h2 className="font-bold text-[#30163C]">
+                      <h2 className="font-bold text-primary">
                         AI Analysis & Recommendation
                       </h2>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-foreground">
                         Automated incident assessment
                       </p>
                     </div>
@@ -621,10 +621,10 @@ const AdminComplaints = () => {
                     <p className="text-xs text-[#61197B] font-bold mb-2">
                       SUSPECTED CAUSE
                     </p>
-                    <p className="text-sm text-[#30163C]">
+                    <p className="text-sm text-primary">
                       {selectedIncident.suspectedCause}
                     </p>
-                    <p className="text-xs text-gray-500 mt-2">
+                    <p className="text-xs text-[#61197B] mt-2">
                       This is an AI-generated hypothesis and must be verified by the field team.
                     </p>
                   </div>
@@ -648,16 +648,16 @@ const AdminComplaints = () => {
                 </div>
 
                 {/* Resource assignment */}
-                <div className="border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl shadow-sm p-5 md:p-6">
+                <div className="border border-border bg-card rounded-2xl shadow-sm p-5 md:p-6">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="p-3 bg-blue-100 rounded-xl text-blue-700">
                       <Truck size={22} />
                     </div>
                     <div>
-                      <h2 className="font-bold text-[#30163C]">
+                      <h2 className="font-bold text-primary">
                         Team & Vehicle Assignment
                       </h2>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-foreground">
                         Review or modify AI-recommended resources.
                       </p>
                     </div>
@@ -722,17 +722,17 @@ const AdminComplaints = () => {
                 </div>
 
                 {/* AI report */}
-                <div className="border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl shadow-sm p-5 md:p-6">
+                <div className="border border-border bg-card rounded-2xl shadow-sm p-5 md:p-6">
                   <div className="flex justify-between items-center gap-3">
                     <div className="flex items-center gap-3">
                       <div className="p-3 bg-yellow-100 rounded-xl text-yellow-700">
                         <FileText size={22} />
                       </div>
                       <div>
-                        <h2 className="font-bold text-[#30163C]">
+                        <h2 className="font-bold text-primary">
                           AI Incident Report
                         </h2>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-foreground">
                           Generated report for supervisor review
                         </p>
                       </div>
@@ -740,28 +740,28 @@ const AdminComplaints = () => {
 
                     <button
                       onClick={() => setShowReport(true)}
-                      className="flex items-center gap-2 text-sm text-[#61197B] font-semibold hover:underline"
+                      className="flex items-center gap-2 text-sm text-foreground font-semibold hover:underline"
                     >
                       <Eye size={16} />
                       Preview
                     </button>
                   </div>
 
-                  <div className="bg-[#FBF7ED] rounded-xl p-4 mt-5">
+                  <div className="bg-background rounded-xl p-4 mt-5">
                     <div className="flex justify-between text-sm mb-3">
-                      <span className="text-gray-500">Report ID</span>
-                      <span className="font-semibold text-[#30163C]">
+                      <span className="text-foreground">Report ID</span>
+                      <span className="font-semibold text-primary">
                         RPT-{selectedIncident.id}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm mb-3">
-                      <span className="text-gray-500">Incident</span>
-                      <span className="font-semibold text-[#30163C]">
+                      <span className="text-foreground">Incident</span>
+                      <span className="font-semibold text-primary">
                         {selectedIncident.id}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-500">Report Status</span>
+                      <span className="text-foreground">Report Status</span>
                       <span className="text-green-700 font-semibold">
                         Generated
                       </span>
@@ -770,16 +770,16 @@ const AdminComplaints = () => {
                 </div>
 
                 {/* Supervisor approval */}
-                <div className="border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl shadow-sm p-5 md:p-6">
+                <div className="border border-border bg-card rounded-2xl shadow-sm p-5 md:p-6">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="p-3 bg-yellow-100 rounded-xl text-yellow-700">
                       <ShieldCheck size={22} />
                     </div>
                     <div>
-                      <h2 className="font-bold text-[#30163C]">
+                      <h2 className="font-bold text-primary">
                         Supervisor Approval
                       </h2>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-foreground">
                         Review and authorize the incident assignment.
                       </p>
                     </div>
@@ -795,7 +795,7 @@ const AdminComplaints = () => {
                         onChange={(e) => setRemarks(e.target.value)}
                         rows={3}
                         placeholder="Enter approval remarks or instructions..."
-                        className="w-full border border-gray-200 rounded-xl p-3 text-sm outline-none focus:border-[#61197B]"
+                        className="w-full border border-gray-200 rounded-xl p-3 text-sm outline-none focus:border-foreground"
                       />
 
                       <div className="flex flex-col sm:flex-row gap-3 mt-5">
@@ -839,7 +839,7 @@ const AdminComplaints = () => {
                 </div>
               </>
             ) : (
-              <div className="bg-white rounded-2xl p-10 text-center text-gray-500">
+              <div className="bg-white rounded-2xl p-10 text-center text-foreground">
                 Select an incident to view its details.
               </div>
             )}

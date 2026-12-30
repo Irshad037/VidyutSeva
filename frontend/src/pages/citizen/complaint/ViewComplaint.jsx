@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import Layout from "../../../layouts/Layout"; 
+import Layout from "../../../layouts/Layout";
 import { useComplaintDetails } from "../../../hooks/complaints/citizen/useComplaintDetails";
 
 const ViewComplaint = () => {
@@ -92,12 +92,12 @@ const ViewComplaint = () => {
     if (isPending) {
         return (
             <Layout parentTitle="Complaint" currTitle="View-complaint">
-                <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#F7F2E8]">
+                <div className="flex min-h-[70vh] flex-col items-center justify-center bg-background">
                     <LoaderCircle
                         size={40}
-                        className="animate-spin text-[#61197B]"
+                        className="animate-spin text-primary"
                     />
-                    <p className="mt-4 text-[#75647B]">
+                    <p className="mt-4 text-muted-foreground">
                         Loading complaint details...
                     </p>
                 </div>
@@ -112,11 +112,11 @@ const ViewComplaint = () => {
                 <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#F7F2E8] px-4 text-center">
                     <AlertCircle size={42} className="text-red-500" />
 
-                    <h2 className="mt-4 text-xl font-bold text-[#29113A]">
+                    <h2 className="mt-4 text-xl font-bold text-primary">
                         Unable to load complaint
                     </h2>
 
-                    <p className="mt-2 text-sm text-[#75647B]">
+                    <p className="mt-2 text-sm text-muted-foreground">
                         {error?.response?.data?.message ||
                             "Complaint not found or you don't have access to it."}
                     </p>
@@ -141,7 +141,7 @@ const ViewComplaint = () => {
                 : currentStatus === "In Progress" ||
                     currentStatus === "Assigned"
                     ? "bg-orange-100 text-orange-700"
-                    : "bg-[#FFF0C2] text-[#29113A]";
+                    : "bg-background text-primary";
 
     const assignedTeam =
         complaint.assignedTeam?.name ||
@@ -154,25 +154,25 @@ const ViewComplaint = () => {
 
     return (
         <Layout parentTitle="Complaint" currTitle={complaint.complaintId}>
-            <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
+            <div className="min-h-screen bg-background px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
 
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <h1 className="text-3xl font-bold text-[#29113A] md:text-4xl">
+                        <h1 className="text-3xl font-bold text-primary md:text-4xl">
                             Complaint status
                         </h1>
 
-                        <p className="mt-3 text-[#75647B]">
+                        <p className="mt-3 text-muted-foreground">
                             Follow the progress of your complaint from registration to resolution.
                         </p>
                     </div>
 
                     <button
                         type="button"
-                        className="hidden items-center gap-2 text-sm text-[#29113A] sm:flex"
+                        className="hidden items-center gap-2 text-sm text-primary sm:flex"
                     >
-                        <Globe size={18} className="text-[#75647B]" />
+                        <Globe size={18} className="text-muted-foreground" />
                         English
                         <ChevronDown size={15} />
                     </button>
@@ -182,16 +182,16 @@ const ViewComplaint = () => {
                 <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
 
                     {/* Complaint Timeline */}
-                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-6 shadow-sm md:p-9">
+                    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-9">
 
                         {/* Complaint ID */}
                         <div className="flex items-start justify-between gap-3">
                             <div>
-                                <p className="text-sm text-[#75647B]">
+                                <p className="text-sm text-muted-foreground">
                                     Complaint ID
                                 </p>
 
-                                <h2 className="mt-2 font-bold text-[#29113A]">
+                                <h2 className="mt-2 font-bold text-primary">
                                     {complaint.complaintId}
                                 </h2>
                             </div>
@@ -201,7 +201,7 @@ const ViewComplaint = () => {
                             </span>
                         </div>
 
-                        <div className="my-7 border-t border-[#DECBE5]" />
+                        <div className="my-7 border-t border-border" />
 
                         {/* Timeline */}
                         <div>
@@ -222,13 +222,12 @@ const ViewComplaint = () => {
 
                                         <div className="flex flex-col items-center">
                                             <div
-                                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 ${
-                                                    step.completed
-                                                        ? "border-[#61197B] bg-[#61197B] text-white"
+                                                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 ${step.completed
+                                                        ? "border-border bg-primary text-background"
                                                         : active
-                                                            ? "border-[#61197B] bg-white text-[#61197B]"
-                                                            : "border-[#F0DDF6] bg-[#F0DDF6] text-[#806B8A]"
-                                                }`}
+                                                            ? "border-border bg-card-blur text-primary"
+                                                            : "border-border bg-background text-[#806B8A]"
+                                                    }`}
                                             >
                                                 {step.completed ? (
                                                     <Check size={19} />
@@ -239,27 +238,27 @@ const ViewComplaint = () => {
 
                                             {!last && (
                                                 <div
-                                                    className={`min-h-[54px] w-0.5 ${
-                                                        step.completed
-                                                            ? "bg-[#61197B]"
-                                                            : "bg-[#DECBE5]"
-                                                    }`}
+                                                    className={`min-h-[54px] w-0.5 ${step.completed
+                                                            ? "bg-primary"
+                                                            : "bg-background"
+                                                        }`}
                                                 />
                                             )}
                                         </div>
 
                                         <div className="pb-8 pt-2">
                                             <h3
-                                                className={`font-bold ${
-                                                    active
-                                                        ? "text-[#61197B]"
-                                                        : "text-[#29113A]"
-                                                }`}
+                                                className={`font-bold ${step.completed
+                                                        ? "text-foreground "
+                                                        : active
+                                                            ? " text-primary "
+                                                            : " text-muted-foreground "
+                                                    }`}
                                             >
                                                 {step.title}
                                             </h3>
 
-                                            <p className="mt-2 text-sm text-[#75647B]">
+                                            <p className="mt-2 text-sm text-muted-foreground">
                                                 {step.time}
                                             </p>
                                         </div>
@@ -279,39 +278,39 @@ const ViewComplaint = () => {
                     <div className="space-y-6">
 
                         {/* Complaint Summary */}
-                        <div className="rounded-2xl border border-[#DECBE5] bg-[#FFFCF5] p-6 shadow-sm">
-                            <h2 className="text-lg font-bold text-[#29113A]">
+                        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+                            <h2 className="text-lg font-bold text-primary">
                                 Complaint summary
                             </h2>
 
                             <div className="mt-6 space-y-5">
 
                                 <div>
-                                    <p className="text-sm text-[#75647B]">
+                                    <p className="text-sm text-foreground">
                                         Issue
                                     </p>
 
-                                    <p className="mt-2 text-[#29113A]">
+                                    <p className="mt-2 text-muted-foreground">
                                         {complaint.description}
                                     </p>
                                 </div>
 
                                 <div>
-                                    <p className="text-sm text-[#75647B]">
+                                    <p className="text-sm text-foreground">
                                         Category
                                     </p>
 
-                                    <p className="mt-2 text-[#29113A]">
+                                    <p className="mt-2 text-muted-foreground">
                                         {complaint.category}
                                     </p>
                                 </div>
 
                                 <div>
-                                    <p className="text-sm text-[#75647B]">
+                                    <p className="text-sm text-foreground">
                                         Location
                                     </p>
 
-                                    <p className="mt-2 flex items-center gap-2 text-[#29113A]">
+                                    <p className="mt-2 flex items-center gap-2 text-muted-foreground">
                                         <MapPin size={17} className="shrink-0 text-[#61197B]" />
                                         {complaint.location?.address ||
                                             complaint.consumer?.address ||
@@ -320,31 +319,31 @@ const ViewComplaint = () => {
                                 </div>
 
                                 <div>
-                                    <p className="text-sm text-[#75647B]">
+                                    <p className="text-sm text-foreground">
                                         Priority
                                     </p>
 
-                                    <p className="mt-2 font-semibold text-[#29113A]">
+                                    <p className="mt-2 font-semibold text-muted-foreground">
                                         {complaint.priority}
                                     </p>
                                 </div>
 
                                 <div>
-                                    <p className="text-sm text-[#75647B]">
+                                    <p className="text-sm text-foreground">
                                         Assigned team
                                     </p>
 
-                                    <p className="mt-2 text-[#29113A]">
+                                    <p className="mt-2 text-muted-foreground">
                                         {assignedTeam}
                                     </p>
                                 </div>
 
                                 <div>
-                                    <p className="text-sm text-[#75647B]">
+                                    <p className="text-sm text-foreground">
                                         Assigned technician
                                     </p>
 
-                                    <p className="mt-2 text-[#29113A]">
+                                    <p className="mt-2 text-muted-foreground">
                                         {assignedTechnician}
                                     </p>
                                 </div>
@@ -354,7 +353,7 @@ const ViewComplaint = () => {
                         {/* Uploaded Images */}
                         {complaint.images?.length > 0 && (
                             <div className="rounded-2xl border border-[#DECBE5] bg-[#FFFCF5] p-6 shadow-sm">
-                                <h2 className="font-bold text-[#29113A]">
+                                <h2 className="font-bold text-primary">
                                     Uploaded evidence
                                 </h2>
 
@@ -381,21 +380,21 @@ const ViewComplaint = () => {
                         <button
                             type="button"
                             onClick={() => navigate("/citizen/complaint")}
-                            className="flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl border border-[#DECBE5] px-4 py-3 text-[#29113A] transition hover:bg-[#F4E8F6]"
+                            className="flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl border border-border px-4 py-3 text-primary transition hover:bg-secondary"
                         >
                             <Plus size={18} />
                             Register another complaint
                         </button>
 
                         {/* Help */}
-                        <div className="flex items-center gap-3 rounded-2xl bg-[#F4E5F3] p-5 text-sm text-[#61197B]">
+                        <div className="flex items-center gap-3 rounded-2xl bg-card-blur p-5 text-sm text-muted-foreground">
                             <Paperclip size={18} />
 
                             <span>
                                 Need help? Call{" "}
                                 <a
                                     href="tel:1912"
-                                    className="ml-1 font-bold text-[#29113A] hover:underline"
+                                    className="ml-1 font-bold text-primary hover:underline"
                                 >
                                     1912
                                 </a>

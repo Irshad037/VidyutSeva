@@ -20,16 +20,16 @@ const StaffDetailsModal = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl">
+      <div className="bg-background w-full max-w-lg rounded-2xl shadow-xl">
         {/* Header */}
-        <div className="flex justify-between items-center p-5 border-b">
-          <h2 className="text-xl font-bold text-[#30163C]">
+        <div className="flex justify-between items-center p-5 border-b-2">
+          <h2 className="text-xl font-bold text-primary">
             Staff Details
           </h2>
 
           <button
             onClick={() => setModal("")}
-            className="p-2 hover:bg-gray-100 rounded-lg"
+            className="cursor-pointer p-2 hover:bg-gray-100 rounded-lg"
           >
             <X size={20} />
           </button>
@@ -38,11 +38,11 @@ const StaffDetailsModal = ({
         <div className="p-6">
           {/* Profile */}
           <div className="flex flex-col items-center mb-6">
-            <div className="w-20 h-20 rounded-full bg-purple-100 text-[#61197B] flex items-center justify-center text-3xl font-bold">
+            <div className="w-20 h-20 rounded-full bg-card border border-border text-primary flex items-center justify-center text-3xl font-bold">
               {selectedStaff.name.charAt(0)}
             </div>
 
-            <h3 className="text-xl font-bold text-[#30163C] mt-3">
+            <h3 className="text-xl font-bold text-primary mt-3">
               {selectedStaff.name}
             </h3>
 
@@ -60,32 +60,32 @@ const StaffDetailsModal = ({
           {/* Staff Information */}
           <div className="space-y-4 text-sm">
             <p className="flex items-center gap-3 text-gray-600">
-              <Mail size={17} className="text-[#61197B]" />
+              <Mail size={17} className="text-primary" />
               {selectedStaff.email}
             </p>
 
             <p className="flex items-center gap-3 text-gray-600">
-              <Phone size={17} className="text-[#61197B]" />
+              <Phone size={17} className="text-primary" />
               {selectedStaff.phone}
             </p>
 
             <p className="flex items-center gap-3 text-gray-600">
-              <Briefcase size={17} className="text-[#61197B]" />
+              <Briefcase size={17} className="text-primary" />
               {selectedStaff.designation} · {selectedStaff.department}
             </p>
 
             <p className="flex items-center gap-3 text-gray-600">
-              <MapPin size={17} className="text-[#61197B]" />
+              <MapPin size={17} className="text-primary" />
               {selectedStaff.location}
             </p>
 
             <p className="flex items-center gap-3 text-gray-600">
-              <ClipboardList size={17} className="text-[#61197B]" />
+              <ClipboardList size={17} className="text-primary" />
               {selectedStaff.complaints} assigned complaints
             </p>
 
             <p className="flex items-center gap-3 text-gray-600">
-              <CalendarDays size={17} className="text-[#61197B]" />
+              <CalendarDays size={17} className="text-primary" />
               Joined {selectedStaff.joined}
             </p>
           </div>
@@ -93,7 +93,7 @@ const StaffDetailsModal = ({
           {/* Edit Button */}
           <button
             onClick={() => openEditModal(selectedStaff)}
-            className="w-full mt-7 bg-[#61197B] hover:bg-[#4E1263] text-white py-3 rounded-xl font-medium"
+            className="cursor-pointer w-full mt-7 bg-primary text-accent hover:bg-secondary hover:text-foreground   py-3 rounded-xl font-medium"
           >
             Edit Staff Details
           </button>

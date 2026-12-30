@@ -262,13 +262,13 @@ export default function ActivityLog() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF7ED] px-4 py-6 text-[#30163C] sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background px-4 py-6 text-primary sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1500px] space-y-6">
 
         {/* Page heading */}
         <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-[#61197B]">
+            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-primary">
               <Activity size={17} />
               Admin / Activity Log
             </div>
@@ -277,7 +277,7 @@ export default function ActivityLog() {
               Activity Log
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground">
               Monitor administrative actions, complaint updates, team
               assignments, approvals, and security events.
             </p>
@@ -286,7 +286,7 @@ export default function ActivityLog() {
           <button
             type="button"
             onClick={exportCSV}
-            className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-[#61197B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4E1263] sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-background transition hover:bg-secondary sm:self-auto"
           >
             <Download size={17} />
             Export log
@@ -343,24 +343,25 @@ export default function ActivityLog() {
         </section>
 
         {/* Activity table */}
-        <section className="overflow-hidden rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
 
           <div className="border-b border-[#EEE5F0] p-5 sm:p-6">
             <h2 className="text-lg font-bold">System activity</h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-foreground">
               Search and review the recorded actions.
             </p>
 
             {/* Search and filters */}
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(200px,1fr)_180px_160px_150px_auto]">
-              <div className="flex items-center gap-2 rounded-xl border border-[#E8DDEC] px-3 py-2.5 focus-within:border-[#61197B]">
+              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-border bg-input px-3 py-2.5 transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
+                 
                 <Search size={17} className="shrink-0 text-slate-400" />
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search action, admin or ID..."
                   aria-label="Search activity log"
-                  className="w-full min-w-0 bg-transparent text-sm outline-none"
+                  className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
                 />
               </div>
 
@@ -405,7 +406,7 @@ export default function ActivityLog() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E8DDEC] px-3 py-2.5 text-sm font-semibold text-[#61197B] transition hover:bg-purple-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-semibold text-primary transition hover:bg-secondary"
               >
                 <RotateCcw size={15} />
                 Reset
@@ -413,10 +414,10 @@ export default function ActivityLog() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 bg-[#FFFEFA] px-5 py-3 text-xs text-slate-500 sm:px-6">
+          <div className="flex items-center justify-between gap-3 bg-card px-5 py-3 text-xs text-foreground sm:px-6">
             <span>
               Showing{" "}
-              <strong className="text-[#30163C]">
+              <strong className="text-primary">
                 {filteredActivities.length}
               </strong>{" "}
               of {activities.length} activities
@@ -430,7 +431,7 @@ export default function ActivityLog() {
           {/* Responsive table */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
-              <thead className="bg-[#FBF7ED] text-xs uppercase tracking-wide text-slate-500 border-y-[1px] border-[#61197B]">
+              <thead className="bg-background text-xs uppercase tracking-wide text-slate-500 border-y-[2px] border-border">
                 <tr>
                   <th className="px-5 py-4 font-semibold">Activity</th>
                   <th className="px-5 py-4 font-semibold">Performed by</th>
@@ -448,18 +449,18 @@ export default function ActivityLog() {
                   return (
                     <tr
                       key={item.id}
-                      className="transition hover:bg-[#FCFAFE]"
+                      className="transition hover:bg-secondary"
                     >
                       <td className="max-w-sm px-5 py-4">
                         <div className="flex items-start gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#61197B]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-background text-primary">
                             <Icon size={18} />
                           </div>
                           <div>
-                            <p className="font-semibold text-[#30163C]">
+                            <p className="font-semibold text-primary">
                               {item.action}
                             </p>
-                            <p className="mt-1 text-xs leading-5 text-slate-500">
+                            <p className="mt-1 text-xs leading-5 text-foreground">
                               {item.description}
                             </p>
                             <p className="mt-1 text-[11px] text-slate-400">
@@ -475,10 +476,10 @@ export default function ActivityLog() {
                             <UserRound size={17} />
                           </div>
                           <div>
-                            <p className="whitespace-nowrap font-medium text-[#30163C]">
+                            <p className="whitespace-nowrap font-medium text-primary">
                               {item.actor}
                             </p>
-                            <p className="mt-1 whitespace-nowrap text-xs text-slate-500">
+                            <p className="mt-1 whitespace-nowrap text-xs text-foreground">
                               {item.role}
                             </p>
                           </div>
@@ -496,10 +497,10 @@ export default function ActivityLog() {
                       </td>
 
                       <td className="whitespace-nowrap px-5 py-4">
-                        <p className="font-medium text-[#30163C]">
+                        <p className="font-medium text-primary">
                           {item.time}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-foreground">
                           {item.date}
                         </p>
                       </td>
@@ -518,7 +519,7 @@ export default function ActivityLog() {
                           type="button"
                           onClick={() => setSelectedActivity(item)}
                           aria-label={`View ${item.id} details`}
-                          className="rounded-lg p-2 text-[#61197B] transition hover:bg-purple-50"
+                          className="rounded-lg p-2 text-primary transition hover:bg-secondary"
                         >
                           <ArrowUpRight size={19} />
                         </button>
@@ -537,10 +538,10 @@ export default function ActivityLog() {
                         size={28}
                         className="mx-auto text-slate-300"
                       />
-                      <p className="mt-3 font-semibold text-[#30163C]">
+                      <p className="mt-3 font-semibold text-primary">
                         No activities found
                       </p>
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-sm text-foreground">
                         Try changing your search or filters.
                       </p>
                       <button
@@ -557,20 +558,20 @@ export default function ActivityLog() {
             </table>
           </div>
 
-          <div className="border-t border-[#EEE5F0] px-5 py-4 text-xs text-slate-500 sm:px-6">
+          <div className="border-t border-[#EEE5F0] px-5 py-4 text-xs text-foreground sm:px-6">
             Activity records shown here are sample data for the frontend demo.
           </div>
         </section>
 
         {/* Activity timeline */}
-        <section className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-3">
             <div className="rounded-xl bg-[#F6B317]/20 p-3 text-[#8A5A00]">
               <Clock3 size={21} />
             </div>
             <div>
               <h2 className="font-bold">Recent activity timeline</h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-foreground">
                 A chronological overview of the latest recorded actions.
               </p>
             </div>
@@ -594,17 +595,17 @@ export default function ActivityLog() {
 
                   <div className="min-w-0 flex-1 pb-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-semibold text-[#30163C]">
+                      <p className="font-semibold text-primary">
                         {item.action}
                       </p>
                       <span className="text-xs text-slate-400">
                         {item.date} · {item.time}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
+                    <p className="mt-1 text-sm leading-6 text-foreground">
                       {item.description}
                     </p>
-                    <p className="mt-1 text-xs text-[#61197B]">
+                    <p className="mt-1 text-xs text-primary">
                       By {item.actor}
                     </p>
                   </div>
@@ -613,14 +614,14 @@ export default function ActivityLog() {
             })}
 
             {filteredActivities.length === 0 && (
-              <p className="py-6 text-sm text-slate-500">
+              <p className="py-6 text-sm text-foreground">
                 No timeline entries match the selected filters.
               </p>
             )}
           </div>
         </section>
 
-        <footer className="flex flex-col justify-between gap-2 border-t border-[#E8DDEC] pt-5 text-xs text-slate-500 sm:flex-row">
+        <footer className="flex flex-col justify-between gap-2 border-t border-[#E8DDEC] pt-5 text-xs text-foreground sm:flex-row">
           <span>VidyutSeva · AI-Powered Electricity Complaint Resolution</span>
           <span className="flex items-center gap-1.5">
             <ShieldCheck size={14} />
@@ -644,22 +645,28 @@ export default function ActivityLog() {
 
 function FilterSelect({ icon: Icon, value, onChange, options }) {
   return (
-    <div className="relative flex min-w-0 items-center gap-2 rounded-xl border border-[#E8DDEC] px-3">
-      <Icon size={15} className="shrink-0 text-[#61197B]" />
+    <div className="relative flex min-w-0 items-center gap-2 rounded-xl border border-border bg-input px-3 transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/10">
+      <Icon size={15} className="shrink-0 text-primary" />
+
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full min-w-0 appearance-none bg-transparent py-2.5 pr-5 text-sm outline-none"
+        className="w-full min-w-0 appearance-none bg-transparent py-2.5 pr-6 text-sm text-foreground outline-none"
       >
         {options.map(([optionValue, label]) => (
-          <option key={optionValue} value={optionValue}>
+          <option
+            key={optionValue}
+            value={optionValue}
+            className="bg-card text-card-foreground"
+          >
             {label}
           </option>
         ))}
       </select>
+
       <ChevronDown
         size={14}
-        className="pointer-events-none absolute right-3 text-slate-400"
+        className="pointer-events-none absolute right-3 text-muted-foreground"
       />
     </div>
   );
@@ -668,8 +675,8 @@ function FilterSelect({ icon: Icon, value, onChange, options }) {
 function Detail({ label, value }) {
   return (
     <div className="rounded-xl bg-[#FBF7ED] p-3">
-      <p className="text-xs text-slate-500">{label}</p>
-      <p className="mt-1 break-words text-sm font-semibold text-[#30163C]">
+      <p className="text-xs text-foreground">{label}</p>
+      <p className="mt-1 break-words text-sm font-semibold text-primary">
         {value}
       </p>
     </div>

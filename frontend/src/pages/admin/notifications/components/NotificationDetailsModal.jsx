@@ -11,17 +11,17 @@ const NotificationDetailsModal = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl">
+      <div className="bg-background w-full max-w-lg rounded-2xl shadow-xl">
 
         {/* Header */}
         <div className="flex justify-between items-center p-5 border-b">
-          <h2 className="text-lg font-bold text-[#30163C]">
+          <h2 className="text-lg font-bold text-primary">
             Notification Details
           </h2>
 
           <button
             onClick={() => setSelectedNotification(null)}
-            className="p-2 rounded-lg hover:bg-gray-100"
+            className="p-2 rounded-lg hover:bg-secondary"
           >
             <X size={20} />
           </button>
@@ -31,16 +31,16 @@ const NotificationDetailsModal = ({
 
           {/* Notification Information */}
           <div className="flex items-center gap-3 mb-5">
-            <div className="p-3 bg-purple-100 text-[#61197B] rounded-xl">
+            <div className="p-3 bg-purple-100 text-primary rounded-xl">
               <BellRing size={25} />
             </div>
 
             <div>
-              <h3 className="font-bold text-[#30163C]">
+              <h3 className="font-bold text-primary">
                 {selectedNotification.title}
               </h3>
 
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-foreground mt-1">
                 {selectedNotification.time}
               </p>
             </div>
@@ -73,7 +73,7 @@ const NotificationDetailsModal = ({
           {/* Close Button */}
           <button
             onClick={() => setSelectedNotification(null)}
-            className="w-full mt-7 bg-[#61197B] hover:bg-[#4E1263] text-white py-3 rounded-xl font-medium"
+            className="w-full mt-7 bg-primary hover:bg-secondary text-foreground py-3 rounded-xl font-medium"
           >
             Close
           </button>

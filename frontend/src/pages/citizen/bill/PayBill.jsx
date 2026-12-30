@@ -56,23 +56,23 @@ const PayBill = () => {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[#D8C6E4] bg-[#FCF6E9] px-4 py-3 text-sm text-[#2D103B] outline-none focus:border-[#61197B] focus:ring-2 focus:ring-[#61197B]/10";
+    "w-full rounded-xl border border-[#D8C6E4] bg-[#FCF6E9] px-4 py-3 text-sm text-primary outline-none focus:border-[#61197B] focus:ring-2 focus:ring-[#61197B]/10";
 
   return (
     <Layout currTitle="View/Pay Bill">
 
-      <div className="min-h-screen bg-[#F7F2E8] px-4 py-5 pb-10 md:px-8 lg:px-10 fontcorm">
+      <div className="min-h-screen bg-background px-4 py-5 pb-10 md:px-8 lg:px-10 fontcorm">
       {/* Header */}
       <div>
-        <p className="text-sm text-[#6B4C7B]">
+        <p className="text-sm text-foreground">
           Citizen services / Electricity billing
         </p>
 
-        <h1 className="mt-2 text-3xl font-bold text-[#2D103B] md:text-4xl">
+        <h1 className="mt-2 text-3xl font-bold text-primary md:text-4xl">
           View & Pay Bill
         </h1>
 
-        <p className="mt-3 text-[#5E4A67]">
+        <p className="mt-3 text-muted-foreground">
           Check your electricity bill, view the amount due, and make a payment.
         </p>
       </div>
@@ -80,12 +80,12 @@ const PayBill = () => {
       {/* Main Layout */}
       <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         {/* Bill Search Form */}
-        <section className="overflow-hidden rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6] shadow-sm">
-          <div className="flex items-center gap-3 bg-[#61197B] px-5 py-4 text-white">
+        <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+          <div className="flex items-center gap-3 bg-primary px-5 py-4 text-background">
             <ReceiptText size={22} />
             <div>
               <h2 className="font-bold">View my dues</h2>
-              <p className="mt-1 text-xs text-purple-100">
+              <p className="mt-1 text-xs text-muted">
                 Enter your electricity connection details
               </p>
             </div>
@@ -96,7 +96,7 @@ const PayBill = () => {
             <div>
               <label
                 htmlFor="consumerType"
-                className="mb-2 block text-sm font-semibold text-[#2D103B]"
+                className="mb-2 block text-sm font-semibold text-primary"
               >
                 Consumer type <span className="text-red-600">*</span>
               </label>
@@ -116,7 +116,7 @@ const PayBill = () => {
             <div>
               <label
                 htmlFor="consumerNumber"
-                className="mb-2 block text-sm font-semibold text-[#2D103B]"
+                className="mb-2 block text-sm font-semibold text-primary"
               >
                 Consumer number (12 digits){" "}
                 <span className="text-red-600">*</span>
@@ -167,7 +167,7 @@ const PayBill = () => {
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="submit"
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#61197B] px-5 py-3 font-medium text-white transition hover:bg-[#4E1263]"
+                className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-medium text-background transition hover:bg-primary-hover"
               >
                 <Search size={18} />
                 Fetch bill
@@ -176,7 +176,7 @@ const PayBill = () => {
               <button
                 type="button"
                 onClick={handleClear}
-                className="flex items-center justify-center gap-2 rounded-xl border border-[#D8C6E4] px-5 py-3 text-[#2D103B] transition hover:bg-[#F5EDF7]"
+                className="flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-primary transition hover:bg-secondary"
               >
                 <RotateCcw size={17} />
                 Clear
@@ -187,30 +187,30 @@ const PayBill = () => {
 
         {/* Information Card */}
         <div className="space-y-5">
-          <section className="rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6] p-6">
-            <div className="flex items-center gap-3 text-[#61197B]">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0E3F5]">
+          <section className="rounded-3xl border border-border bg-card p-6">
+            <div className="flex items-center gap-3 text-primary">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-card-blur">
                 <ShieldCheck size={23} />
               </div>
-              <h2 className="text-lg font-bold text-[#2D103B]">
+              <h2 className="text-lg font-bold text-primary">
                 Secure bill lookup
               </h2>
             </div>
 
-            <p className="mt-4 text-sm leading-7 text-[#5E4A67]">
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">
               Retrieve your bill using your consumer number. Review the billing
               period, units consumed, due date, and payable amount before
               proceeding to payment.
             </p>
           </section>
 
-          <section className="rounded-3xl border border-[#D8C6E4] bg-[#EFDFF3] p-6">
-            <div className="flex items-center gap-3 text-[#61197B]">
+          <section className="rounded-3xl border border-border bg-card-blur p-6">
+            <div className="flex items-center gap-3 text-primary">
               <CalendarDays size={21} />
               <h3 className="font-bold">Avoid late payment</h3>
             </div>
 
-            <p className="mt-3 text-sm leading-7 text-[#5E4A67]">
+            <p className="mt-3 text-sm leading-7 text-mute">
               Check your bill's due date and pay through an authorized payment
               channel to avoid applicable late fees.
             </p>
@@ -224,7 +224,7 @@ const PayBill = () => {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <p className="text-sm text-[#6B4C7B]">Electricity bill</p>
-              <h2 className="mt-2 text-2xl font-bold text-[#2D103B]">
+              <h2 className="mt-2 text-2xl font-bold text-primary">
                 Bill details
               </h2>
               <p className="mt-2 text-sm text-[#786A7D]">
@@ -249,7 +249,7 @@ const PayBill = () => {
                 className="rounded-xl border border-[#E3D4E8] p-4"
               >
                 <p className="text-sm text-[#786A7D]">{label}</p>
-                <p className="mt-2 font-semibold text-[#2D103B]">{value}</p>
+                <p className="mt-2 font-semibold text-primary">{value}</p>
               </div>
             ))}
           </div>

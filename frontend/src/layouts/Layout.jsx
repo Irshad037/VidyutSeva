@@ -46,7 +46,7 @@ const Layout = ({ children, currTitle = "Dashboard", parentTitle = "" }) => {
 
         <LayoutContext.Provider value={{ isNested:true, setTitle:setDynamicTitle, setParentTitle:setDynamicParentTitle }} >
 
-            <div className='bg-[#fcf6e9] min-h-screen text-foreground'>{/*bg-[#fcf6e9] */}
+            <div className='bg-background min-h-screen text-foreground'>{/*bg-[#fcf6e9] */}
 
                 <Sidebar  isOpen={isOpen} toggleSidebar={toggleSidebar} />
 

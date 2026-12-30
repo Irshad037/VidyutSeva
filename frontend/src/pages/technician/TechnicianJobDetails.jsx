@@ -19,10 +19,10 @@ import {
 
 const Detail = ({ icon: Icon, label, value }) => (
     <div className="flex items-start gap-3">
-        <Icon size={19} className="mt-0.5 shrink-0 text-[#61197B]" />
+        <Icon size={19} className="mt-0.5 shrink-0 text-primary" />
         <div>
-            <p className="text-xs text-gray-500">{label}</p>
-            <p className="mt-1 text-sm font-semibold text-[#30163C]">
+            <p className="text-xs text-muted-foreground">{label}</p>
+            <p className="mt-1 text-sm font-semibold text-primary">
                 {value}
             </p>
         </div>
@@ -30,7 +30,7 @@ const Detail = ({ icon: Icon, label, value }) => (
 );
 
 const ChecklistItem = ({ text }) => (
-    <div className="mb-3 flex items-center gap-2 text-sm text-gray-600">
+    <div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
         <CheckCircle2 size={16} className="text-gray-400" />
         {text}
     </div>
@@ -51,7 +51,7 @@ const TechnicianJobDetails = ({
         <div>
             <button
                 onClick={() => setSelectedJob(null)}
-                className="mb-5 flex items-center gap-2 font-semibold text-[#61197B] hover:text-[#4E1263]"
+                className="mb-5 flex items-center gap-2 font-semibold text-primary hover:text-primary-hover"
             >
                 <ArrowLeft size={18} />
                 Back to Dashboard
@@ -60,13 +60,13 @@ const TechnicianJobDetails = ({
             <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
                 {/* Main Details */}
                 <div className="space-y-6 xl:col-span-2">
-                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm sm:p-6">
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-muted-foreground">
                                     Incident ID
                                 </p>
-                                <h2 className="mt-1 text-xl font-bold text-[#30163C]">
+                                <h2 className="mt-1 text-xl font-bold text-primary">
                                     {selectedJob.id}
                                 </h2>
                             </div>
@@ -96,20 +96,20 @@ const TechnicianJobDetails = ({
                             <Detail icon={Truck} label="Assigned Vehicle" value={selectedJob.vehicle} />
                         </div>
 
-                        <div className="mt-6 rounded-xl bg-[#FBF7ED] p-4 border border-[#D8C6E4]">
-                            <h3 className="mb-2 font-semibold text-[#30163C]">
+                        <div className="mt-6 rounded-xl  p-4 border border-border bg-card">
+                            <h3 className="mb-2 font-semibold text-primary">
                                 Problem Description
                             </h3>
-                            <p className="text-sm leading-6 text-gray-600">
+                            <p className="text-sm leading-6 text-muted-foreground">
                                 {selectedJob.description}
                             </p>
                         </div>
                     </div>
 
                     {/* Citizen Complaints */}
-                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm">
-                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#30163C]">
-                            <ClipboardList className="text-[#61197B]" />
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-primary">
+                            <ClipboardList className="text-primary" />
                             Related Citizen Complaints
                         </h3>
 
@@ -120,14 +120,14 @@ const TechnicianJobDetails = ({
                                     className="flex items-center justify-between rounded-xl border border-gray-100 p-3"
                                 >
                                     <div>
-                                        <p className="font-semibold text-[#30163C]">
+                                        <p className="font-semibold text-primary">
                                             {id}
                                         </p>
-                                        <p className="text-xs text-gray-500">
+                                        <p className="text-xs text-muted-foreground">
                                             Citizen complaint #{index + 1}
                                         </p>
                                     </div>
-                                    <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-medium text-[#61197B]">
+                                    <span className="rounded-full bg-card-blur px-3 py-1 text-xs font-medium text-primary">
                                         Linked Complaint
                                     </span>
                                 </div>
@@ -136,25 +136,25 @@ const TechnicianJobDetails = ({
                     </div>
 
                     {/* AI Report */}
-                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm">
-                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#61197B]">
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-primary">
                             <Activity size={20} />
                             AI Incident Analysis
                         </h3>
 
-                        <div className="mb-4 rounded-xl bg-purple-50 p-4 border border-[#D8C6E4]" >
+                        <div className="mb-4 rounded-xl bg-card-blur p-4 border border-border" >
                             <div className="flex items-center justify-between gap-3">
-                                <span className="text-sm font-medium text-gray-600">
+                                <span className="text-sm font-medium text-muted-foreground">
                                     AI Analysis Confidence
                                 </span>
-                                <span className="font-bold text-[#61197B]">
+                                <span className="font-bold text-primary">
                                     {selectedJob.aiConfidence}%
                                 </span>
                             </div>
 
-                            <div className="mt-2 h-2 overflow-hidden rounded-full bg-purple-100">
+                            <div className="mt-2 h-2 overflow-hidden rounded-full bg-background">
                                 <div
-                                    className="h-full rounded-full bg-[#61197B]"
+                                    className="h-full rounded-full bg-primary"
                                     style={{ width: `${selectedJob.aiConfidence}%` }}
                                 />
                             </div>
@@ -165,7 +165,7 @@ const TechnicianJobDetails = ({
                                 <p className="text-xs font-semibold uppercase text-gray-400">
                                     Suspected Cause
                                 </p>
-                                <p className="mt-1 text-sm text-gray-700">
+                                <p className="mt-1 text-sm text-muted-foreground">
                                     {selectedJob.suspectedCause}
                                 </p>
                             </div>
@@ -174,7 +174,7 @@ const TechnicianJobDetails = ({
                                 <p className="text-xs font-semibold uppercase text-gray-400">
                                     Suggested Repair Action
                                 </p>
-                                <p className="mt-1 text-sm leading-6 text-gray-700">
+                                <p className="mt-1 text-sm leading-6 text-muted-foreground">
                                     {selectedJob.action}
                                 </p>
                             </div>
@@ -191,8 +191,8 @@ const TechnicianJobDetails = ({
 
                 {/* Job Actions */}
                 <div className="space-y-6">
-                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm">
-                        <h3 className="mb-4 text-lg font-bold text-[#30163C]">
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                        <h3 className="mb-4 text-lg font-bold text-primary">
                             Update Work Status
                         </h3>
 
@@ -201,7 +201,7 @@ const TechnicianJobDetails = ({
                                 onClick={() =>
                                     updateJobStatus(selectedJob.id, "In Progress")
                                 }
-                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#61197B] px-4 py-3 font-semibold text-white hover:bg-[#4E1263]"
+                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 font-semibold text-background hover:bg-primary-hover"
                             >
                                 <Play size={18} />
                                 Accept & Start Work
@@ -234,7 +234,7 @@ const TechnicianJobDetails = ({
                         )}
 
                         <div className="mt-5 border-t border-gray-100 pt-4">
-                            <p className="mb-3 text-sm font-semibold text-gray-700">
+                            <p className="mb-3 text-sm font-semibold text-foreground">
                                 Job Checklist
                             </p>
                             <ChecklistItem text="Review incident details" />
@@ -246,8 +246,8 @@ const TechnicianJobDetails = ({
                     </div>
 
                     {/* Assignment Information */}
-                    <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 shadow-sm">
-                        <h3 className="mb-4 font-bold text-[#30163C]">
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                        <h3 className="mb-4 font-bold text-primary">
                             Assignment Information
                         </h3>
 

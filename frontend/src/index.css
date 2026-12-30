@@ -5,7 +5,157 @@
     font-family: "Lora", serif;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: "Cormorant Garamond", serif;
   }
+}
+
+
+
+/* Light theme */
+:root {
+  color-scheme: light;
+
+  --background: #fcf6e9;
+  --foreground: #201911;
+
+  --card: #FFFEF6;
+  --card-foreground: #201911;
+  --card-blur: #F0E3F5;
+
+  --navbar: #FFFFFF;
+  --sidebar: #fffef6;
+
+  --primary: #61197B;
+  --text-reverse-primary: #F6B317;
+  --primary-foreground: #FFFFFF;
+
+  --accent: #FFFFF6;
+  --accent-foreground: #201911;
+
+  --secondary: #F0E9DC;
+  --muted: #EDE6DA;
+  --muted-foreground: #77716A;
+
+  --border: #D8C6E4;
+  --input: #FFFFF6;
+
+  --success: #15803D;
+  --danger: #DC2626;
+  --primary-hover: #4E1263;
+}
+
+/* Dark theme */
+.dark {
+  color-scheme: dark;
+
+  --background: #140E08;
+  --foreground: #FBF7ED;
+
+  --card: #211A12;
+  --card-foreground: #FBF7ED;
+  --card-blur: #3D321B;
+
+  --navbar: #201911;
+  --sidebar: #201911;
+
+  --primary: #F6B317;
+  --text-reverse-primary: #61197B;
+  --primary-foreground: #201911;
+
+  --accent: #140E08;
+  --accent-foreground: #FBF7ED;
+
+  --secondary: #30271D;
+  --muted: #30271D;
+  --muted-foreground: #B7AA98;
+
+  --border: #403629;
+  --input: #1B140D;
+
+  --success: #4ADE80;
+  --danger: #F87171;
+
+  --primary-hover: #D99A08;
+}
+
+/* Tailwind CSS v4 theme tokens */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-blur: var(--card-blur);
+
+  --color-navbar: var(--navbar);
+  --color-sidebar: var(--sidebar);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-reverse-primary: var(--text-reverse-primary);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+
+  --color-primary-hover: var(--primary-hover);
+}
+
+/* Global styles */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+* {
+  border-color: var(--border);
+}
+
+/* Form elements */
+input,
+textarea,
+select {
+  background-color: var(--input);
+  color: var(--foreground);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #514333;
+  border-radius: 8px;
 }

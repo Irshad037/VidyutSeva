@@ -188,18 +188,18 @@ const AdminSettings = () => {
 
   const SectionHeading = ({ title, description }) => (
     <div className="mb-6">
-      <h2 className="text-lg font-bold text-[#30163C]">{title}</h2>
+      <h2 className="text-lg font-bold text-primary">{title}</h2>
       <p className="text-sm text-gray-500 mt-1">{description}</p>
     </div>
   );
 
   return (
     <Layout currTitle="Settings">
-      <div className="min-h-screen bg-[#FBF7ED] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-background p-4 md:p-6 lg:p-8">
 
         {/* Page heading */}
         <div className="mb-7">
-          <h1 className="text-2xl md:text-3xl font-bold text-[#30163C]">
+          <h1 className="text-2xl md:text-3xl font-bold text-primary">
             Settings
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -210,9 +210,9 @@ const AdminSettings = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
 
           {/* Sidebar */}
-          <div className="border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl p-4 h-fit">
+          <div className="border border-border bg-card rounded-2xl p-4 h-fit">
             <div className="px-3 py-3 mb-3">
-              <h3 className="font-bold text-[#30163C]">Settings Menu</h3>
+              <h3 className="font-bold text-primary">Settings Menu</h3>
               <p className="text-xs text-gray-400 mt-1">
                 Manage your preferences
               </p>
@@ -230,8 +230,8 @@ const AdminSettings = () => {
                       setSaved(false);
                     }}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${activeTab === tab.name
-                      ? "bg-[#61197B] text-white"
-                      : "text-gray-600 hover:bg-purple-50 hover:text-[#61197B]"
+                      ? "bg-primary text-white"
+                      : "text-foreground hover:bg-secondary hover:text-foreground"
                       }`}
                   >
                     <Icon size={19} />
@@ -243,7 +243,7 @@ const AdminSettings = () => {
           </div>
 
           {/* Main content */}
-          <div className="lg:col-span-3 border border-[#D8C6E4] bg-[#FFFEF6] rounded-2xl  shadow-sm">
+          <div className="lg:col-span-3 border border-border bg-card rounded-2xl  shadow-sm">
 
             <div className="p-5 md:p-7">
 
@@ -255,14 +255,14 @@ const AdminSettings = () => {
                     description="Manage your personal administrator information."
                   />
 
-                  <div className="flex flex-col sm:flex-row items-center gap-5 mb-8 p-5 bg-[#FBF7ED] rounded-2xl border border-[#D8C6E4]">
+                  <div className="flex flex-col sm:flex-row items-center gap-5 mb-8 p-5 bg-background rounded-2xl border border-border">
                     <div className="relative">
-                      <div className="w-20 h-20 rounded-full bg-purple-100 text-[#61197B] flex items-center justify-center text-3xl font-bold">
+                      <div className="w-20 h-20 rounded-full bg-secondary border-2 border-border text-primary flex items-center justify-center text-3xl font-bold">
                         {profile.name.charAt(0).toUpperCase()}
                       </div>
                       <button
                         type="button"
-                        className="absolute bottom-0 right-0 p-2 rounded-full bg-[#61197B] text-white border-2 border-white"
+                        className="absolute bottom-0 right-0 p-2 rounded-full bg-primary text-white border-2 border-border"
                         title="Change profile photo"
                       >
                         <Camera size={14} />
@@ -270,13 +270,13 @@ const AdminSettings = () => {
                     </div>
 
                     <div className="text-center sm:text-left">
-                      <h3 className="font-bold text-lg text-[#30163C]">
+                      <h3 className="font-bold text-lg text-primary">
                         {profile.name}
                       </h3>
                       <p className="text-sm text-gray-500">
                         {profile.designation}
                       </p>
-                      <span className="inline-block mt-2 text-xs bg-purple-100 text-[#61197B] px-3 py-1 rounded-full">
+                      <span className="inline-block mt-2 text-xs bg-secondary border border-border text-primary px-3 py-1 rounded-full">
                         Administrator
                       </span>
                     </div>
@@ -363,7 +363,7 @@ const AdminSettings = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-foreground mb-2">
                           Language
                         </label>
                         <select
@@ -371,7 +371,7 @@ const AdminSettings = () => {
                           onChange={(e) =>
                             updateState(setGeneral, "language", e.target.value)
                           }
-                          className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none"
+                          className="w-full border border-border rounded-xl px-4 py-3 outline-none"
                         >
                           <option>English</option>
                           <option>Hindi</option>
@@ -380,7 +380,7 @@ const AdminSettings = () => {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-foreground mb-2">
                           Time Zone
                         </label>
                         <select
@@ -388,7 +388,7 @@ const AdminSettings = () => {
                           onChange={(e) =>
                             updateState(setGeneral, "timezone", e.target.value)
                           }
-                          className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none"
+                          className="w-full border border-border rounded-xl px-4 py-3 outline-none"
                         >
                           <option value="Asia/Kolkata">India (IST)</option>
                           <option value="UTC">UTC</option>
@@ -407,7 +407,7 @@ const AdminSettings = () => {
                     description="Choose which updates and alerts you want to receive."
                   />
 
-                  <h3 className="font-semibold text-[#30163C] mb-2">
+                  <h3 className="font-semibold text-primary mb-2">
                     Complaint Notifications
                   </h3>
 
@@ -446,7 +446,7 @@ const AdminSettings = () => {
                     onChange={(v) => updateState(setNotifications, "dailyReport", v)}
                   />
 
-                  <h3 className="font-semibold text-[#30163C] mt-7 mb-2">
+                  <h3 className="font-semibold text-primary mt-7 mb-2">
                     Notification Channels
                   </h3>
 
@@ -503,7 +503,7 @@ const AdminSettings = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-7">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-foreground mb-2">
                         Escalation Time (Hours)
                       </label>
                       <input
@@ -521,7 +521,7 @@ const AdminSettings = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-foreground mb-2">
                         Maximum Pending Complaints
                       </label>
                       <input
@@ -556,7 +556,7 @@ const AdminSettings = () => {
                     </p>
                   </div>
 
-                  <h3 className="font-semibold text-[#30163C] mb-4">
+                  <h3 className="font-semibold text-primary mb-4">
                     Change Password
                   </h3>
 
@@ -567,7 +567,7 @@ const AdminSettings = () => {
                       { label: "Confirm New Password", field: "confirmPassword" },
                     ].map((item) => (
                       <div key={item.field}>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-foreground mb-2">
                           {item.label}
                         </label>
 
@@ -601,7 +601,7 @@ const AdminSettings = () => {
               <div className="flex flex-col sm:flex-row justify-between gap-3 mt-9 pt-6 border-t border-gray-100">
                 <button
                   onClick={handleReset}
-                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50"
+                  className="flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-gray-200 text-foreground hover:bg-secondary"
                 >
                   <RotateCcw size={17} />
                   Reset Changes
@@ -609,7 +609,7 @@ const AdminSettings = () => {
 
                 <button
                   onClick={handleSave}
-                  className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#61197B] hover:bg-[#4E1263] text-white font-medium transition"
+                  className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-background font-medium transition"
                 >
                   {saved || changePasswordMutation.isPending ? <CheckCircle2 size={18} /> : <Save size={18} />}
                   {saved || changePasswordMutation.isPending ? "Saved Successfully" : "Save Changes"}

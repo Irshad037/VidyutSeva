@@ -205,13 +205,13 @@ const Notifications = () => {
 
   return (
     <Layout currTitle="Notifications">
-      <div className="min-h-screen bg-[#FBF7ED] p-4 md:p-6 lg:p-8">
+      <div className="min-h-screen bg-background p-4 md:p-6 lg:p-8">
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl md:text-3xl font-bold text-[#30163C]">
+              <h1 className="text-2xl md:text-3xl font-bold text-primary">
                 Notifications
               </h1>
               {unreadCount > 0 && (
@@ -229,7 +229,7 @@ const Notifications = () => {
             <button
               onClick={markAllAsRead}
               disabled={unreadCount === 0}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#61197B] text-[#61197B] hover:bg-purple-50 disabled:opacity-40"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border text-primary hover:bg-secondary disabled:opacity-40"
             >
               <CheckCheck size={17} />
               Mark all as read
@@ -275,10 +275,10 @@ const Notifications = () => {
         </div>
 
         {/* Notification list */}
-        <div className="border border-[#E3D4E8] bg-[#FFFEF6] rounded-2xl shadow-sm">
+        <div className="border border-border bg-card rounded-2xl shadow-sm">
 
           {/* Search and filters */}
-          <div className="p-5 border-b border-gray-100">
+          <div className="p-5 border-b border-border">
             <div className="flex flex-col lg:flex-row justify-between gap-4">
 
               <div className="flex flex-wrap gap-2">
@@ -287,8 +287,8 @@ const Notifications = () => {
                     key={tab}
                     onClick={() => setActiveTab(tab)}
                     className={`px-5 py-2.5 rounded-xl text-sm font-medium transition ${activeTab === tab
-                      ? "bg-[#61197B] text-white"
-                      : "bg-[#FBF7ED] text-gray-600 hover:bg-purple-50"
+                      ? "bg-primary text-white"
+                      : "bg-background text-foreground hover:bg-secondary"
                       }`}
                   >
                     {tab}
@@ -331,8 +331,8 @@ const Notifications = () => {
           </div>
 
           {/* List heading */}
-          <div className="px-5 py-4 flex items-center justify-between bg-[#FBF7ED]/60 border-y-[1px] border-[#61197B]">
-            <h2 className="font-bold text-[#30163C]">
+          <div className="px-5 py-4 flex items-center justify-between bg-background border-y-[2px] border-border">
+            <h2 className="font-bold text-primary">
               Recent Notifications
             </h2>
             <span className="text-xs text-gray-500">
@@ -348,7 +348,7 @@ const Notifications = () => {
               return (
                 <div
                   key={notification.id}
-                  className={`p-5 flex gap-3 sm:gap-4 transition hover:bg-purple-50/40 ${!notification.read ? "bg-purple-50/30" : ""
+                  className={`p-5 flex gap-3 sm:gap-4 transition hover:bg-secondary ${!notification.read ? "bg-background" : ""
                     }`}
                 >
                   {/* Icon */}
@@ -367,14 +367,14 @@ const Notifications = () => {
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
                       <h3 className={`text-sm sm:text-base ${notification.read
-                        ? "font-medium text-gray-700"
-                        : "font-bold text-[#30163C]"
+                        ? "font-medium text-foreground"
+                        : "font-bold text-primary"
                         }`}>
                         {notification.title}
                       </h3>
 
                       {!notification.read && (
-                        <span className="w-2 h-2 bg-[#61197B] rounded-full" />
+                        <span className="w-2 h-2 bg-primary rounded-full" />
                       )}
                     </div>
 
@@ -438,7 +438,7 @@ const Notifications = () => {
             {filteredNotifications.length === 0 && (
               <div className="py-16 text-center">
                 <Bell className="mx-auto text-gray-300 mb-3" size={42} />
-                <h3 className="font-semibold text-[#30163C]">
+                <h3 className="font-semibold text-primary">
                   No notifications found
                 </h3>
                 <p className="text-sm text-gray-500 mt-1">

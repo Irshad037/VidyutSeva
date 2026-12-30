@@ -140,22 +140,22 @@ const TeamManagement = () => {
 
     return (
         <Layout currTitle="Team-Management">
-            <div className="min-h-screen bg-[#FBF7ED] p-4 sm:p-6">
+            <div className="min-h-screen bg-background p-4 sm:p-6">
 
                 {/* HEADER */}
                 <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
-                        <h1 className="text-2xl font-bold text-[#61197B]">
+                        <h1 className="text-2xl font-bold text-primary">
                             Team Management
                         </h1>
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 text-sm text-foreground">
                             Create and manage your electricity repair teams.
                         </p>
                     </div>
 
                     <button
                         onClick={openModal}
-                        className="cursor-pointer flex items-center justify-center gap-2 rounded-xl bg-[#61197B] px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-[#4d1263]"
+                        className="cursor-pointer flex items-center justify-center gap-2 rounded-xl  bg-[#61197B] px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-[#4d1263]"
                     >
                         <Plus size={19} />
                         Create Team
@@ -164,29 +164,29 @@ const TeamManagement = () => {
 
                 {/* STATS */}
                 <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-purple-100 bg-white p-5 shadow-sm">
+                    <div className="rounded-2xl border border-purple-100 bg-card p-5 shadow-sm">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-foreground">
                                     Total Teams
                                 </p>
-                                <h2 className="mt-2 text-3xl font-bold text-[#61197B]">
+                                <h2 className="mt-2 text-3xl font-bold text-primary">
                                     {teams.length}
                                 </h2>
                             </div>
-                            <div className="rounded-xl bg-purple-100 p-3 text-[#61197B]">
+                            <div className="rounded-xl bg-background border border-border p-3 text-primary">
                                 <UsersRound size={25} />
                             </div>
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-yellow-100 bg-white p-5 shadow-sm">
+                    <div className="rounded-2xl border border-yellow-100 bg-card p-5 shadow-sm">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-foreground">
                                     Available Staff
                                 </p>
-                                <h2 className="mt-2 text-3xl font-bold text-[#61197B]">
+                                <h2 className="mt-2 text-3xl font-bold text-primary">
                                     {staff.length}
                                 </h2>
                             </div>
@@ -198,13 +198,13 @@ const TeamManagement = () => {
                 </div>
 
                 {/* TEAM LIST */}
-                <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+                <div className="overflow-hidden rounded-2xl border border-gray-100 bg-card shadow-sm">
                     <div className="flex flex-col justify-between gap-3 border-b border-gray-100 p-5 sm:flex-row sm:items-center">
                         <div>
-                            <h2 className="font-bold text-gray-800">
+                            <h2 className="font-bold text-primary">
                                 All Repair Teams
                             </h2>
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 text-xs text-foreground">
                                 View teams and their assigned staff members.
                             </p>
                         </div>
@@ -212,35 +212,35 @@ const TeamManagement = () => {
 
                     {isLoading ? (
                         <div className="flex justify-center py-16">
-                            <Loader2 className="animate-spin text-[#61197B]" size={30} />
+                            <Loader2 className="animate-spin text-primary" size={30} />
                         </div>
                     ) : isError ? (
                         <div className="flex flex-col items-center py-12 text-center">
                             <AlertCircle className="mb-3 text-red-500" size={30} />
-                            <p className="text-gray-600">
+                            <p className="text-foreground">
                                 Failed to load teams.
                             </p>
                             <button
                                 onClick={() => refetch()}
-                                className="cursor-pointer mt-3 font-semibold text-[#61197B]"
+                                className="cursor-pointer mt-3 font-semibold text-primary"
                             >
                                 Try Again
                             </button>
                         </div>
                     ) : teams.length === 0 ? (
                         <div className="flex flex-col items-center px-5 py-16 text-center">
-                            <div className="mb-4 rounded-full bg-purple-50 p-5 text-[#61197B]">
+                            <div className="mb-4 rounded-full bg-purple-50 p-5 text-primary">
                                 <UsersRound size={35} />
                             </div>
-                            <h3 className="font-bold text-gray-800">
+                            <h3 className="font-bold text-primary">
                                 No teams created yet
                             </h3>
-                            <p className="mt-2 text-sm text-gray-500">
+                            <p className="mt-2 text-sm text-foreground">
                                 Create your first repair team and assign staff members.
                             </p>
                             <button
                                 onClick={openModal}
-                                className="cursor-pointer mt-5 rounded-lg bg-[#61197B] px-5 py-2.5 text-sm font-semibold text-white"
+                                className="cursor-pointer mt-5 rounded-lg bg-primtext-primary px-5 py-2.5 text-sm font-semibold text-white"
                             >
                                 Create Your First Team
                             </button>
@@ -257,14 +257,14 @@ const TeamManagement = () => {
                                     >
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex items-center gap-3">
-                                                <div className="rounded-xl bg-purple-100 p-3 text-[#61197B]">
+                                                <div className="rounded-xl  bg-background border border-border  p-3 text-primary">
                                                     <UsersRound size={23} />
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-bold text-gray-800">
+                                                    <h3 className="font-bold text-primary">
                                                         {team.name}
                                                     </h3>
-                                                    <p className="text-xs text-gray-500">
+                                                    <p className="text-xs text-foreground">
                                                         {team.department}
                                                     </p>
                                                 </div>
@@ -281,30 +281,30 @@ const TeamManagement = () => {
                                         </div>
 
                                         <div className="mt-5 space-y-3 text-sm">
-                                            <div className="flex items-center gap-2 text-gray-600">
-                                                <MapPin size={16} className="text-[#61197B]" />
+                                            <div className="flex items-center gap-2 text-foreground">
+                                                <MapPin size={16} className="text-primary" />
                                                 {team.workLocation || "Location not specified"}
                                             </div>
 
-                                            <div className="flex items-center gap-2 text-gray-600">
-                                                <Users size={16} className="text-[#61197B]" />
+                                            <div className="flex items-center gap-2 text-foreground">
+                                                <Users size={16} className="text-primary" />
                                                 {members.length} team members
                                             </div>
 
-                                            <div className="rounded-lg bg-purple-50 p-3">
-                                                <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#61197B]">
+                                            <div className="rounded-lg bg-background p-3">
+                                                <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-primary">
                                                     <Crown size={15} />
                                                     Team Leader
                                                 </div>
 
-                                                <p className="font-medium text-gray-800">
+                                                <p className="font-medium text-primary">
                                                     {team.teamLead?.name || "Not assigned"}
                                                 </p>
                                             </div>
                                         </div>
 
                                         <div className="mt-4 border-t border-gray-100 pt-4">
-                                            <p className="mb-3 text-xs font-semibold text-gray-500">
+                                            <p className="mb-3 text-xs font-semibold text-foreground">
                                                 TEAM MEMBERS
                                             </p>
 
@@ -312,14 +312,14 @@ const TeamManagement = () => {
                                                 {members.slice(0, 5).map((member) => (
                                                     <span
                                                         key={member._id || member}
-                                                        className="rounded-full bg-gray-100 px-3 py-1.5 text-xs text-gray-700"
+                                                        className="rounded-full bg-gray-100 px-3 py-1.5 text-xs text-foreground"
                                                     >
                                                         {member.name || "Staff member"}
                                                     </span>
                                                 ))}
 
                                                 {members.length > 5 && (
-                                                    <span className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-[#61197B]">
+                                                    <span className="rounded-full bg-purple-50 px-3 py-1.5 text-xs font-semibold text-primary">
                                                         +{members.length - 5} more
                                                     </span>
                                                 )}
@@ -342,21 +342,21 @@ const TeamManagement = () => {
             {/* CREATE TEAM MODAL */}
             {showModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-5">
-                    <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+                    <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-card shadow-2xl">
 
-                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white p-5">
+                        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-card p-5">
                             <div>
-                                <h2 className="text-xl font-bold text-[#61197B]">
+                                <h2 className="text-xl font-bold text-primary">
                                     Create Repair Team
                                 </h2>
-                                <p className="mt-1 text-xs text-gray-500">
+                                <p className="mt-1 text-xs text-foreground">
                                     Select existing staff members for your team.
                                 </p>
                             </div>
 
                             <button
                                 onClick={closeModal}
-                                className="cursor-pointer rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+                                className="cursor-pointer rounded-lg p-2 text-foreground hover:bg-secondary"
                             >
                                 <X size={20} />
                             </button>
@@ -366,7 +366,7 @@ const TeamManagement = () => {
 
                             {/* TEAM NAME */}
                             <div>
-                                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                <label className="mb-2 block text-sm font-semibold text-foreground">
                                     Team Name *
                                 </label>
                                 <input
@@ -377,14 +377,14 @@ const TeamManagement = () => {
                                         setForm({ ...form, name: e.target.value })
                                     }
                                     placeholder="e.g. North Zone Repair Team"
-                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#61197B] focus:ring-2 focus:ring-purple-100"
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-primtext-primary focus:ring-2 focus:ring-purple-100"
                                 />
                             </div>
 
                             {/* DEPARTMENT AND LOCATION */}
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    <label className="mb-2 block text-sm font-semibold text-foreground">
                                         Department *
                                     </label>
                                     <select
@@ -392,7 +392,7 @@ const TeamManagement = () => {
                                         onChange={(e) =>
                                             setForm({ ...form, department: e.target.value })
                                         }
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#61197B]"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primtext-primary"
                                     >
                                         <option value="Electrical">Electrical</option>
                                         <option value="Maintenance">Maintenance</option>
@@ -401,7 +401,7 @@ const TeamManagement = () => {
                                 </div>
 
                                 <div>
-                                    <label className="mb-2 block text-sm font-semibold text-gray-700">
+                                    <label className="mb-2 block text-sm font-semibold text-foreground">
                                         Work Location *
                                     </label>
                                     <input
@@ -411,7 +411,7 @@ const TeamManagement = () => {
                                             setForm({ ...form, workLocation: e.target.value })
                                         }
                                         placeholder="e.g. Kharghar"
-                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#61197B]"
+                                        className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primtext-primary"
                                     />
                                 </div>
                             </div>
@@ -419,10 +419,10 @@ const TeamManagement = () => {
                             {/* STAFF SELECTION */}
                             <div>
                                 <div className="mb-3 flex items-center justify-between">
-                                    <label className="text-sm font-semibold text-gray-700">
+                                    <label className="text-sm font-semibold text-foreground">
                                         Select Staff Members *
                                     </label>
-                                    <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-bold text-[#61197B]">
+                                    <span className="rounded-full bg-purple-50 px-3 py-1 text-xs font-bold text-primary">
                                         {form.members.length} selected
                                     </span>
                                 </div>
@@ -436,7 +436,7 @@ const TeamManagement = () => {
                                         value={search}
                                         onChange={(e) => setSearch(e.target.value)}
                                         placeholder="Search staff by name or email..."
-                                        className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-[#61197B]"
+                                        className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-primtext-primary"
                                     />
                                 </div>
 
@@ -454,26 +454,26 @@ const TeamManagement = () => {
                                                     key={person._id}
                                                     className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition ${
                                                         selected
-                                                            ? "border-purple-300 bg-purple-50"
-                                                            : "border-transparent hover:bg-gray-50"
+                                                            ? "border-border bg-background"
+                                                            : "border-transparent hover:bg-background"
                                                     }`}
                                                 >
                                                     <input
                                                         type="checkbox"
                                                         checked={selected}
                                                         onChange={() => toggleMember(person._id)}
-                                                        className="h-4 w-4 accent-[#61197B]"
+                                                        className="h-4 w-4 accent-primtext-primary"
                                                     />
 
-                                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 text-[#61197B]">
+                                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bordr border-border bg-background text-primary">
                                                         <UserRound size={19} />
                                                     </div>
 
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="truncate text-sm font-semibold text-gray-800">
+                                                        <p className="truncate text-sm font-semibold text-primary">
                                                             {person.name}
                                                         </p>
-                                                        <p className="truncate text-xs text-gray-500">
+                                                        <p className="truncate text-xs text-foreground">
                                                             {person.email}
                                                         </p>
                                                         <p className="text-xs text-gray-400">
@@ -482,7 +482,7 @@ const TeamManagement = () => {
                                                     </div>
 
                                                     {selected && (
-                                                        <span className="text-xs font-semibold text-[#61197B]">
+                                                        <span className="text-xs font-semibold text-primary">
                                                             Selected
                                                         </span>
                                                     )}
@@ -495,7 +495,7 @@ const TeamManagement = () => {
 
                             {/* TEAM LEADER */}
                             <div>
-                                <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700">
+                                <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-foreground">
                                     <Crown size={17} className="text-yellow-600" />
                                     Select Team Leader *
                                 </label>
@@ -507,7 +507,7 @@ const TeamManagement = () => {
                                         setForm({ ...form, teamLead: e.target.value })
                                     }
                                     disabled={selectedMembers.length === 0}
-                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#61197B] disabled:bg-gray-100"
+                                    className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-primtext-primary disabled:bg-gray-100"
                                 >
                                     <option value="">
                                         Select a team leader
@@ -530,7 +530,7 @@ const TeamManagement = () => {
                                 <button
                                     type="button"
                                     onClick={closeModal}
-                                    className="cursor-pointer rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                                    className="cursor-pointer rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-foreground hover:bg-gray-50"
                                 >
                                     Cancel
                                 </button>
@@ -544,7 +544,7 @@ const TeamManagement = () => {
                                         form.members.length === 0 ||
                                         !form.teamLead
                                     }
-                                    className="cursor-pointer flex items-center justify-center gap-2 rounded-xl bg-[#61197B] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4d1263] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="cursor-pointer flex items-center justify-center gap-2 rounded-xl bg-primary text-accent px-6 py-3 text-sm font-semibold   transition hover:bg-[#4d1263] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {createTeamMutation.isPending && (
                                         <Loader2 size={17} className="animate-spin" />

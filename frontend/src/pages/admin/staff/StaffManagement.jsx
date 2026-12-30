@@ -253,12 +253,12 @@ const StaffManagement = () => {
 
     return (
         <Layout currTitle="Staff-Management">
-            <div className="min-h-screen bg-[#FBF7ED] p-4 md:p-6 lg:p-8">
+            <div className="min-h-screen bg-background  text-foreground p-4 md:p-6 lg:p-8">
 
                 {/* Page heading */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
                     <div>
-                        <h1 className="text-2xl md:text-3xl font-bold text-[#30163C]">
+                        <h1 className="text-2xl md:text-3xl font-bold text-primary">
                             Staff Management
                         </h1>
 
@@ -310,14 +310,14 @@ const StaffManagement = () => {
                 </div>
 
                 {/* Staff directory */}
-                <div className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] shadow-sm">
+                <div className="rounded-2xl border border-border bg-card shadow-sm">
 
                     {/* Search and filters */}
                     <div className="p-5 border-b border-gray-100">
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 
                             <div>
-                                <h2 className="text-lg font-bold text-[#30163C]">
+                                <h2 className="text-lg font-bold text-primary">
                                     Staff Directory
                                 </h2>
 
@@ -378,7 +378,7 @@ const StaffManagement = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left min-w-[850px]">
 
-                            <thead className="bg-[#FBF7ED] text-gray-600 text-sm border-y border-[#61197B]">
+                            <thead className="bg-background text-gray-600 text-sm border-y-2 border-border">
                                 <tr>
                                     <th className="px-5 py-4 font-semibold">
                                         Staff Member
@@ -449,7 +449,7 @@ const StaffManagement = () => {
                                 {!isPending && !isError && filteredStaff.map((person) => (
                                     <tr
                                         key={person.id}
-                                        className="hover:bg-purple-50/40 transition"
+                                        className="hover:bg-secondary transition"
                                     >
                                         <td className="px-5 py-4">
                                             <div className="flex items-center gap-3">
@@ -459,7 +459,7 @@ const StaffManagement = () => {
                                                 </div>
 
                                                 <div>
-                                                    <p className="font-semibold text-[#30163C]">
+                                                    <p className="font-semibold text-primary">
                                                         {person.name}
                                                     </p>
 
@@ -484,7 +484,7 @@ const StaffManagement = () => {
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <span className="font-semibold text-[#61197B]">
+                                            <span className="font-semibold text-primary">
                                                 {person.complaints}
                                             </span>
                                         </td>
@@ -516,7 +516,7 @@ const StaffManagement = () => {
                                                 <button
                                                     title="Edit staff"
                                                     onClick={() => openEditModal(person)}
-                                                    className="cursor-pointer p-2 rounded-lg text-[#61197B] hover:bg-purple-50"
+                                                    className="cursor-pointer p-2 rounded-lg text-primary hover:bg-secondary"
                                                 >
                                                     <Pencil size={17} />
                                                 </button>

@@ -81,16 +81,16 @@ const AllComplaint = () => {
 
     return (
         <Layout parentTitle="Complaint" currTitle="View-complaint">
-            <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
+            <div className="min-h-screen bg-background px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
 
                 {/* Header */}
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <h1 className="mt-2 text-3xl font-bold text-[#2D1738]">
+                        <h1 className="mt-2 text-3xl font-bold text-primary">
                             My Complaints
                         </h1>
 
-                        <p className="mt-2 text-[#786A7D]">
+                        <p className="mt-2 text-muted-foreground">
                             Track your electricity service requests.
                         </p>
                     </div>
@@ -98,7 +98,7 @@ const AllComplaint = () => {
                     <button
                         onClick={() => navigate("/citizen/complaint")}
                         aria-label="Create complaint"
-                        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#61197B] text-white transition hover:bg-[#7B3097]"
+                        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary text-background  transition hover:bg-primary-hover"
                     >
                         <Plus size={22} />
                     </button>
@@ -107,34 +107,34 @@ const AllComplaint = () => {
                 {/* Statistics */}
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-                    <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4 sm:col-span-2">
+                    <div className="rounded-xl border border-border bg-card p-4 sm:col-span-2">
                         <div className="flex items-center justify-between">
-                            <p className="text-[#786A7D]">
+                            <p className="text-muted-foreground">
                                 Total complaints
                             </p>
 
-                            <ClipboardList size={20} className="text-[#61197B]" />
+                            <ClipboardList size={20} className="text-primary" />
                         </div>
 
-                        <h2 className="mt-2 text-3xl font-bold text-[#2D1738]">
+                        <h2 className="mt-2 text-3xl font-bold text-primary">
                             {totalComplaints}
                         </h2>
 
-                        <p className="mt-1 text-sm text-[#786A7D]">
+                        <p className="mt-1 text-sm text-muted-foreground">
                             All submitted requests
                         </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
-                        <p className="text-[#786A7D]">In progress</p>
+                    <div className="rounded-xl border border-border bg-card p-4">
+                        <p className="text-muted-foreground">In progress</p>
 
                         <h2 className="mt-2 text-2xl font-bold text-[#A66A00]">
                             {inProgressComplaints}
                         </h2>
                     </div>
 
-                    <div className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
-                        <p className="text-[#786A7D]">Resolved</p>
+                    <div className="rounded-xl border border-border bg-card p-4">
+                        <p className="text-muted-foreground">Resolved</p>
 
                         <h2 className="mt-2 text-2xl font-bold text-[#287547]">
                             {resolvedComplaints}
@@ -143,25 +143,25 @@ const AllComplaint = () => {
                 </div>
 
                 {/* Complaint List */}
-                <div className="mt-4 rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] p-4">
+                <div className="mt-4 rounded-xl border border-border bg-card p-4">
 
                     {/* Search */}
-                    <div className="flex items-center gap-3 border-b border-[#EDE3F0] pb-4">
-                        <Search size={20} className="shrink-0 text-[#786A7D]" />
+                    <div className="flex items-center gap-3 border-b border-[#EDE3F0] py-2  bg-input px-2">
+                        <Search size={20} className="shrink-0 text-muted-foreground" />
 
                         <input
                             type="text"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search complaint ID or issue"
-                            className="w-full bg-transparent text-[#2D1738] outline-none placeholder:text-[#786A7D]"
+                            className="w-full bg-transparent text-primary outline-none placeholder:text-muted-foreground"
                         />
 
                         <button
                             type="button"
                             onClick={() => refetch()}
                             aria-label="Refresh complaints"
-                            className="cursor-pointer text-[#61197B] transition hover:text-[#7B3097]"
+                            className="cursor-pointer text-primary transition hover:text-primary-hover"
                         >
                             <RefreshCw
                                 size={20}
@@ -178,7 +178,7 @@ const AllComplaint = () => {
                                 className="animate-spin text-[#61197B]"
                             />
 
-                            <p className="mt-3 text-[#786A7D]">
+                            <p className="mt-3 text-muted-foreground">
                                 Loading your complaints...
                             </p>
                         </div>
@@ -191,7 +191,7 @@ const AllComplaint = () => {
                                 Failed to load complaints
                             </p>
 
-                            <p className="mt-2 text-sm text-[#786A7D]">
+                            <p className="mt-2 text-sm text-muted-foreground">
                                 {error?.response?.data?.message ||
                                     error?.message ||
                                     "Something went wrong."}
@@ -218,20 +218,20 @@ const AllComplaint = () => {
                                     return (
                                         <div
                                             key={complaint._id}
-                                            className="border-b border-[#EDE3F0] pb-5 last:border-0"
+                                            className="border-b border-border pb-5 last:border-0"
                                         >
                                             {/* Complaint Information */}
                                             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                                                 <div>
-                                                    <p className="text-sm text-[#61197B]">
+                                                    <p className="text-sm text-muted-foreground">
                                                         {complaint.complaintId}
                                                     </p>
 
-                                                    <h3 className="mt-1 text-lg font-semibold text-[#2D1738]">
+                                                    <h3 className="mt-1 text-lg font-semibold text-primary">
                                                         {complaint.category}
                                                     </h3>
 
-                                                    <p className="mt-1 text-sm text-[#786A7D]">
+                                                    <p className="mt-1 text-sm text-muted-foreground">
                                                         {complaint.location?.address ||
                                                             complaint.consumer?.address ||
                                                             "Location not provided"}
@@ -247,7 +247,7 @@ const AllComplaint = () => {
                                                         {complaint.status}
                                                     </span>
 
-                                                    <span className="text-sm text-[#786A7D]">
+                                                    <span className="text-sm text-muted-foreground">
                                                         {complaint.priority} priority
                                                     </span>
                                                 </div>
@@ -288,7 +288,7 @@ const AllComplaint = () => {
                                                             `/citizen/view-complaint/${complaint.complaintId}`
                                                         )
                                                     }
-                                                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-3 font-semibold text-white transition hover:bg-[#333333]"
+                                                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-background transition hover:bg-primary-hover "
                                                 >
                                                     View complaint details
                                                     <ArrowRight size={18} />
@@ -309,7 +309,7 @@ const AllComplaint = () => {
                                                                 );
                                                             }
                                                         }}
-                                                        className="cursor-pointer flex items-center justify-center gap-2 rounded-full border border-[#D8C6E4] px-5 py-3 font-semibold text-[#61197b] transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+                                                        className="cursor-pointer flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3 font-semibold text-primary transition hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50"
                                                     >
                                                         <Trash2 size={18} />
                                                         {deleteComplaintMutation.isPending
@@ -328,13 +328,13 @@ const AllComplaint = () => {
                                         className="mx-auto text-[#B8A5C2]"
                                     />
 
-                                    <p className="mt-3 font-medium text-[#2D1738]">
+                                    <p className="mt-3 font-medium text-primary">
                                         {search
                                             ? "No complaints found"
                                             : "You haven't registered any complaints yet"}
                                     </p>
 
-                                    <p className="mt-1 text-sm text-[#786A7D]">
+                                    <p className="mt-1 text-sm text-muted-foreground">
                                         {search
                                             ? "Try another complaint ID or search term."
                                             : "Your submitted complaints will appear here."}

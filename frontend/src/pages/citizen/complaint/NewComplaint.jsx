@@ -321,23 +321,23 @@ export default function NewComplaint() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-[#D8C6E4] bg-[#FCF6E9] px-4 py-3 text-sm text-[#2D103B] outline-none transition focus:border-[#61197B] focus:ring-2 focus:ring-[#61197B]/10";
+    "w-full rounded-xl border border-[#D8C6E4] bg-[#FCF6E9] px-4 py-3 text-sm text-primary outline-none transition focus:border-[#61197B] focus:ring-2 focus:ring-[#61197B]/10";
 
   const labelClass =
-    "mb-2 block text-sm font-medium text-[#2D103B]";
+    "mb-2 block text-sm font-medium text-primary";
 
   return (
     <Layout parentTitle="Complaint" currTitle="New-complaint">
-      <div className="min-h-screen bg-[#F7F2E8] px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
+      <div className="min-h-screen bg-background px-4 py-4 pb-10 md:px-6 lg:px-10 fontcorm">
 
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="mt-2 text-3xl font-bold text-[#2D103B] md:text-4xl">
+            <h1 className="mt-2 text-3xl font-bold text-primary md:text-4xl">
               Tell us what happened
             </h1>
 
-            <p className="mt-3 text-[#5E4A67]">
+            <p className="mt-3 text-muted-foreground">
               Share your details and our team will route your complaint to the
               right department.
             </p>
@@ -346,7 +346,7 @@ export default function NewComplaint() {
 
           <button
             type="button"
-            className="hidden items-center gap-2 text-[#4B2C5E] md:flex"
+            className="hidden items-center gap-2 text-muted-foreground md:flex"
           >
             <Globe size={18} />
             English
@@ -360,19 +360,19 @@ export default function NewComplaint() {
             <div className="space-y-6">
 
               {/* Consumer Information */}
-              <section className="rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 md:p-6">
+              <section className="rounded-3xl border border-border bg-card p-5 md:p-6">
 
                 <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0E3F5] text-[#61197B]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card-blur text-primary">
                     <UserRound size={21} />
                   </div>
 
                   <div>
-                    <h2 className="text-xl font-bold text-[#2D103B]">
+                    <h2 className="text-xl font-bold text-primary">
                       Consumer information
                     </h2>
 
-                    <p className="mt-1 text-sm text-[#6B4C7B]">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Enter your electricity connection details.
                     </p>
                   </div>
@@ -399,14 +399,14 @@ export default function NewComplaint() {
                     <button
                       type="button"
                       onClick={handleConsumerLookup}
-                      className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#61197B] px-4 py-3 text-sm font-medium text-white transition hover:bg-[#4E1263]"
+                      className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-medium text-background transition hover:bg-primary-hover"
                     >
                       <Search size={16} />
                       Verify
                     </button>
                   </div>
 
-                  <p className="mt-2 text-xs text-[#786A7D]">
+                  <p className="mt-2 text-xs text-muted-foreground">
                     Enter the number printed on your electricity bill.
                   </p>
 
@@ -551,18 +551,18 @@ export default function NewComplaint() {
                 </div>
 
                 {/* Aadhaar Authentication */}
-                <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#E3D4E8] bg-[#F5EDF7] p-4">
+                <div className="mt-5 flex items-start gap-3 rounded-xl border border-border bg-card-blur p-4">
                   <ShieldCheck
                     size={22}
-                    className="shrink-0 text-[#61197B]"
+                    className="shrink-0 text-primary"
                   />
 
                   <div>
-                    <h3 className="font-semibold text-[#2D103B]">
+                    <h3 className="font-semibold text-primary">
                       Aadhaar authentication
                     </h3>
 
-                    <p className="mt-1 text-sm leading-6 text-[#6B4C7B]">
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
                       Authentication status will be displayed after integration
                       with an authorized verification service.
                     </p>
@@ -575,8 +575,8 @@ export default function NewComplaint() {
               </section>
 
               {/* Complaint Details */}
-              <section className="rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6] p-5 md:p-6">
-                <h2 className="text-xl font-bold text-[#2D103B]">
+              <section className="rounded-3xl border border-border bg-card p-5 md:p-6">
+                <h2 className="text-xl font-bold text-primary">
                   Complaint details
                 </h2>
 
@@ -599,7 +599,7 @@ export default function NewComplaint() {
                     required
                   />
 
-                  <div className="mt-2 flex justify-between gap-3 text-xs text-[#6B4C7B]">
+                  <div className="mt-2 flex justify-between gap-3 text-xs text-muted-foreground">
                     <span>Include details about the issue.</span>
                     <span>{formData.description.length}/500</span>
                   </div>
@@ -612,7 +612,7 @@ export default function NewComplaint() {
                     onChange={(e) => setVoiceLanguage(e.target.value)}
                     disabled={isListening}
                     aria-label="Voice input language"
-                    className="rounded-xl border border-[#D8C6E4] bg-[#FFFEF6] px-3 py-3 text-sm text-[#2D103B] outline-none focus:border-[#61197B] disabled:opacity-60"
+                    className="rounded-xl border border-border bg-card px-3 py-3 text-sm text-primary outline-none focus:border-[#61197B] disabled:opacity-60"
                   >
                     <option value="en-IN">English</option>
                     <option value="hi-IN">हिन्दी</option>
@@ -625,7 +625,7 @@ export default function NewComplaint() {
                     className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm transition ${
                       isListening
                         ? "border-red-300 bg-red-50 text-red-700 hover:bg-red-100"
-                        : "border-[#D8C6E4] text-[#2D103B] hover:bg-[#F5EDF7]"
+                        : "border-[#D8C6E4] text-primary hover:bg-secondary"
                     }`}
                     aria-pressed={isListening}
                   >
@@ -633,7 +633,7 @@ export default function NewComplaint() {
                     {isListening ? "Stop recording" : "Add voice complaint"}
                   </button>
 
-                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#D8C6E4] px-4 py-3 text-sm text-[#2D103B] hover:bg-[#F5EDF7]">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm text-primary hover:bg-secondary">
                     <ImagePlus size={18} />
                     Upload images
 
@@ -654,7 +654,7 @@ export default function NewComplaint() {
                   </p>
                 )}
 
-                <p className="mt-2 text-xs text-[#786A7D]">
+                <p className="mt-2 text-xs text-muted-foreground">
                   Voice input supports English, Hindi and Marathi in compatible browsers.
                 </p>
 
@@ -664,9 +664,9 @@ export default function NewComplaint() {
                     {images.map((file, index) => (
                       <div
                         key={`${file.name}-${index}`}
-                        className="flex items-center justify-between gap-3 rounded-lg bg-[#F5EDF7] p-3"
+                        className="flex items-center justify-between gap-3 rounded-lg bg-card-blur p-3"
                       >
-                        <p className="break-all text-sm text-[#61197B]">
+                        <p className="break-all text-sm text-primary">
                           {file.name}
                         </p>
 
@@ -683,7 +683,7 @@ export default function NewComplaint() {
                   </div>
                 )}
 
-                <p className="mt-2 text-xs text-[#786A7D]">
+                <p className="mt-2 text-xs text-muted-foreground">
                   Maximum 5 images, 5 MB each.
                 </p>
 
@@ -716,7 +716,7 @@ export default function NewComplaint() {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="mt-7 flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl bg-[#61197B] px-6 py-3 font-medium text-white transition hover:bg-[#4E1263] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  className="mt-7 flex w-full items-center justify-center gap-2 cursor-pointer rounded-xl bg-primary px-6 py-3 font-medium text-background transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   {isPending ? (
                     <>
@@ -737,14 +737,14 @@ export default function NewComplaint() {
             <div className="space-y-6">
 
               {/* Location */}
-              <section className="overflow-hidden rounded-3xl border border-[#D8C6E4] bg-[#FFFEF6]">
+              <section className="overflow-hidden rounded-3xl border border-border bg-card">
                 <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="font-bold text-[#2D103B]">
+                    <h3 className="font-bold text-primary">
                       Issue location
                     </h3>
 
-                    <p className="mt-1 text-sm text-[#6B4C7B]">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Where is the problem?
                     </p>
                   </div>
@@ -754,7 +754,7 @@ export default function NewComplaint() {
                     type="button"
                     onClick={handleGetLocation}
                     disabled={isFetchingLocation}
-                    className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-[#D8C6E4] px-3 py-2 text-sm hover:bg-[#F5EDF7] disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center gap-2 cursor-pointer rounded-xl border border-border px-3 py-2 text-sm hover:bg-secondary disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isFetchingLocation ? (
                       <>
@@ -773,7 +773,7 @@ export default function NewComplaint() {
                 </div>
 
                 {/* Map placeholder */}
-                <div className="relative h-64 bg-[#D9EEF8] sm:h-72">
+                <div className="relative h-64 bg-card-blur sm:h-72">
                   <div className="absolute inset-0 bg-[linear-gradient(#7DB7D6_1px,transparent_1px),linear-gradient(90deg,#7DB7D6_1px,transparent_1px)] bg-[size:42px_42px] opacity-30" />
 
                   <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
@@ -782,7 +782,7 @@ export default function NewComplaint() {
                       <>
                         <LoaderCircle
                           size={42}
-                          className="mx-auto animate-spin text-[#61197B]"
+                          className="mx-auto animate-spin text-primary"
                         />
 
                         <div className="mt-4 rounded-xl bg-white px-4 py-2 text-sm shadow">
@@ -792,12 +792,12 @@ export default function NewComplaint() {
                     ) : (
                       <>
                         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#D6C2E8]">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F6B317]">
-                            <MapPin size={24} className="text-[#3A2200]" />
+                          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-reverse-primary">
+                            <MapPin size={24} className="text-foreground" />
                           </div>
                         </div>
 
-                        <div className="mt-3 whitespace-nowrap rounded-xl bg-white px-4 py-2 text-sm shadow">
+                        <div className="mt-3 whitespace-nowrap rounded-xl bg-card px-4 py-2 text-sm shadow">
                           {location.latitude !== null
                             ? "Location captured"
                             : "Select your issue location"}
@@ -866,7 +866,7 @@ export default function NewComplaint() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-2 p-5 text-sm text-[#61197B]">
+                <div className="flex items-start gap-2 p-5 text-sm text-muted-foreground">
                   <MapPin size={18} className="shrink-0" />
 
                   <div>
@@ -888,8 +888,8 @@ export default function NewComplaint() {
               </section>
 
               {/* Smart Routing */}
-              <section className="rounded-3xl border border-[#D8C6E4] bg-[#EFDFF3] p-6">
-                <div className="flex items-center gap-3 text-[#61197B]">
+              <section className="rounded-3xl border border-border bg-card-blur p-6">
+                <div className="flex items-center gap-3 text-primary">
                   <Sparkles size={21} />
 
                   <h3 className="font-bold">
@@ -897,19 +897,19 @@ export default function NewComplaint() {
                   </h3>
                 </div>
 
-                <p className="mt-3 text-sm leading-7 text-[#5E4A67]">
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">
                   Our AI will identify the issue, set its priority, detect
                   similar complaints and route the request to the right team.
                 </p>
               </section>
 
               {/* Help */}
-              <section className="rounded-2xl border border-[#D8C6E4] bg-[#FFFEF6] p-5">
-                <h3 className="font-semibold text-[#2D103B]">
+              <section className="rounded-2xl border border-border bg-card p-5">
+                <h3 className="font-semibold text-primary">
                   Need assistance?
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-[#6B4C7B]">
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   For electricity-related assistance, contact your electricity
                   provider through its official customer support channels.
                 </p>
