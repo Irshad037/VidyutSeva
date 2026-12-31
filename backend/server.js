@@ -10,6 +10,7 @@ import teamRoutes from "./src/routes/admin/team.routes.js";
 import monitoringRoutes from "./src/routes/admin/monitoring.routes.js";
 import staffRoutes from "./src/routes/staff/staff.routes.js";
 
+import adminSettingsRoutes from "./src/routes/admin/adminSettings.routes.js";
 
 const app = express();
 
@@ -36,7 +37,7 @@ app.use("/api/complaints", complaintRoutes);
 app.use("/api/admin/staff", adminStaffRoutes);
 app.use("/api/admin/teams", teamRoutes);
 app.use("/api/admin/monitoring", monitoringRoutes);
-
+app.use("/api/admin/settings", adminSettingsRoutes);
 app.use("/api/staff", staffRoutes);
 
 const PORT = process.env.PORT || 3000;

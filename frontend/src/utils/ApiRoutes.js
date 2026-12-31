@@ -32,10 +32,13 @@ const ApiRoutes = {
         MONITORING: {
             CITY_WISE: "/admin/monitoring/city-wise",
         },
+        ADMIN_SETTINGS: {
+            PROFILE: "/admin/settings/profile",
+        },
     },
 
-    STAFF:{
-        MY_TEAM:"/staff/my-team"
+    STAFF: {
+        MY_TEAM: "/staff/my-team"
     },
 };
 
